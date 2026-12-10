@@ -36,6 +36,18 @@ Each rule text is sent to Claude together with the rule grammar, the desk's spea
 full keyword table. The model returns `{when, then, stop}` as JSON. Rules are compiled in parallel as soon as a
 `SESSION_START` / `RULES_UPDATE` arrives, and cached (in memory and in Redis) keyed by the text.
 
+The model is not trusted on its own:
+
+- **Cross-check against the text.** The desk always says the outcome with the same words, numbers in digits and
+  open text in double quotes. Plain code reads those from the text and compares them with the model's answer
+  (decision, reason, freeze, stop, every number, every quoted value, every feature window). A disagreement
+  sends the rule back to the model once with the exact problem.
+- **Recovery.** If a ruleset (or one rule of it) cannot be translated in time, the service answers as the
+  rule language requires (422, or the rules it has) and translates the missing part again just before the
+  next payments, so a slow moment does not cost the rest of the night.
+- **No stuck nights.** A `RULES_UPDATE` whose request died while translating is given up after 9 s instead of
+  blocking every later event.
+
 ### Security / prompt injection
 
 - The LLM **never sees customer data and never makes a decision**. It only translates rule texts. Memos, names
@@ -67,7 +79,8 @@ npm run dev        # http://localhost:3000
 ```
 
 Deploy: import the repo in Vercel and set the same environment variables (Production).
-Put the Redis database in the same region as the Vercel functions (e.g. US East).
+The functions are pinned to Singapore (`sin1`, see `vercel.json`); the Redis database is in the same region,
+so every state read and write stays inside one region.
 
 ## AI tools used
 

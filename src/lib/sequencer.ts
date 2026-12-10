@@ -38,13 +38,14 @@ export async function handleDecide(raw: string): Promise<Reply> {
 
     // Queue it. A RULES_UPDATE is compiled right away, marked "compiling" so the gap timer waits for it.
     const isRules = type === "RULES_UPDATE";
-    const entry: PendingEntry = isRules ? { ev, h, compiling: true } : { ev, h };
+    const at = Date.now();
+    const entry: PendingEntry = isRules ? { ev, h, at, compiling: true } : { ev, h, at };
     const existing = await store.addPending(sid, seq, entry);
     if (existing) {
       if (existing.h !== h) throw new ApiError(409, "PAYLOAD_MISMATCH");
     } else if (isRules) {
       const compiled = await compileRuleset(ev.rules as Obj, started + DEADLINE_MS - 800);
-      await store.setPending(sid, seq, compiled ? { ev, h, ruleset: compiled } : { ev, h, compileFailed: true });
+      await store.setPending(sid, seq, compiled ? { ev, h, at, ruleset: compiled } : { ev, h, at, compileFailed: true });
     }
 
     return await waitForTurn(store, sid, seq, h, started, cfg.gap_timeout_ms);
@@ -121,7 +122,7 @@ async function waitForTurn(
 async function drain(store: Store, sid: string, gapMs: number) {
   const q = await store.loadQueue(sid);
   let next = q.next;
-  let gapSince = q.gapSince;
+  const gapSince = null;
   const replies: Record<number, StoredReply> = {};
   const donePending: number[] = [];
   let state = null as Awaited<ReturnType<Store["getState"]>>;
@@ -140,23 +141,17 @@ async function drain(store: Store, sid: string, gapMs: number) {
       replies[next] = { h: e.h, status: r.status, body: r.body };
       donePending.push(next);
       next++;
-      gapSince = null;
       continue;
     }
     const later = Object.keys(q.pending)
       .map(Number)
       .filter((s) => s > next);
-    if (later.length === 0) {
-      gapSince = null;
-      break;
-    }
-    if (gapSince === null) {
-      gapSince = now;
-      break;
-    }
-    if (now - gapSince >= gapMs) {
+    if (later.length === 0) break;
+    // The gap timer runs from the earliest arrival still waiting behind the hole, so a run of
+    // lost seqs costs one gap_timeout_ms in total, not one per lost seq.
+    const waitingSince = Math.min(...later.map((s) => q.pending[s].at ?? now));
+    if (now - waitingSince >= gapMs) {
       next = Math.min(...later); // give up every missing seq below the first waiting one
-      gapSince = null;
       continue;
     }
     break;

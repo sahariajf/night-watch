@@ -117,7 +117,7 @@ const inflight = new Map<string, Promise<Translated>>();
 const memo = new Map<string, Translated>();
 
 async function translateCached(text: string, deadline: number): Promise<Translated> {
-  const key = sha(`${PROMPT_VERSION}|${MODEL}|${text}`);
+  const key = sha(`${PROMPT_VERSION}|${MODEL}|${EFFORT}|${text}`);
   const hit = memo.get(key);
   if (hit) return hit;
   const running = inflight.get(key);

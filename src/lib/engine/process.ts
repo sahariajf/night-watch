@@ -93,6 +93,9 @@ function moneyOut(state: SessionState, ev: Obj): Reply {
   const amount = ev.amount as number;
   const seq = ev.seq as number;
   const available = state.balances[acct] ?? 0;
+  const cp = isObj(ev.counterparty) ? ev.counterparty : null;
+  // A later FRAUD verdict marks this payee whatever we decide now (even frozen / insufficient funds).
+  if (ev.type === "TRANSFER" && cp) state.transfer_payees[String(seq)] = cp.account_id as string;
 
   if (state.frozen[acct]) {
     return sysDecline(available, "ACCOUNT_FROZEN", `DECLINE: account ${acct} is frozen.`);
@@ -165,7 +168,6 @@ function moneyOut(state: SessionState, ev: Obj): Reply {
   }
 
   // Step 7: apply the money effect.
-  const cp = isObj(ev.counterparty) ? ev.counterparty : null;
   const internalTo = ev.type === "TRANSFER" && ev.rail === "INTERNAL" && cp ? (cp.account_id as string) : null;
   if (decision === "APPROVE") {
     state.balances[acct] = available - amount;
@@ -174,8 +176,6 @@ function moneyOut(state: SessionState, ev: Obj): Reply {
     state.balances[acct] = available - amount;
     state.holds[String(seq)] = { account_id: acct, amount, internal_to: internalTo, open: true };
   }
-  if (ev.type === "TRANSFER" && cp) state.transfer_payees[String(seq)] = cp.account_id as string;
-
   const factText = Object.entries(facts)
     .map(([k, v]) => `${k}=${v === null ? "null" : String(v)}`)
     .join(", ");

@@ -64,6 +64,7 @@ export interface Reply {
 export interface PendingEntry {
   ev: Obj;
   h: string; // payload hash (without received_at)
+  at?: number; // arrival time (ms) - the gap timer runs from the earliest waiting arrival
   compiling?: boolean;
   ruleset?: Ruleset | null; // compiled ruleset for RULES_UPDATE
   compileFailed?: boolean;

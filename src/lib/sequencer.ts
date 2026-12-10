@@ -1,13 +1,19 @@
 // Per-session ordering: dedupe, out-of-order buffering, gap timeout, single-writer drain.
 import { compileRuleset } from "./compiler/compile";
-import { emptyRuleset, initState, processEvent } from "./engine/process";
+import { emptyRuleset, initState, noteRules, processEvent } from "./engine/process";
 import { getStore, type Store } from "./store";
-import { ACK, MONEY_IN, MONEY_OUT, type Obj, type PendingEntry, type Reply, type StoredReply } from "./types";
+import { ACK, MONEY_IN, MONEY_OUT, type Obj, type PendingEntry, type Reply, type SessionState, type StoredReply } from "./types";
 import { payloadHash, sleep } from "./util";
 import { ApiError, parseAndValidate } from "./validate";
 
 const DEADLINE_MS = 7500; // grader timeout is 8 s
 const LOCK_TTL_MS = 10000;
+// A RULES_UPDATE still marked "compiling" after this long lost the request that was translating it.
+const COMPILE_STUCK_MS = 9000;
+// Translating missing rules again, just before a payment: time allowed, and how long after that
+// payment arrived it may still finish (its own request has to answer within 8 s).
+const RETRY_BUDGET_MS = 3500;
+const RETRY_LATEST_MS = 5500;
 
 export async function handleDecide(raw: string): Promise<Reply> {
   const started = Date.now();
@@ -44,8 +50,14 @@ export async function handleDecide(raw: string): Promise<Reply> {
     if (existing) {
       if (existing.h !== h) throw new ApiError(409, "PAYLOAD_MISMATCH");
     } else if (isRules) {
-      const compiled = await compileRuleset(ev.rules as Obj, started + DEADLINE_MS - 800);
-      await store.setPending(sid, seq, compiled ? { ev, h, at, ruleset: compiled } : { ev, h, at, compileFailed: true });
+      let done: PendingEntry = { ev, h, at, compileFailed: true };
+      try {
+        const compiled = await compileRuleset(ev.rules as Obj, started + DEADLINE_MS - 800);
+        if (compiled) done = { ev, h, at, ruleset: compiled };
+      } catch (e) {
+        console.error("rules compile crashed", e);
+      }
+      await store.setPending(sid, seq, done);
     }
 
     return await waitForTurn(store, sid, seq, h, started, cfg.gap_timeout_ms);
@@ -70,6 +82,7 @@ async function sessionStart(store: Store, ev: Obj, h: string, started: number): 
   const rules = config.rules as Obj;
   const compiled = await compileRuleset(rules, started + DEADLINE_MS - 800);
   const state = initState(config, compiled ?? emptyRuleset(rules));
+  noteRules(state, rules, compiled);
   const reply: Reply = compiled
     ? { status: 200, body: { ...ACK } }
     : { status: 422, body: { error: "COMPILATION_FAILED" } };
@@ -118,6 +131,32 @@ async function waitForTurn(
   return { status: 500, body: { error: "TIMEOUT" } };
 }
 
+/**
+ * The live rules are missing something the desk sent (a translation failed earlier). Try once more
+ * before this payment is decided, so one bad moment does not cost the rest of the night.
+ */
+async function retryRules(state: SessionState, e: PendingEntry) {
+  const r = state.rules_retry;
+  if (!r) return;
+  if (r.left <= 0) {
+    delete state.rules_retry;
+    return;
+  }
+  const now = Date.now();
+  const deadline = Math.min(now + RETRY_BUDGET_MS, (e.at ?? now) + RETRY_LATEST_MS);
+  if (deadline - now < 1600) return; // this payment has waited too long already; try at the next one
+  r.left--;
+  try {
+    const compiled = await compileRuleset(r.source, deadline);
+    if (compiled) {
+      state.ruleset = compiled;
+      if (!compiled.incomplete) delete state.rules_retry;
+    }
+  } catch (err) {
+    console.error("rules retry crashed", err);
+  }
+}
+
 /** Under the session lock: process every queued event whose turn has come, in seq order. */
 async function drain(store: Store, sid: string, gapMs: number) {
   const q = await store.loadQueue(sid);
@@ -132,11 +171,16 @@ async function drain(store: Store, sid: string, gapMs: number) {
   for (const s of Object.keys(q.pending).map(Number)) if (s < next) donePending.push(s);
 
   for (;;) {
-    const e = q.pending[next];
+    let e = q.pending[next];
     if (e) {
-      if (e.compiling) break; // rules still compiling: wait, the slot is not lost
+      if (e.compiling) {
+        if (now - (e.at ?? now) < COMPILE_STUCK_MS) break; // rules still compiling: wait, the slot is not lost
+        // Whoever was compiling never reported back. Answer 422 and keep the night moving.
+        e = { ev: e.ev, h: e.h, at: e.at, compileFailed: true };
+      }
       if (!state) state = await store.getState(sid);
       if (!state) break;
+      if (state.rules_retry && MONEY_OUT.includes(e.ev.type as string)) await retryRules(state, e);
       const r = processEvent(state, e);
       replies[next] = { h: e.h, status: r.status, body: r.body };
       donePending.push(next);

@@ -25,6 +25,7 @@ export interface Ruleset {
   version: string;
   default: { decision: Decision; reason: string };
   rules: CompiledRule[]; // already sorted by priority, then id (code point)
+  incomplete?: boolean; // an enabled rule could not be translated and is not in `rules`
 }
 
 /** A processed event kept in the night's history (customer block trimmed to id + home_geo). */
@@ -48,6 +49,8 @@ export interface SessionState {
   capacity: Record<string, number>; // Dhaka hour bucket -> holds used
   fraud_payees: Record<string, true>;
   history: HistEvent[];
+  /** Set while the live rules are not the full ruleset the desk sent: its English, and retries left. */
+  rules_retry?: { source: Obj; left: number };
 }
 
 export interface SessionCfg {

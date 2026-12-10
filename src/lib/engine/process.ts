@@ -34,6 +34,17 @@ export function initState(config: Obj, ruleset: Ruleset | null): SessionState {
   };
 }
 
+export const RULE_RETRIES = 2;
+
+/**
+ * Records whether the ruleset the desk sent is fully in force. If translation failed for all of it
+ * (compiled = null) or for some rules, keep the English so it can be translated again before a later payment.
+ */
+export function noteRules(state: SessionState, source: Obj, compiled: Ruleset | null) {
+  if (compiled && !compiled.incomplete) delete state.rules_retry;
+  else state.rules_retry = { source, left: RULE_RETRIES };
+}
+
 /** Ruleset with no rules: what is in force after a failed SESSION_START compile. */
 export function emptyRuleset(rules: Obj): Ruleset {
   const def = rules.default as Obj;
@@ -56,8 +67,13 @@ export function processEvent(state: SessionState, entry: PendingEntry): Reply {
   const type = ev.type as string;
 
   if (type === "RULES_UPDATE") {
-    if (entry.compileFailed || !entry.ruleset) return { status: 422, body: { error: "COMPILATION_FAILED" } };
+    if (entry.compileFailed || !entry.ruleset) {
+      // The previous ruleset stays in force (Rule Language 1.8); the new one is tried again later.
+      noteRules(state, ev.rules as Obj, null);
+      return { status: 422, body: { error: "COMPILATION_FAILED" } };
+    }
     state.ruleset = entry.ruleset;
+    noteRules(state, ev.rules as Obj, entry.ruleset);
     return { status: 200, body: { ...ACK } };
   }
 

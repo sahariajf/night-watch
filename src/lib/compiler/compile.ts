@@ -167,9 +167,11 @@ export async function compileRuleset(rules: Obj, deadline: number): Promise<Rule
   if (list.length > 0 && compiled.length === 0) return null;
   compiled.sort((a, b) => a.priority - b.priority || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const def = rules.default as Obj;
-  return {
+  const out: Ruleset = {
     version: String(rules.version),
     default: { decision: def.decision as Decision, reason: def.reason as string },
     rules: compiled,
   };
+  if (compiled.length < list.length) out.incomplete = true; // the caller will try the missing ones again
+  return out;
 }

@@ -262,6 +262,7 @@ export function getStore(): Store {
   if (g.__nwStore) return g.__nwStore;
   const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+  if (!(url && token) && process.env.VERCEL) console.error("NO REDIS CONFIGURED: using per-instance memory, nights will not be shared");
   g.__nwStore =
     url && token ? new RedisStore(new Redis({ url, token, automaticDeserialization: false })) : new MemoryStore();
   return g.__nwStore;

@@ -1,0 +1,513 @@
+{
+ "night": "HARD-74",
+ "path": "hard",
+ "note": "Bangla names, places and bill kinds compared exactly (eq, one of, and the home-city fact). Exact means code point for code point: the same place written with letter + nukta is a different string, an ASCII colon is not a visarga, a trailing space counts. Read to the letter of the rule language; only contains_any normalises.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 50,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-7401",
+       "customer_id": "C-7401",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H74-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "BX-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the payee's name is one of \"মোঃ রহিম\", \"রহিম স্টোর\", decline it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "BX-05",
+        "priority": 5,
+        "enabled": true,
+        "text": "If the kind of bill is equal to \"বিদ্যুৎ\", approve it with no fraud reason and don't check any further rules."
+       },
+       {
+        "id": "BX-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If whether the event was made exactly in the customer's home city or district is false, hold it for the analysts as an account takeover and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "rail": "NPSB",
+    "device_id": "D-7401",
+    "geo": "কুড়িগ্রাম",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "txn.geo_is_home": true
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "rail": "NPSB",
+    "device_id": "D-7401",
+    "geo": "কুড়িগ্রাম",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "BX-10"
+    ],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "txn.geo_is_home": false
+    },
+    "explanation": "HOLD by BX-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "rail": "NPSB",
+    "device_id": "D-7401",
+    "geo": "ঢাকা",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "BX-10"
+    ],
+    "actions": [],
+    "balance_after": 99700,
+    "facts": {
+     "txn.geo_is_home": false
+    },
+    "explanation": "HOLD by BX-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "rail": "NPSB",
+    "device_id": "D-7401",
+    "geo": "কুড়িগ্রাম",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "মোঃ রহিম",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "BX-20"
+    ],
+    "actions": [],
+    "balance_after": 99700,
+    "facts": {
+     "txn.geo_is_home": true
+    },
+    "explanation": "DECLINE by BX-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "rail": "NPSB",
+    "device_id": "D-7401",
+    "geo": "কুড়িগ্রাম",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "মো: রহিম",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99600,
+    "facts": {
+     "txn.geo_is_home": true
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "rail": "NPSB",
+    "device_id": "D-7401",
+    "geo": "কুড়িগ্রাম",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "রহিম স্টোর ",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99500,
+    "facts": {
+     "txn.geo_is_home": true
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 8,
+    "received_at": "2026-12-10T21:07:02+06:00",
+    "ts": "2026-12-10T21:07:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "rail": "NPSB",
+    "device_id": "D-7401",
+    "geo": "কুড়িগ্রাম",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "রহিম স্টোর",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "BX-20"
+    ],
+    "actions": [],
+    "balance_after": 99500,
+    "facts": {
+     "txn.geo_is_home": true
+    },
+    "explanation": "DECLINE by BX-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 9,
+    "received_at": "2026-12-10T21:08:02+06:00",
+    "ts": "2026-12-10T21:08:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "amount": 100,
+    "biller_category": "বিদ্যুৎ"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "BX-05"
+    ],
+    "actions": [],
+    "balance_after": 99400,
+    "facts": {
+     "txn.geo_is_home": null
+    },
+    "explanation": "APPROVE by BX-05 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 10,
+    "received_at": "2026-12-10T21:09:02+06:00",
+    "ts": "2026-12-10T21:09:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "amount": 100,
+    "biller_category": "বিদ্যুত"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99300,
+    "facts": {
+     "txn.geo_is_home": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 11,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-7401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "কুড়িগ্রাম",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7401",
+    "amount": 100,
+    "agent_id": "AG-1",
+    "geo": "কুড়িগ্রাম"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99200,
+    "facts": {
+     "txn.geo_is_home": true
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-174",
+    "seq": 12,
+    "received_at": "2026-12-10T21:15:02+06:00",
+    "ts": "2026-12-10T21:15:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

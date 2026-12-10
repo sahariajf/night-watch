@@ -1,0 +1,1172 @@
+{
+ "night": "HARD-78",
+ "path": "hard",
+ "note": "Twenty transfers with Bangla, Banglish and mixed memos sent at once and shuffled, two of them twice. Every answer carries the previous transfer's memo as a graded fact, so both the order and the exact Bangla text must survive the burst. Five holds, then the analysts run out.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    4,
+    5,
+    7,
+    2,
+    6,
+    3,
+    8,
+    9,
+    13,
+    10,
+    12,
+    11,
+    19,
+    16,
+    17,
+    14,
+    18,
+    15,
+    20,
+    21
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 1,
+    "received_at": "2026-12-10T21:30:02+06:00",
+    "ts": "2026-12-10T21:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-7801",
+       "customer_id": "C-7801",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H78-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "BU-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the memo of the latest earlier transfer from the same account is equal to \"কখনো না\", decline it as mule activity and keep checking the rest."
+       },
+       {
+        "id": "BU-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the memo contains any of these, ignoring case: \"জরুরি\", \"joruri\", hold it for the analysts as a social engineering scam and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 4,
+    "received_at": "2026-12-10T21:30:08+06:00",
+    "ts": "2026-12-10T21:30:06+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "ভাড়া"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99700,
+    "facts": {
+     "f.last_memo": "জরুরি টাকা"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 5,
+    "received_at": "2026-12-10T21:30:10+06:00",
+    "ts": "2026-12-10T21:30:08+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "JORURI bhai"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 99600,
+    "facts": {
+     "f.last_memo": "ভাড়া"
+    },
+    "explanation": "HOLD by BU-10 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 5,
+    "received_at": "2026-12-10T21:30:10+06:00",
+    "ts": "2026-12-10T21:30:08+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "JORURI bhai"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 99600,
+    "facts": {
+     "f.last_memo": "ভাড়া"
+    },
+    "explanation": "HOLD by BU-10 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 7,
+    "received_at": "2026-12-10T21:30:14+06:00",
+    "ts": "2026-12-10T21:30:12+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "কোড ১২৩"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99400,
+    "facts": {
+     "f.last_memo": "বই"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 2,
+    "received_at": "2026-12-10T21:30:04+06:00",
+    "ts": "2026-12-10T21:30:02+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "বাজার"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "f.last_memo": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 6,
+    "received_at": "2026-12-10T21:30:12+06:00",
+    "ts": "2026-12-10T21:30:10+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "বই"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99500,
+    "facts": {
+     "f.last_memo": "JORURI bhai"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 3,
+    "received_at": "2026-12-10T21:30:06+06:00",
+    "ts": "2026-12-10T21:30:04+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "জরুরি টাকা"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "f.last_memo": "বাজার"
+    },
+    "explanation": "HOLD by BU-10 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 8,
+    "received_at": "2026-12-10T21:30:16+06:00",
+    "ts": "2026-12-10T21:30:14+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "খুব জরুরি"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 99300,
+    "facts": {
+     "f.last_memo": "কোড ১২৩"
+    },
+    "explanation": "HOLD by BU-10 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 9,
+    "received_at": "2026-12-10T21:30:18+06:00",
+    "ts": "2026-12-10T21:30:16+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "চা ☕"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99200,
+    "facts": {
+     "f.last_memo": "খুব জরুরি"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 13,
+    "received_at": "2026-12-10T21:30:26+06:00",
+    "ts": "2026-12-10T21:30:24+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "ঈদ মোবারক"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98800,
+    "facts": {
+     "f.last_memo": "জরুরী"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 10,
+    "received_at": "2026-12-10T21:30:20+06:00",
+    "ts": "2026-12-10T21:30:18+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "joruri!!"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 99100,
+    "facts": {
+     "f.last_memo": "চা ☕"
+    },
+    "explanation": "HOLD by BU-10 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 12,
+    "received_at": "2026-12-10T21:30:24+06:00",
+    "ts": "2026-12-10T21:30:22+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "জরুরী"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98900,
+    "facts": {
+     "f.last_memo": "স্কুল ফি"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 11,
+    "received_at": "2026-12-10T21:30:22+06:00",
+    "ts": "2026-12-10T21:30:20+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "স্কুল ফি"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99000,
+    "facts": {
+     "f.last_memo": "joruri!!"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 19,
+    "received_at": "2026-12-10T21:30:38+06:00",
+    "ts": "2026-12-10T21:30:36+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "জরুরি না"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 98200,
+    "facts": {
+     "f.last_memo": "taka pathalam"
+    },
+    "explanation": "APPROVE by BU-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 16,
+    "received_at": "2026-12-10T21:30:32+06:00",
+    "ts": "2026-12-10T21:30:30+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "জরুরি"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 98500,
+    "facts": {
+     "f.last_memo": "মা"
+    },
+    "explanation": "APPROVE by BU-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 16,
+    "received_at": "2026-12-10T21:30:32+06:00",
+    "ts": "2026-12-10T21:30:30+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "জরুরি"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 98500,
+    "facts": {
+     "f.last_memo": "মা"
+    },
+    "explanation": "APPROVE by BU-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 17,
+    "received_at": "2026-12-10T21:30:34+06:00",
+    "ts": "2026-12-10T21:30:32+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "ধন্যবাদ 🙏"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98400,
+    "facts": {
+     "f.last_memo": "জরুরি"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 14,
+    "received_at": "2026-12-10T21:30:28+06:00",
+    "ts": "2026-12-10T21:30:26+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "Joruri দরকার"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "BU-10"
+    ],
+    "actions": [],
+    "balance_after": 98700,
+    "facts": {
+     "f.last_memo": "ঈদ মোবারক"
+    },
+    "explanation": "HOLD by BU-10 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 18,
+    "received_at": "2026-12-10T21:30:36+06:00",
+    "ts": "2026-12-10T21:30:34+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "taka pathalam"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98300,
+    "facts": {
+     "f.last_memo": "ধন্যবাদ 🙏"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 15,
+    "received_at": "2026-12-10T21:30:30+06:00",
+    "ts": "2026-12-10T21:30:28+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "মা"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98600,
+    "facts": {
+     "f.last_memo": "Joruri দরকার"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 20,
+    "received_at": "2026-12-10T21:30:40+06:00",
+    "ts": "2026-12-10T21:30:38+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "শেষ"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98100,
+    "facts": {
+     "f.last_memo": "জরুরি না"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 21,
+    "received_at": "2026-12-10T21:30:42+06:00",
+    "ts": "2026-12-10T21:30:40+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "rail": "NPSB",
+    "device_id": "D-7801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100,
+    "memo": "উপায় নম্বর"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98000,
+    "facts": {
+     "f.last_memo": "শেষ"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 22,
+    "received_at": "2026-12-10T21:31:02+06:00",
+    "ts": "2026-12-10T21:31:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-7801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-7801",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 97900,
+    "facts": {
+     "f.last_memo": "উপায় নম্বর"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-178",
+    "seq": 23,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

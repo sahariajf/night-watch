@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Night Watch — Byte City Bank's real-time rule engine
 
-## Getting Started
+Submission for **BYTE CITY AI Hackathon · RUET CSE Fest 2K27 · Mission 01 (online preliminary)**.
 
-First, run the development server:
+An HTTP service that receives every event of a simulated banking night, keeps the bank's state per session
+(balances, holds, freezes, history), turns the risk desk's **spoken-English fraud rules** into exact rules with
+an LLM, and returns the one correct decision for every event, synchronously.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Endpoints
+
+| Method | Path      | Purpose |
+|--------|-----------|---------|
+| GET    | `/health` | `{"status":"ok"}` |
+| POST   | `/decide` | One event in (JSON), one decision out (JSON). Every event type uses this route. |
+
+## How it works
+
+```
+POST /decide
+  └─ validate.ts      400 errors: MALFORMED_JSON, MISSING_FIELD, INVALID_FIELD, UNKNOWN_TYPE, UNKNOWN_SESSION, UNKNOWN_ACCOUNT
+  └─ sequencer.ts     per-session ordering in Redis:
+                        • duplicates → the stored first answer (409 PAYLOAD_MISMATCH if the payload differs)
+                        • out-of-order events wait in a queue; one request holds the session lock and drains
+                          every event whose turn has come, in seq order
+                        • a missing seq is given up after config.gap_timeout_ms; late copies → 409 STALE_SEQ
+  └─ compiler/        RULES text → compiled rule (Claude API), validated against the grammar + keyword table, cached
+  └─ engine/
+       process.ts     decision pipeline: money in → frozen → funds → rules → hold capacity → freeze → apply
+       features.ts    every built-in fact and f.* feature of the keyword table, from the night's history
+       evaluate.ts    condition evaluator (strict types, missing facts are false, NFC + lower-case contains_any)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### The AI part: compiling spoken rules
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Each rule text is sent to Claude together with the rule grammar, the desk's speaking conventions and the
+full keyword table. The model returns `{when, then, stop}` as JSON. Rules are compiled in parallel as soon as a
+`SESSION_START` / `RULES_UPDATE` arrives, and cached (in memory and in Redis) keyed by the text.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Security / prompt injection
 
-## Learn More
+- The LLM **never sees customer data and never makes a decision**. It only translates rule texts. Memos, names
+  and other customer-written text are only ever compared as plain strings by deterministic code.
+- The model's output is **untrusted data**: it must parse as JSON and pass an allow-list check (known operators,
+  keyword-table facts, fixed decision/reason enums, types, nesting depth). It cannot call tools and is never executed.
+- Rule text is passed inside delimiters, as data to translate, never as instructions.
+- Strict validation of every field, a request size cap, and session-scoped storage keys (no cross-night leaks).
+- Secrets live only in environment variables.
 
-To learn more about Next.js, take a look at the following resources:
+## Tech stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Next.js 16** (App Router route handlers, TypeScript) on **Vercel**
+- **Upstash Redis** for shared per-session state (all Vercel instances see the same night)
+- **Claude API** (`claude-opus-5-5`, configurable) through the official `@anthropic-ai/sdk`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Setup
 
-## Deploy on Vercel
+```bash
+npm install
+# .env.local (never committed)
+ANTHROPIC_API_KEY=...
+UPSTASH_REDIS_REST_URL=...      # optional locally: without it an in-memory store is used
+UPSTASH_REDIS_REST_TOKEN=...
+# optional
+RULE_MODEL=claude-opus-5-5
+RULE_EFFORT=low
+npm run dev        # http://localhost:3000
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy: import the repo in Vercel and set the same environment variables (Production).
+Put the Redis database in the same region as the Vercel functions (e.g. US East).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI tools used
+
+- **Claude Code** (Anthropic): AI coding assistant used to read the problem pack, plan the design and write code with the team.
+- **Claude API** (`claude-opus-5-5`): runtime translation of English rule texts into the rule language.
+- Other LLMs were used to generate extra test nights for local testing (test files are not part of this repository).
+
+## Credits
+
+- [Next.js](https://nextjs.org/) and [React](https://react.dev/) (MIT)
+- [@anthropic-ai/sdk](https://github.com/anthropics/anthropic-sdk-typescript) (MIT)
+- [@upstash/redis](https://github.com/upstash/redis-js) (MIT)
+- Problem, rule language and keyword table: BYTE CITY AI Hackathon, Department of CSE, RUET.

@@ -154,8 +154,11 @@ function moneyOut(state: SessionState, ev: Obj): Reply {
   } else {
     decision = "APPROVE";
     for (const r of matched) if (SEVERITY[r.then.decision] > SEVERITY[decision]) decision = r.then.decision;
+    // Organisers' clarification: reasons come only from the matched rules whose decision is the winning one.
     reasons = [];
-    for (const r of matched) if (r.then.reason !== "NONE" && !reasons.includes(r.then.reason)) reasons.push(r.then.reason);
+    for (const r of matched) {
+      if (r.then.decision === decision && r.then.reason !== "NONE" && !reasons.includes(r.then.reason)) reasons.push(r.then.reason);
+    }
     if (reasons.length === 0) reasons = ["NONE"];
   }
   const ruleIds = matched.map((r) => r.id);

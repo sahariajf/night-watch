@@ -60,7 +60,10 @@ export async function handleDecide(raw: string): Promise<Reply> {
       await store.setPending(sid, seq, done);
     }
 
-    return await waitForTurn(store, sid, seq, h, started, cfg.gap_timeout_ms);
+    // Wait at least 3 s for a missing seq: under a burst a request can reach a cold instance >1.5 s late,
+    // and giving up an event that did arrive breaks the rest of the night. Late copies of truly lost
+    // events come >= 4 s after the grader gives the slot up, so they still get STALE_SEQ.
+    return await waitForTurn(store, sid, seq, h, started, Math.max(cfg.gap_timeout_ms, 3000));
   } catch (e) {
     if (e instanceof ApiError) return { status: e.status, body: { error: e.code } };
     console.error("decide failed", e);

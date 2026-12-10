@@ -60,6 +60,70 @@ function checkRule(raw: unknown): { rule: Translated; unknownFacts: string[] } {
   };
 }
 
+const REASON_WORDS: [string, string][] = [
+  ["ACCOUNT_TAKEOVER", "account takeover"],
+  ["MULE_ACTIVITY", "mule activity"],
+  ["SOCIAL_ENGINEERING_SCAM", "social engineering scam"],
+  ["CARD_TESTING", "card testing"],
+  ["DORMANT_REACTIVATION", "dormant reactivation"],
+  ["NONE", "no fraud reason"],
+];
+const DECISION_WORDS: [string, RegExp][] = [
+  ["APPROVE", /\bapprove it\b/],
+  ["HOLD", /\bhold it\b/],
+  ["DECLINE", /\bdecline it\b/],
+];
+
+function collect(c: Cond, nums: number[], strs: string[], facts: string[]) {
+  if ("all" in c) c.all.forEach((x) => collect(x, nums, strs, facts));
+  else if ("any" in c) c.any.forEach((x) => collect(x, nums, strs, facts));
+  else if ("not" in c) collect(c.not, nums, strs, facts);
+  else {
+    facts.push(c.fact);
+    for (const v of Array.isArray(c.value) ? c.value : [c.value]) {
+      if (typeof v === "number") nums.push(v);
+      else if (typeof v === "string") strs.push(v.normalize("NFC"));
+    }
+  }
+}
+
+/**
+ * Checks a translation against what the text itself fixes, without any model: the desk always says the
+ * outcome with the same words, numbers in digits and open text in double quotes (Rule Language 1.7).
+ * Returns what disagrees, or null. It only speaks up when the text is unambiguous.
+ */
+export function crossCheck(text: string, rule: Translated): string | null {
+  const problems: string[] = [];
+  const nums: number[] = [];
+  const strs: string[] = [];
+  const facts: string[] = [];
+  collect(rule.when, nums, strs, facts);
+
+  const digits = new Set(text.match(/\d+/g) ?? []);
+  for (const n of nums) if (!digits.has(String(Math.abs(n)))) problems.push(`the number ${n} is not in the text`);
+  for (const f of facts) {
+    const m = /^f\..*_(\d+)m(_inc)?$/.exec(f);
+    if (m && !digits.has(m[1])) problems.push(`${f} has a ${m[1]}-minute window the text does not mention`);
+  }
+  for (const q of text.match(/"[^"]*"/g) ?? []) {
+    if (!strs.includes(q.slice(1, -1).normalize("NFC"))) problems.push(`the quoted value ${q} is missing or altered; copy it exactly`);
+  }
+
+  // Outcome words, read outside the quoted values.
+  const plain = text.replace(/"[^"]*"/g, '""').toLowerCase().replace(/[\u2019`]/g, "'");
+  const decisions = DECISION_WORDS.filter(([, re]) => re.test(plain)).map(([d]) => d);
+  if (decisions.length === 1 && decisions[0] !== rule.then.decision) problems.push(`the text says the decision is ${decisions[0]}`);
+  const reasons = REASON_WORDS.filter(([, w]) => plain.includes(w)).map(([r]) => r);
+  if (reasons.length === 1 && reasons[0] !== rule.then.reason) problems.push(`the text says the reason is ${reasons[0]}`);
+  const freeze = plain.includes("freeze the account");
+  if (freeze !== rule.then.freeze) problems.push(`freeze must be ${freeze}`);
+  const stop = plain.includes("don't check any further rules");
+  const go = plain.includes("keep checking the rest");
+  if (stop !== go && rule.stop !== stop) problems.push(`stop must be ${stop}`);
+
+  return problems.length ? problems.join("; ") : null;
+}
+
 function extractJson(text: string): unknown {
   const a = text.indexOf("{");
   const b = text.lastIndexOf("}");
@@ -94,12 +158,23 @@ async function callModel(text: string, feedback: string | null, timeoutMs: numbe
 async function translate(text: string, deadline: number): Promise<Translated> {
   let feedback: string | null = null;
   let lastUnknown: Translated | null = null;
+  let doubted: Translated | null = null; // a well-formed answer that disagreed with the text's own words
   for (let attempt = 0; attempt < 2; attempt++) {
     const left = deadline - Date.now();
     if (left < 1500) break;
     try {
       const reply = await callModel(text, feedback, left);
       const { rule, unknownFacts } = checkRule(extractJson(reply));
+      const problem = crossCheck(text, rule);
+      if (problem) {
+        console.error("translation disagrees with the text:", problem, JSON.stringify({ text, rule }));
+        // Ask once more if there is time; otherwise (or if it still disagrees) use what we have.
+        if (attempt === 0 && deadline - Date.now() >= 3000) {
+          doubted = rule;
+          feedback = `it does not match the text: ${problem}. Re-read the text and return the corrected JSON object only.`;
+          continue;
+        }
+      }
       if (unknownFacts.length === 0) return rule;
       lastUnknown = rule;
       feedback = `these fact names are not keywords of the table: ${unknownFacts.join(", ")}. Use the exact keyword, or "undefined.<description>" if the table truly has none.`;
@@ -110,6 +185,7 @@ async function translate(text: string, deadline: number): Promise<Translated> {
     }
   }
   if (lastUnknown) return lastUnknown; // unknown names read as missing, as the spec requires
+  if (doubted) return doubted; // the second try failed outright: the first answer is still a valid rule
   throw new Error("could not translate rule text");
 }
 

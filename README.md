@@ -82,6 +82,23 @@ Deploy: import the repo in Vercel and set the same environment variables (Produc
 The functions are pinned to Singapore (`sin1`, see `vercel.json`); the Redis database is in the same region,
 so every state read and write stays inside one region.
 
+## Testing
+
+`tests/nights/` holds 72 test nights in the official format of `Night_Watch_Night_0.json`: the practice night
+from the problem pack plus 71 harder nights we wrote (features, ledger, holds, freezes, out-of-order delivery,
+duplicates, lost events, concurrency, validation, rule wording and prompt-injection attempts).
+`tests/run-nights.mjs` replays them like the grader: `seq` deliveries one at a time, each out-of-order block
+concurrently, then compares status, error, decision, reason_codes, matched_rules, actions, balance_after and
+every facts value, and prints PASS/FAIL per delivery with the expected and actual value of every failed field.
+
+```bash
+npm test                 # all nights against the deployed service
+npm run test:local       # all nights against http://localhost:3000 (npm run dev first)
+node tests/run-nights.mjs live tests/nights/hard-04-ledger-holds.json   # one night
+```
+
+Each run uses fresh session ids, so it can be repeated. Reports are written to `tests/reports/` (not committed).
+
 ## AI tools used
 
 - **Claude Code** (Anthropic): AI coding assistant used to read the problem pack, plan the design and write code with the team.

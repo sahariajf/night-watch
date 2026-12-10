@@ -1,0 +1,1072 @@
+{
+ "night": "HARD-27",
+ "path": "hard",
+ "note": "Concurrency and loss together: 30 payments one second apart, 6 of them never delivered (one single, one pair, two more singles, and the last), the other 24 sent at once and shuffled. Counts must include only what arrived, the gaps must be given up without stalling the burst, SESSION_END has to wait out the missing last event, and the late copies are stale.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    6,
+    4,
+    7,
+    2,
+    8,
+    3,
+    14,
+    15,
+    16,
+    9,
+    13,
+    10,
+    21,
+    23,
+    22,
+    17,
+    19,
+    18,
+    24,
+    28,
+    30,
+    29,
+    25,
+    26
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 1,
+    "received_at": "2026-12-10T22:10:02+06:00",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:10:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 30,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-2701",
+       "customer_id": "C-2701",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H27-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "B-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 10 minutes before this one is 10 or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 6,
+    "received_at": "2026-12-10T22:10:08+06:00",
+    "ts": "2026-12-10T22:10:06+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99600,
+    "facts": {
+     "f.out_count_10m": 3
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 4,
+    "received_at": "2026-12-10T22:10:06+06:00",
+    "ts": "2026-12-10T22:10:04+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99700,
+    "facts": {
+     "f.out_count_10m": 2
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 7,
+    "received_at": "2026-12-10T22:10:09+06:00",
+    "ts": "2026-12-10T22:10:07+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99500,
+    "facts": {
+     "f.out_count_10m": 4
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 2,
+    "received_at": "2026-12-10T22:10:04+06:00",
+    "ts": "2026-12-10T22:10:02+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "f.out_count_10m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 8,
+    "received_at": "2026-12-10T22:10:10+06:00",
+    "ts": "2026-12-10T22:10:08+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99400,
+    "facts": {
+     "f.out_count_10m": 5
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 3,
+    "received_at": "2026-12-10T22:10:05+06:00",
+    "ts": "2026-12-10T22:10:03+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "f.out_count_10m": 1
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 14,
+    "received_at": "2026-12-10T22:10:16+06:00",
+    "ts": "2026-12-10T22:10:14+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99000,
+    "facts": {
+     "f.out_count_10m": 9
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 15,
+    "received_at": "2026-12-10T22:10:17+06:00",
+    "ts": "2026-12-10T22:10:15+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98900,
+    "facts": {
+     "f.out_count_10m": 10
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 16,
+    "received_at": "2026-12-10T22:10:18+06:00",
+    "ts": "2026-12-10T22:10:16+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98800,
+    "facts": {
+     "f.out_count_10m": 11
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 9,
+    "received_at": "2026-12-10T22:10:11+06:00",
+    "ts": "2026-12-10T22:10:09+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99300,
+    "facts": {
+     "f.out_count_10m": 6
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 13,
+    "received_at": "2026-12-10T22:10:15+06:00",
+    "ts": "2026-12-10T22:10:13+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99100,
+    "facts": {
+     "f.out_count_10m": 8
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 10,
+    "received_at": "2026-12-10T22:10:12+06:00",
+    "ts": "2026-12-10T22:10:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99200,
+    "facts": {
+     "f.out_count_10m": 7
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 21,
+    "received_at": "2026-12-10T22:10:23+06:00",
+    "ts": "2026-12-10T22:10:21+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98400,
+    "facts": {
+     "f.out_count_10m": 15
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 23,
+    "received_at": "2026-12-10T22:10:25+06:00",
+    "ts": "2026-12-10T22:10:23+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98200,
+    "facts": {
+     "f.out_count_10m": 17
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 22,
+    "received_at": "2026-12-10T22:10:24+06:00",
+    "ts": "2026-12-10T22:10:22+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98300,
+    "facts": {
+     "f.out_count_10m": 16
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 17,
+    "received_at": "2026-12-10T22:10:19+06:00",
+    "ts": "2026-12-10T22:10:17+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98700,
+    "facts": {
+     "f.out_count_10m": 12
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 19,
+    "received_at": "2026-12-10T22:10:21+06:00",
+    "ts": "2026-12-10T22:10:19+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98500,
+    "facts": {
+     "f.out_count_10m": 14
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 18,
+    "received_at": "2026-12-10T22:10:20+06:00",
+    "ts": "2026-12-10T22:10:18+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98600,
+    "facts": {
+     "f.out_count_10m": 13
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 24,
+    "received_at": "2026-12-10T22:10:26+06:00",
+    "ts": "2026-12-10T22:10:24+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98100,
+    "facts": {
+     "f.out_count_10m": 18
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 28,
+    "received_at": "2026-12-10T22:10:30+06:00",
+    "ts": "2026-12-10T22:10:28+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 97800,
+    "facts": {
+     "f.out_count_10m": 21
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 30,
+    "received_at": "2026-12-10T22:10:32+06:00",
+    "ts": "2026-12-10T22:10:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 97600,
+    "facts": {
+     "f.out_count_10m": 23
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 29,
+    "received_at": "2026-12-10T22:10:31+06:00",
+    "ts": "2026-12-10T22:10:29+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 97700,
+    "facts": {
+     "f.out_count_10m": 22
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 25,
+    "received_at": "2026-12-10T22:10:27+06:00",
+    "ts": "2026-12-10T22:10:25+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 98000,
+    "facts": {
+     "f.out_count_10m": 19
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 26,
+    "received_at": "2026-12-10T22:10:28+06:00",
+    "ts": "2026-12-10T22:10:26+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 97900,
+    "facts": {
+     "f.out_count_10m": 20
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 32,
+    "received_at": "2026-12-10T22:11:02+06:00",
+    "ts": "2026-12-10T22:11:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 11,
+    "received_at": "2026-12-10T22:10:13+06:00",
+    "ts": "2026-12-10T22:10:11+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-127",
+    "seq": 31,
+    "received_at": "2026-12-10T22:10:33+06:00",
+    "ts": "2026-12-10T22:10:31+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 150000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2701",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  }
+ ]
+}

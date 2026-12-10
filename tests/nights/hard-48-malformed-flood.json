@@ -1,0 +1,1628 @@
+{
+ "night": "HARD-48",
+ "path": "hard",
+ "note": "A broken or hostile channel sends 45 invalid requests, one problem each, between six valid events: wrong types, impossible values, missing and null fields, unknown types, accounts and sessions, bodies that are not JSON objects. Each gets its exact 400 code, takes no seq's turn and leaves no trace: the counts and the balance of the valid events stay exact.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-4801",
+       "customer_id": "C-4801",
+       "balance": 20000
+      }
+     ],
+     "rules": {
+      "version": "H48-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "MF-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 10 minutes before this one is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       },
+       {
+        "id": "MF-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If what the customer could still spend from the account just before this event is less than 0 Taka, decline it with no fraud reason and keep checking the rest."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 0
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": -1
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1.5
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": "100"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": true
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": null
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": "",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T25:00:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:00:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": 20261210,
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": "{}",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "soon",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 19000,
+    "facts": {
+     "f.out_count_10m": 0,
+     "account.balance": 20000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 0,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": -3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": "7",
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 2.5,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": null,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": "{'session_id':'HN-148'}",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_TYPE"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "PAYMENT",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_TYPE"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": "C-4801",
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {},
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": null,
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "general",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": "[]",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": -1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 18000,
+    "facts": {
+     "f.out_count_10m": 1,
+     "account.balance": 19000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 1.2,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": 5,
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "npsb",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": null,
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": "12",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": "X-1",
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-13-01"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": 20261201
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": null,
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": "{\"session_id\":\"HN-148\",\"seq\":3,}",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4899",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_ACCOUNT"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148-GHOST",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_SESSION"
+   }
+  },
+  {
+   "event": "true",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "rail": "NPSB",
+    "device_id": "D-4801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "MF-10"
+    ],
+    "actions": [],
+    "balance_after": 17000,
+    "facts": {
+     "f.out_count_10m": 2,
+     "account.balance": 18000
+    },
+    "explanation": "HOLD by MF-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 4,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "amount": 18000,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "MF-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.out_count_10m": 3,
+     "account.balance": 18000
+    },
+    "explanation": "HOLD by MF-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 18000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4801",
+    "amount": 1,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-148",
+    "seq": 8,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

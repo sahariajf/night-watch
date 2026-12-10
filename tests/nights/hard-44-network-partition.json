@@ -1,0 +1,683 @@
+{
+ "night": "HARD-44",
+ "path": "hard",
+ "note": "Half the night is lost on the network: a SIM swap, a payment, a FRAUD verdict, a failed login, a salary and four events in a row. What never arrived never happened: the takeover rule cannot see the lost SIM swap, the lost verdict releases nothing, the lost salary is not credited. Every late copy is STALE_SEQ and changes nothing, which the final balance proves.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    5,
+    3,
+    2
+   ]
+  },
+  {
+   "kind": "ooo",
+   "order": [
+    10,
+    8,
+    7
+   ]
+  },
+  {
+   "kind": "ooo",
+   "order": [
+    15,
+    13,
+    11
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 1,
+    "received_at": "2026-12-10T21:59:02+06:00",
+    "ts": "2026-12-10T21:59:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:59:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-4401",
+       "customer_id": "C-4401",
+       "balance": 60000
+      }
+     ],
+     "rules": {
+      "version": "H44-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "NP-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 10 minutes before this one is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       },
+       {
+        "id": "NP-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the whole minutes since the customer's latest earlier SIM swap is 30 or less and the customer failed to log in 2 or more times in the 20 minutes before this event, decline it as an account takeover, freeze the account and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 5,
+    "received_at": "2026-12-10T22:04:02+06:00",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "rail": "NPSB",
+    "device_id": "D-4401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 59000,
+    "facts": {
+     "f.mins_since_sim_swap": null,
+     "f.failed_logins_20m": 2,
+     "f.out_count_10m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 3,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 10,
+    "received_at": "2026-12-10T22:09:02+06:00",
+    "ts": "2026-12-10T22:09:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 1,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "NP-20"
+    ],
+    "actions": [],
+    "balance_after": 57500,
+    "facts": {
+     "f.mins_since_sim_swap": null,
+     "f.failed_logins_20m": 2,
+     "f.out_count_10m": 3
+    },
+    "explanation": "HOLD by NP-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 8,
+    "received_at": "2026-12-10T22:07:02+06:00",
+    "ts": "2026-12-10T22:07:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 500,
+    "agent_id": "AG-1",
+    "geo": "Dhaka"
+   },
+   "wave": "ooo",
+   "block": 1,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "NP-20"
+    ],
+    "actions": [],
+    "balance_after": 58000,
+    "facts": {
+     "f.mins_since_sim_swap": null,
+     "f.failed_logins_20m": 2,
+     "f.out_count_10m": 2
+    },
+    "explanation": "HOLD by NP-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 7,
+    "received_at": "2026-12-10T22:06:02+06:00",
+    "ts": "2026-12-10T22:06:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 1,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 58500,
+    "facts": {
+     "f.mins_since_sim_swap": null,
+     "f.failed_logins_20m": 2,
+     "f.out_count_10m": 1
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 15,
+    "received_at": "2026-12-10T22:13:02+06:00",
+    "ts": "2026-12-10T22:13:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 2,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 57500,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 13,
+    "received_at": "2026-12-10T22:11:02+06:00",
+    "ts": "2026-12-10T22:11:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "rail": "NPSB",
+    "device_id": "D-4401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 500
+   },
+   "wave": "ooo",
+   "block": 2,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "NP-10"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-4401"
+     }
+    ],
+    "balance_after": 57500,
+    "facts": {
+     "f.mins_since_sim_swap": 1,
+     "f.failed_logins_20m": 2,
+     "f.out_count_10m": 4
+    },
+    "explanation": "DECLINE by NP-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 11,
+    "received_at": "2026-12-10T22:10:02+06:00",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "type": "SIM_SWAP",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    }
+   },
+   "wave": "ooo",
+   "block": 2,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 4,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "SIM_SWAP",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    }
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 6,
+    "received_at": "2026-12-10T22:05:02+06:00",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 9,
+    "received_at": "2026-12-10T22:08:02+06:00",
+    "ts": "2026-12-10T22:08:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 8,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 12,
+    "received_at": "2026-12-10T22:10:32+06:00",
+    "ts": "2026-12-10T22:10:30+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 14,
+    "received_at": "2026-12-10T22:12:02+06:00",
+    "ts": "2026-12-10T22:12:00+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 5000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 20,
+    "received_at": "2026-12-10T22:18:02+06:00",
+    "ts": "2026-12-10T22:18:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 100,
+    "source_country": "AE"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 57600,
+    "explanation": "APPROVE: 100 credited to A-4401."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 16,
+    "received_at": "2026-12-10T22:14:02+06:00",
+    "ts": "2026-12-10T22:14:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 19,
+    "received_at": "2026-12-10T22:17:02+06:00",
+    "ts": "2026-12-10T22:17:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 21,
+    "received_at": "2026-12-10T22:20:02+06:00",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-144",
+    "seq": 17,
+    "received_at": "2026-12-10T22:15:02+06:00",
+    "ts": "2026-12-10T22:15:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 22000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4401",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "night": "HARD-24",
+ "path": "hard",
+ "note": "An invalid event does not take its seq's turn. When the valid copy never comes in time the next seq waits out the gap and the slot is given up: the valid copy, and any other payload for that seq, is then STALE_SEQ (not PAYLOAD_MISMATCH). When the valid copy comes at once it is processed normally. Invalid copies never enter history, so the counts stay exact.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 1,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-2401",
+       "customer_id": "C-2401",
+       "balance": 10000
+      }
+     ],
+     "rules": {
+      "version": "H24-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "G-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 10 minutes before this one is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9900,
+    "facts": {
+     "f.out_count_10m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 3,
+    "received_at": "2026-12-10T22:00:17+06:00",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": -5,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 4,
+    "received_at": "2026-12-10T22:00:22+06:00",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9800,
+    "facts": {
+     "f.out_count_10m": 1
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 3,
+    "received_at": "2026-12-10T22:00:17+06:00",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 3,
+    "received_at": "2026-12-10T22:00:17+06:00",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 999,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 5,
+    "received_at": "2026-12-10T22:00:27+06:00",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 5,
+    "received_at": "2026-12-10T22:00:27+06:00",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "G-20"
+    ],
+    "actions": [],
+    "balance_after": 9700,
+    "facts": {
+     "f.out_count_10m": 2
+    },
+    "explanation": "HOLD by G-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 6,
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-0000",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_ACCOUNT"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 7,
+    "received_at": "2026-12-10T22:00:37+06:00",
+    "ts": "2026-12-10T22:00:35+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "G-20"
+    ],
+    "actions": [],
+    "balance_after": 9600,
+    "facts": {
+     "f.out_count_10m": 3
+    },
+    "explanation": "HOLD by G-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 6,
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 4,
+    "received_at": "2026-12-10T22:00:22+06:00",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9800,
+    "facts": {
+     "f.out_count_10m": 1
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 4,
+    "received_at": "2026-12-10T22:00:22+06:00",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 25000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2401",
+    "amount": 101,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "PAYLOAD_MISMATCH"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 8,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "SESSION_CLOSE"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_TYPE"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-124",
+    "seq": 8,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

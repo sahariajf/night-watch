@@ -1,0 +1,384 @@
+{
+ "night": "HARD-65",
+ "path": "hard",
+ "note": "The desk names a type when it differs from the fact's: \"the number 0\" matches an account opened today, \"the string \\\"0\\\"\" never matches a number, a list mixing 500 and the string \"600\" matches only 500, a boolean never equals the string \"false\", and a real false does.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 50,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-6501",
+       "customer_id": "C-6501",
+       "balance": 100000
+      },
+      {
+       "account_id": "A-6502",
+       "customer_id": "C-6502",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H65-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "TY-40",
+        "priority": 40,
+        "enabled": true,
+        "text": "If whether this is a transfer to a payee this customer has never paid before is equal to the string \"false\", decline it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "TY-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the days since the customer was last active before tonight is equal to the string \"0\", decline it as mule activity, freeze the account and don't check any further rules."
+       },
+       {
+        "id": "TY-50",
+        "priority": 50,
+        "enabled": true,
+        "text": "If whether the bank's analysts have confirmed this payee as a fraudster is false and the amount is 700 Taka or more, hold it for the analysts as an account takeover and don't check any further rules."
+       },
+       {
+        "id": "TY-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the days since the customer's account was opened is equal to the number 0, hold it for the analysts as mule activity and don't check any further rules."
+       },
+       {
+        "id": "TY-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the amount is one of 500, the string \"600\", decline it with no fraud reason and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 0,
+     "last_active_days": 0
+    },
+    "account_id": "A-6501",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "TY-10"
+    ],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "counterparty.is_new": null,
+     "counterparty.confirmed_fraud": null
+    },
+    "explanation": "HOLD by TY-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6502",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 100,
+     "last_active_days": 5
+    },
+    "account_id": "A-6502",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "counterparty.is_new": null,
+     "counterparty.confirmed_fraud": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6502",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 100,
+     "last_active_days": 5
+    },
+    "account_id": "A-6502",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "TY-30"
+    ],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "counterparty.is_new": null,
+     "counterparty.confirmed_fraud": null
+    },
+    "explanation": "DECLINE by TY-30 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6502",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 100,
+     "last_active_days": 5
+    },
+    "account_id": "A-6502",
+    "amount": 600,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99300,
+    "facts": {
+     "counterparty.is_new": null,
+     "counterparty.confirmed_fraud": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-6502",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 100,
+     "last_active_days": 5
+    },
+    "account_id": "A-6502",
+    "rail": "NPSB",
+    "device_id": "D-6502",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 700
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "TY-50"
+    ],
+    "actions": [],
+    "balance_after": 98600,
+    "facts": {
+     "counterparty.is_new": false,
+     "counterparty.confirmed_fraud": false
+    },
+    "explanation": "HOLD by TY-50 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-6502",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 100,
+     "last_active_days": 5
+    },
+    "account_id": "A-6502",
+    "rail": "NPSB",
+    "device_id": "D-6502",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 699
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 97901,
+    "facts": {
+     "counterparty.is_new": false,
+     "counterparty.confirmed_fraud": false
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 8,
+    "received_at": "2026-12-10T21:07:02+06:00",
+    "ts": "2026-12-10T21:07:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6502",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 100,
+     "last_active_days": 5
+    },
+    "account_id": "A-6502",
+    "amount": 700,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 97201,
+    "facts": {
+     "counterparty.is_new": null,
+     "counterparty.confirmed_fraud": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-165",
+    "seq": 9,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

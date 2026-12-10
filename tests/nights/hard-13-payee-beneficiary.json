@@ -1,0 +1,725 @@
+{
+ "night": "HARD-13",
+ "path": "hard",
+ "note": "Payee facts: minutes since THIS customer last added the payee (another customer's add does not count, a second add restarts the clock), a payee's earlier senders across three customers, an internal payee that becomes a confirmed fraudster through a FRAUD verdict on a held transfer.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 1,
+    "received_at": "2026-12-10T21:55:02+06:00",
+    "ts": "2026-12-10T21:55:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:55:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 10,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-1301",
+       "customer_id": "C-1301",
+       "balance": 100000
+      },
+      {
+       "account_id": "A-1302",
+       "customer_id": "C-1302",
+       "balance": 100000
+      },
+      {
+       "account_id": "A-1303",
+       "customer_id": "C-1303",
+       "balance": 50000
+      }
+     ],
+     "rules": {
+      "version": "H13-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "P-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the number of different sending accounts among the earlier transfers to the same payee account in the 60 minutes before this one, not counting this one, is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       },
+       {
+        "id": "P-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If whether the bank's analysts have confirmed this payee as a fraudster is true, decline it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "P-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the full minutes since this customer last added this payee as a beneficiary is 10 or less, hold it for the analysts as a social engineering scam and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "BENEFICIARY_ADD",
+    "customer": {
+     "id": "C-1301",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "beneficiary": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 3,
+    "received_at": "2026-12-10T22:05:02+06:00",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "type": "BENEFICIARY_ADD",
+    "customer": {
+     "id": "C-1302",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "beneficiary": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 4,
+    "received_at": "2026-12-10T22:10:02+06:00",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1301",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1301",
+    "rail": "NPSB",
+    "device_id": "D-1301",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "P-20"
+    ],
+    "actions": [],
+    "balance_after": 99000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": 10,
+     "f.payers_60m": 0
+    },
+    "explanation": "HOLD by P-20 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 5,
+    "received_at": "2026-12-10T22:10:03+06:00",
+    "ts": "2026-12-10T22:10:01+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1302",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1302",
+    "rail": "NPSB",
+    "device_id": "D-1302",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "P-20"
+    ],
+    "actions": [],
+    "balance_after": 99000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": 5,
+     "f.payers_60m": 1
+    },
+    "explanation": "HOLD by P-20 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 6,
+    "received_at": "2026-12-10T22:15:03+06:00",
+    "ts": "2026-12-10T22:15:01+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1303",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 4000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1303",
+    "rail": "NPSB",
+    "device_id": "D-1303",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P",
+     "first_seen": null
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "P-30"
+    ],
+    "actions": [],
+    "balance_after": 49000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.payers_60m": 2
+    },
+    "explanation": "HOLD by P-30 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 7,
+    "received_at": "2026-12-10T22:16:02+06:00",
+    "ts": "2026-12-10T22:16:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1301",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1301",
+    "rail": "NPSB",
+    "device_id": "D-1301",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "P-30"
+    ],
+    "actions": [],
+    "balance_after": 98000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": 16,
+     "f.payers_60m": 3
+    },
+    "explanation": "HOLD by P-30 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 8,
+    "received_at": "2026-12-10T22:17:02+06:00",
+    "ts": "2026-12-10T22:17:00+06:00",
+    "type": "BENEFICIARY_ADD",
+    "customer": {
+     "id": "C-1301",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "beneficiary": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 9,
+    "received_at": "2026-12-10T22:20:02+06:00",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1301",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1301",
+    "rail": "NPSB",
+    "device_id": "D-1301",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 500
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "P-20"
+    ],
+    "actions": [],
+    "balance_after": 97500,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": 3,
+     "f.payers_60m": 3
+    },
+    "explanation": "HOLD by P-20 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 10,
+    "received_at": "2026-12-10T22:21:02+06:00",
+    "ts": "2026-12-10T22:21:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1301",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1301",
+    "rail": "INTERNAL",
+    "device_id": "D-1301",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-1303",
+     "bank": "Byte City Bank",
+     "name": "Payee A-1303",
+     "first_seen": null
+    },
+    "amount": 5000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 92500,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.payers_60m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 11,
+    "received_at": "2026-12-10T22:22:02+06:00",
+    "ts": "2026-12-10T22:22:00+06:00",
+    "type": "BENEFICIARY_ADD",
+    "customer": {
+     "id": "C-1302",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "beneficiary": {
+     "account_id": "A-1303",
+     "bank": "Eastern Bank",
+     "name": "Payee A-1303"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 12,
+    "received_at": "2026-12-10T22:23:02+06:00",
+    "ts": "2026-12-10T22:23:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1302",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1302",
+    "rail": "INTERNAL",
+    "device_id": "D-1302",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-1303",
+     "bank": "Byte City Bank",
+     "name": "Payee A-1303",
+     "first_seen": null
+    },
+    "amount": 2000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "P-20"
+    ],
+    "actions": [],
+    "balance_after": 97000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": 1,
+     "f.payers_60m": 1
+    },
+    "explanation": "HOLD by P-20 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 13,
+    "received_at": "2026-12-10T22:24:02+06:00",
+    "ts": "2026-12-10T22:24:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 12,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 14,
+    "received_at": "2026-12-10T22:25:02+06:00",
+    "ts": "2026-12-10T22:25:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1301",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 40000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1301",
+    "rail": "INTERNAL",
+    "device_id": "D-1301",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-1303",
+     "bank": "Byte City Bank",
+     "name": "Payee A-1303",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "P-10"
+    ],
+    "actions": [],
+    "balance_after": 92500,
+    "facts": {
+     "counterparty.confirmed_fraud": true,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.payers_60m": 2
+    },
+    "explanation": "DECLINE by P-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 15,
+    "received_at": "2026-12-10T22:26:02+06:00",
+    "ts": "2026-12-10T22:26:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1303",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 4000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1303",
+    "rail": "NPSB",
+    "device_id": "D-1303",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 300
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "P-30"
+    ],
+    "actions": [],
+    "balance_after": 53700,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.payers_60m": 3
+    },
+    "explanation": "HOLD by P-30 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 16,
+    "received_at": "2026-12-10T23:26:03+06:00",
+    "ts": "2026-12-10T23:26:01+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1303",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 4000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1303",
+    "rail": "NPSB",
+    "device_id": "D-1303",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-P",
+     "bank": "Eastern Bank",
+     "name": "Payee X-P",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 300
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 53400,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.payers_60m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-113",
+    "seq": 17,
+    "received_at": "2026-12-10T23:30:02+06:00",
+    "ts": "2026-12-10T23:30:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

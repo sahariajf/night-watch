@@ -1,0 +1,489 @@
+{
+ "night": "HARD-38",
+ "path": "hard",
+ "note": "An expat family's remittance is lost on the network. Its late copy is STALE_SEQ and must not credit the account, so the cash-out that counted on it is INSUFFICIENT_FUNDS. The bank then re-sends the money as a new event and the rest of the night must add up to the Taka.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 3,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-3801",
+       "customer_id": "C-3801",
+       "balance": 1000
+      }
+     ],
+     "rules": {
+      "version": "H38-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "RM-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If what the customer could still spend from the account just before this event is less than 0 Taka, decline it with no fraud reason and keep checking the rest."
+       },
+       {
+        "id": "RM-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of earlier MFS cash-outs from the same account in the 10 minutes before this one is 2 or more and the largest amount among the earlier MFS cash-outs from the same account in the 45 minutes before this one is 20000 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 80000,
+    "source_country": "AE"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 81000,
+    "explanation": "APPROVE: 80000 credited to A-3801."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 25000,
+    "agent_id": "AG-1",
+    "geo": "Sylhet"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 56000,
+    "facts": {
+     "f.cashouts_10m": 0,
+     "f.cash_max_45m": null,
+     "account.balance": 81000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 25000,
+    "agent_id": "AG-2",
+    "geo": "Sylhet"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 31000,
+    "facts": {
+     "f.cashouts_10m": 1,
+     "f.cash_max_45m": 25000,
+     "account.balance": 56000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 25000,
+    "agent_id": "AG-3",
+    "geo": "Sylhet"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "RM-10"
+    ],
+    "actions": [],
+    "balance_after": 6000,
+    "facts": {
+     "f.cashouts_10m": 2,
+     "f.cash_max_45m": 25000,
+     "account.balance": 31000
+    },
+    "explanation": "HOLD by RM-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 120000,
+    "source_country": "SA"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "STALE_SEQ"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 25000,
+    "agent_id": "AG-4",
+    "geo": "Sylhet"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 6000,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 8,
+    "received_at": "2026-12-10T21:07:02+06:00",
+    "ts": "2026-12-10T21:07:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 120000,
+    "source_country": "SA"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 126000,
+    "explanation": "APPROVE: 120000 credited to A-3801."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 9,
+    "received_at": "2026-12-10T21:08:02+06:00",
+    "ts": "2026-12-10T21:08:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 25000,
+    "agent_id": "AG-4",
+    "geo": "Sylhet"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "RM-10"
+    ],
+    "actions": [],
+    "balance_after": 101000,
+    "facts": {
+     "f.cashouts_10m": 4,
+     "f.cash_max_45m": 25000,
+     "account.balance": 126000
+    },
+    "explanation": "HOLD by RM-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 10,
+    "received_at": "2026-12-10T21:09:02+06:00",
+    "ts": "2026-12-10T21:09:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 6,
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 11,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 9,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 12,
+    "received_at": "2026-12-10T21:11:02+06:00",
+    "ts": "2026-12-10T21:11:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "rail": "NPSB",
+    "device_id": "D-3801",
+    "geo": "Sylhet",
+    "counterparty": {
+     "account_id": "X-HOME",
+     "bank": "Eastern Bank",
+     "name": "Payee X-HOME",
+     "first_seen": "2020-01-01"
+    },
+    "amount": 126000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "RM-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.cashouts_10m": 5,
+     "f.cash_max_45m": 25000,
+     "account.balance": 126000
+    },
+    "explanation": "HOLD by RM-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 13,
+    "received_at": "2026-12-10T21:12:02+06:00",
+    "ts": "2026-12-10T21:12:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3801",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "36-45",
+     "avg_monthly_out": 15000,
+     "home_geo": "Sylhet",
+     "account_age_days": 2600,
+     "last_active_days": 4
+    },
+    "account_id": "A-3801",
+    "amount": 1,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-138",
+    "seq": 14,
+    "received_at": "2026-12-10T21:15:02+06:00",
+    "ts": "2026-12-10T21:15:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

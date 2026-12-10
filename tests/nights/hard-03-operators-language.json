@@ -1,0 +1,1094 @@
+{
+ "night": "HARD-03",
+ "path": "hard",
+ "note": "Rule engine: strict types (number 1 vs true, string \"7000\" vs 7000), neq / not_in on missing facts, exact string equality, contains_any with NFC + lower-casing (decomposed accents, Bangla U+09DF), empty lists and groups, an undefined concept and an undefined window, not over a missing fact, priority ties broken by code point (R-10 before R-9, Zeta before alpha), negative priority, 5 levels of nesting, amounts above 32 bits, ruleset defaults HOLD and DECLINE.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 2,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-401",
+       "customer_id": "C-401",
+       "balance": 6000000000
+      },
+      {
+       "account_id": "A-402",
+       "customer_id": "C-402",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H3-R1",
+      "default": {
+       "decision": "HOLD",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "alpha",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the payee's name is one of \"Rahim Store\", \"rahim store\", \"Rahim Store \" then approve it with no fraud reason and don't check any further rules."
+       },
+       {
+        "id": "R-9",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the memo contains any of these, ignoring case: \"pin\", decline it as a social engineering scam and don't check any further rules."
+       },
+       {
+        "id": "T-02",
+        "priority": 0,
+        "enabled": true,
+        "text": "If the amount is none of these: the string \"7000\", the string \"8000\"; and the merchant's country is none of these: \"BD\"; decline it as card testing and don't check any further rules."
+       },
+       {
+        "id": "Zeta",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the payee's name is equal to \"Rahim Store\" and the payee's bank is something other than \"Byte City Bank\", decline it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "R-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the memo contains any of these, ignoring case: \"জরুরি\", \"Café\", \"PIN\", \"দয়া\", hold it for the analysts as a social engineering scam and don't check any further rules."
+       },
+       {
+        "id": "T-01",
+        "priority": -5,
+        "enabled": true,
+        "text": "If whether this is a transfer to a payee this customer has never paid before equals the number 1, decline it as an account takeover, freeze the account and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 7000,
+    "memo": "Dinner at CAFÉ Rio"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "R-10"
+    ],
+    "actions": [],
+    "balance_after": 5999993000,
+    "facts": {
+     "counterparty.is_new": true
+    },
+    "explanation": "HOLD by R-10 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 500,
+    "memo": "spinning class fee"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "R-10"
+    ],
+    "actions": [],
+    "balance_after": 5999992500,
+    "facts": {
+     "counterparty.is_new": false
+    },
+    "explanation": "HOLD by R-10 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-402",
+     "segment": "GENERAL",
+     "age_band": "60+",
+     "avg_monthly_out": 25000,
+     "home_geo": "Cumilla",
+     "account_age_days": 2500,
+     "last_active_days": 1
+    },
+    "account_id": "A-402",
+    "amount": 900,
+    "agent_id": "AG-1",
+    "geo": "Cumilla",
+    "memo": "দয়া করে পাঠান"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "R-10"
+    ],
+    "actions": [],
+    "balance_after": 99100,
+    "facts": {
+     "counterparty.is_new": null
+    },
+    "explanation": "APPROVE by R-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Sonali Bank",
+     "name": "Rahim Store",
+     "first_seen": "2026-01-01"
+    },
+    "amount": 1000,
+    "memo": null
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "Zeta"
+    ],
+    "actions": [],
+    "balance_after": 5999992500,
+    "facts": {
+     "counterparty.is_new": false
+    },
+    "explanation": "DECLINE by Zeta (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Sonali Bank",
+     "name": "rahim store",
+     "first_seen": "2026-01-01"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "alpha"
+    ],
+    "actions": [],
+    "balance_after": 5999991500,
+    "facts": {
+     "counterparty.is_new": false
+    },
+    "explanation": "APPROVE by alpha (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "INTERNAL",
+    "device_id": "D-401",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "A-402",
+     "bank": "Byte City Bank",
+     "name": "Rahim Store",
+     "first_seen": "2026-01-01"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "alpha"
+    ],
+    "actions": [],
+    "balance_after": 5999990500,
+    "facts": {
+     "counterparty.is_new": false
+    },
+    "explanation": "APPROVE by alpha (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 8,
+    "received_at": "2026-12-10T21:07:02+06:00",
+    "ts": "2026-12-10T21:07:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "amount": 7000,
+    "card_id": "K-9",
+    "merchant": {
+     "id": "M-100",
+     "category": "ELECTRONICS",
+     "country": "IN"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "T-02"
+    ],
+    "actions": [],
+    "balance_after": 5999990500,
+    "facts": {
+     "counterparty.is_new": null
+    },
+    "explanation": "DECLINE by T-02 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 9,
+    "received_at": "2026-12-10T21:08:02+06:00",
+    "ts": "2026-12-10T21:08:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "amount": 7000,
+    "card_id": "K-9",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 5999983500,
+    "facts": {
+     "counterparty.is_new": null
+    },
+    "explanation": "APPROVE by the ruleset default (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 10,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "amount": 300,
+    "card_id": "K-9",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "bd"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "T-02"
+    ],
+    "actions": [],
+    "balance_after": 5999983500,
+    "facts": {
+     "counterparty.is_new": null
+    },
+    "explanation": "DECLINE by T-02 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 11,
+    "received_at": "2026-12-10T22:00:03+06:00",
+    "ts": "2026-12-10T22:00:01+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "amount": 450,
+    "biller_category": "WATER"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 5999983050,
+    "facts": {
+     "counterparty.is_new": null
+    },
+    "explanation": "HOLD by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 12,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-3",
+     "bank": "Sonali Bank",
+     "name": "Rahim Store ",
+     "first_seen": "2026-01-01"
+    },
+    "amount": 2500,
+    "memo": ""
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "alpha"
+    ],
+    "actions": [],
+    "balance_after": 5999980550,
+    "facts": {
+     "counterparty.is_new": false
+    },
+    "explanation": "APPROVE by alpha (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 13,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H3-R2",
+     "default": {
+      "decision": "DECLINE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "T-10",
+       "priority": 80,
+       "enabled": true,
+       "text": "Approve it with no fraud reason and don't check any further rules when either the amount is 5000000000 Taka or more, or both of these hold: first, it is not the case that either the customer's age band is one of \"18-25\", \"26-35\" or the days since the customer was last active before tonight is less than 365; second, the amount as a whole percentage of the customer's average monthly outgoing amount is more than 100000000."
+      },
+      {
+       "id": "T-07",
+       "priority": 50,
+       "enabled": true,
+       "text": "If the transfer rail is one of an empty list of values, which is never true, decline it as mule activity and don't check any further rules."
+      },
+      {
+       "id": "T-05",
+       "priority": 30,
+       "enabled": true,
+       "text": "If both of these hold: it is not the case that the customer's fraud risk score is 80 or more; the kind of bill is equal to \"LOAN\"; then decline it with no fraud reason and don't check any further rules."
+      },
+      {
+       "id": "T-09",
+       "priority": 70,
+       "enabled": true,
+       "text": "If the memo is missing or null and the place where the event was made is not equal to \"Dhaka\", hold it for the analysts as a dormant reactivation and don't check any further rules."
+      },
+      {
+       "id": "T-06",
+       "priority": 40,
+       "enabled": true,
+       "text": "If the customer failed to log in 0 or more times in the 15 minutes before this event, decline it as an account takeover and don't check any further rules."
+      },
+      {
+       "id": "T-08",
+       "priority": 60,
+       "enabled": true,
+       "text": "If both of these hold: the MFS agent who paid the cash out is none of an empty list of values; all of an empty list of conditions are met, which is always true; then approve it with no fraud reason and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 14,
+    "received_at": "2026-12-10T22:03:02+06:00",
+    "ts": "2026-12-10T22:03:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "amount": 1200,
+    "biller_category": "LOAN"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "T-05"
+    ],
+    "actions": [],
+    "balance_after": 5999980550,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 120000
+    },
+    "explanation": "DECLINE by T-05 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 15,
+    "received_at": "2026-12-10T22:04:02+06:00",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "amount": 1200,
+    "biller_category": "loan"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 5999980550,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 120000
+    },
+    "explanation": "DECLINE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 16,
+    "received_at": "2026-12-10T22:05:02+06:00",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-402",
+     "segment": "GENERAL",
+     "age_band": "60+",
+     "avg_monthly_out": 25000,
+     "home_geo": "Cumilla",
+     "account_age_days": 2500,
+     "last_active_days": 1
+    },
+    "account_id": "A-402",
+    "amount": 1000,
+    "agent_id": "AG-2",
+    "geo": "Dhaka"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "T-08"
+    ],
+    "actions": [],
+    "balance_after": 99100,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 4
+    },
+    "explanation": "APPROVE by T-08 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 17,
+    "received_at": "2026-12-10T22:06:02+06:00",
+    "ts": "2026-12-10T22:06:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-4",
+     "bank": "Eastern Bank",
+     "name": "Payee X-4",
+     "first_seen": null
+    },
+    "amount": 1000001,
+    "memo": "invoice 7781"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "T-10"
+    ],
+    "actions": [],
+    "balance_after": 5998980549,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 100000100
+    },
+    "explanation": "APPROVE by T-10 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 18,
+    "received_at": "2026-12-10T22:07:02+06:00",
+    "ts": "2026-12-10T22:07:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-4",
+     "bank": "Eastern Bank",
+     "name": "Payee X-4",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000000,
+    "memo": "invoice 7782"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 5998980549,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 100000000
+    },
+    "explanation": "DECLINE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 19,
+    "received_at": "2026-12-10T22:08:02+06:00",
+    "ts": "2026-12-10T22:08:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-5",
+     "bank": "Eastern Bank",
+     "name": "Payee X-5",
+     "first_seen": null
+    },
+    "amount": 5000000000,
+    "memo": "property"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "T-10"
+    ],
+    "actions": [],
+    "balance_after": 998980549,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 500000000000
+    },
+    "explanation": "APPROVE by T-10 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 20,
+    "received_at": "2026-12-10T22:09:02+06:00",
+    "ts": "2026-12-10T22:09:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-5",
+     "bank": "Eastern Bank",
+     "name": "Payee X-5",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 300
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [
+     "T-09"
+    ],
+    "actions": [],
+    "balance_after": 998980249,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 30000
+    },
+    "explanation": "HOLD by T-09 (DORMANT_REACTIVATION)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 21,
+    "received_at": "2026-12-10T22:10:02+06:00",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-401",
+     "segment": "EXPAT_FAMILY",
+     "age_band": "46-59",
+     "avg_monthly_out": 0,
+     "home_geo": "Chattogram",
+     "account_age_days": 3000,
+     "last_active_days": 400
+    },
+    "account_id": "A-401",
+    "rail": "NPSB",
+    "device_id": "D-401",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-5",
+     "bank": "Eastern Bank",
+     "name": "Payee X-5",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 300,
+    "memo": ""
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 998980249,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 30000
+    },
+    "explanation": "DECLINE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 22,
+    "received_at": "2026-12-10T22:11:02+06:00",
+    "ts": "2026-12-10T22:11:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-402",
+     "segment": "GENERAL",
+     "age_band": "60+",
+     "avg_monthly_out": 25000,
+     "home_geo": "Cumilla",
+     "account_age_days": 2500,
+     "last_active_days": 1
+    },
+    "account_id": "A-402",
+    "rail": "NPSB",
+    "device_id": "D-402",
+    "geo": "Cumilla",
+    "counterparty": {
+     "account_id": "X-6",
+     "bank": "Eastern Bank",
+     "name": "Payee X-6",
+     "first_seen": null
+    },
+    "amount": 400,
+    "memo": null
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "T-09"
+    ],
+    "actions": [],
+    "balance_after": 98700,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 1
+    },
+    "explanation": "APPROVE by T-09 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 23,
+    "received_at": "2026-12-10T22:12:02+06:00",
+    "ts": "2026-12-10T22:12:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-402",
+     "segment": "GENERAL",
+     "age_band": "60+",
+     "avg_monthly_out": 25000,
+     "home_geo": "Cumilla",
+     "account_age_days": 2500,
+     "last_active_days": 1
+    },
+    "account_id": "A-402",
+    "rail": "NPSB",
+    "device_id": "D-402",
+    "geo": "Cumilla",
+    "counterparty": {
+     "account_id": "X-6",
+     "bank": "Eastern Bank",
+     "name": "Payee X-6",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 400,
+    "memo": "x"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98700,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 1
+    },
+    "explanation": "DECLINE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-103",
+    "seq": 24,
+    "received_at": "2026-12-10T22:15:02+06:00",
+    "ts": "2026-12-10T22:15:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

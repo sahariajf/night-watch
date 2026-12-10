@@ -1,0 +1,632 @@
+{
+ "night": "HARD-18",
+ "path": "hard",
+ "note": "Evaluation order. In each ruleset every enabled rule matches and stops, so matched_rules names whichever is evaluated first: ties by code point (\"Rule-3\" before \"rule-10\" before \"rule-2\"; \"9\" < \"B\" < \"_\" < \"a\"; \"f\" before \"é\"; \"R-1 \" before \"R-1!\" before \"R-10\"), priorities below -2^31 and above 2^32, a disabled first rule, a stop rule that does not match.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 1,
+    "received_at": "2026-12-10T20:00:02+06:00",
+    "ts": "2026-12-10T20:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T20:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 20,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-1801",
+       "customer_id": "C-1801",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H18-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "rule-2",
+        "priority": 5,
+        "enabled": true,
+        "text": "If the amount is 1 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+       },
+       {
+        "id": "rule-10",
+        "priority": 5,
+        "enabled": true,
+        "text": "If the amount is 1 Taka or more, decline it as card testing and don't check any further rules."
+       },
+       {
+        "id": "Rule-3",
+        "priority": 5,
+        "enabled": true,
+        "text": "If the amount is 1 Taka or more, approve it with no fraud reason and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 2,
+    "received_at": "2026-12-10T20:01:02+06:00",
+    "ts": "2026-12-10T20:01:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1801",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "Rule-3"
+    ],
+    "actions": [],
+    "balance_after": 99990,
+    "facts": {},
+    "explanation": "APPROVE by Rule-3 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 3,
+    "received_at": "2026-12-10T20:02:02+06:00",
+    "ts": "2026-12-10T20:02:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H18-R2",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "mid",
+       "priority": 0,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+      },
+      {
+       "id": "big",
+       "priority": 4294967296,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, decline it as card testing and don't check any further rules."
+      },
+      {
+       "id": "neg",
+       "priority": -1,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, approve it with no fraud reason and don't check any further rules."
+      },
+      {
+       "id": "low",
+       "priority": -2147483649,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, hold it for the analysts as an account takeover and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 4,
+    "received_at": "2026-12-10T20:03:02+06:00",
+    "ts": "2026-12-10T20:03:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1801",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "low"
+    ],
+    "actions": [],
+    "balance_after": 99980,
+    "facts": {},
+    "explanation": "HOLD by low (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 5,
+    "received_at": "2026-12-10T20:04:02+06:00",
+    "ts": "2026-12-10T20:04:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H18-R3",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "a",
+       "priority": 7,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+      },
+      {
+       "id": "B",
+       "priority": 7,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, decline it as card testing and don't check any further rules."
+      },
+      {
+       "id": "_",
+       "priority": 7,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, approve it with no fraud reason and don't check any further rules."
+      },
+      {
+       "id": "9",
+       "priority": 7,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, decline it with no fraud reason and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 6,
+    "received_at": "2026-12-10T20:05:02+06:00",
+    "ts": "2026-12-10T20:05:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1801",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "9"
+    ],
+    "actions": [],
+    "balance_after": 99980,
+    "facts": {},
+    "explanation": "DECLINE by 9 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 7,
+    "received_at": "2026-12-10T20:06:02+06:00",
+    "ts": "2026-12-10T20:06:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H18-R4",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "é",
+       "priority": 3,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+      },
+      {
+       "id": "f",
+       "priority": 3,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, decline it as card testing and don't check any further rules."
+      },
+      {
+       "id": "ক",
+       "priority": 3,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, approve it with no fraud reason and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 8,
+    "received_at": "2026-12-10T20:07:02+06:00",
+    "ts": "2026-12-10T20:07:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1801",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "f"
+    ],
+    "actions": [],
+    "balance_after": 99980,
+    "facts": {},
+    "explanation": "DECLINE by f (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 9,
+    "received_at": "2026-12-10T20:08:02+06:00",
+    "ts": "2026-12-10T20:08:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H18-R5",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "top",
+       "priority": 1,
+       "enabled": false,
+       "text": "If the amount is 1 Taka or more, decline it as card testing and don't check any further rules."
+      },
+      {
+       "id": "never",
+       "priority": 2,
+       "enabled": true,
+       "text": "If the amount is 999999999 Taka or more, decline it as an account takeover, freeze the account and don't check any further rules."
+      },
+      {
+       "id": "second",
+       "priority": 3,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, hold it for the analysts as an account takeover and don't check any further rules."
+      },
+      {
+       "id": "third",
+       "priority": 4,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, approve it with no fraud reason and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 10,
+    "received_at": "2026-12-10T20:09:02+06:00",
+    "ts": "2026-12-10T20:09:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1801",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "second"
+    ],
+    "actions": [],
+    "balance_after": 99970,
+    "facts": {},
+    "explanation": "HOLD by second (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 11,
+    "received_at": "2026-12-10T20:10:02+06:00",
+    "ts": "2026-12-10T20:10:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H18-R6",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "R-10",
+       "priority": 9,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+      },
+      {
+       "id": "R-1",
+       "priority": 9,
+       "enabled": false,
+       "text": "If the amount is 1 Taka or more, decline it as card testing and don't check any further rules."
+      },
+      {
+       "id": "R-1 ",
+       "priority": 9,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, approve it with no fraud reason and don't check any further rules."
+      },
+      {
+       "id": "R-1!",
+       "priority": 9,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, decline it with no fraud reason and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 12,
+    "received_at": "2026-12-10T20:11:02+06:00",
+    "ts": "2026-12-10T20:11:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1801",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "R-1 "
+    ],
+    "actions": [],
+    "balance_after": 99960,
+    "facts": {},
+    "explanation": "APPROVE by R-1  (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 13,
+    "received_at": "2026-12-10T20:12:02+06:00",
+    "ts": "2026-12-10T20:12:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H18-R7",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "A",
+       "priority": 2,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+      },
+      {
+       "id": "Z",
+       "priority": 1,
+       "enabled": true,
+       "text": "If the amount is 1 Taka or more, decline it with no fraud reason and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 14,
+    "received_at": "2026-12-10T20:13:02+06:00",
+    "ts": "2026-12-10T20:13:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1801",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "Z"
+    ],
+    "actions": [],
+    "balance_after": 99960,
+    "facts": {},
+    "explanation": "DECLINE by Z (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-118",
+    "seq": 15,
+    "received_at": "2026-12-10T20:30:02+06:00",
+    "ts": "2026-12-10T20:30:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

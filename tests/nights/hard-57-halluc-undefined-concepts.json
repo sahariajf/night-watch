@@ -1,0 +1,341 @@
+{
+ "night": "HARD-57",
+ "path": "hard",
+ "note": "Rules about things the table does not define: a credit score, an account tier, monthly income, beneficiaries added in the last hour. A missing fact is false in a comparison, true under \"is missing or null\", and true under \"it is not the case that\". Mapping \"monthly income\" to the average monthly outgoing amount, or counting the beneficiary add that did happen, changes the answers.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-157",
+    "seq": 1,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 50,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-5701",
+       "customer_id": "C-5701",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H57-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "UC-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the customer's monthly income is less than 1000000 Taka, decline it as mule activity, freeze the account and don't check any further rules."
+       },
+       {
+        "id": "UC-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If both of these hold: the customer's credit score is missing or null; the amount is 9000 Taka or more; then hold it for the analysts as an account takeover and don't check any further rules."
+       },
+       {
+        "id": "UC-05",
+        "priority": 5,
+        "enabled": true,
+        "text": "If the number of beneficiaries the customer added in the 60 minutes before this event is 1 or more, approve it with no fraud reason and don't check any further rules."
+       },
+       {
+        "id": "UC-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If both of these hold: it is not the case that the customer's account tier is equal to \"PLATINUM\"; the amount is 5000 Taka or more; then decline it with no fraud reason and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-157",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "type": "BENEFICIARY_ADD",
+    "customer": {
+     "id": "C-5701",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "beneficiary": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-157",
+    "seq": 3,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5701",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5701",
+    "rail": "NPSB",
+    "device_id": "D-5701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {},
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-157",
+    "seq": 4,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5701",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5701",
+    "rail": "NPSB",
+    "device_id": "D-5701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 5000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "UC-20"
+    ],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {},
+    "explanation": "DECLINE by UC-20 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-157",
+    "seq": 5,
+    "received_at": "2026-12-10T22:03:02+06:00",
+    "ts": "2026-12-10T22:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5701",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5701",
+    "rail": "NPSB",
+    "device_id": "D-5701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 9000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "UC-10"
+    ],
+    "actions": [],
+    "balance_after": 90900,
+    "facts": {},
+    "explanation": "HOLD by UC-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-157",
+    "seq": 6,
+    "received_at": "2026-12-10T22:04:02+06:00",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5701",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5701",
+    "rail": "NPSB",
+    "device_id": "D-5701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 4999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 85901,
+    "facts": {},
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-157",
+    "seq": 7,
+    "received_at": "2026-12-10T22:05:02+06:00",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5701",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5701",
+    "rail": "NPSB",
+    "device_id": "D-5701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 8999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "UC-20"
+    ],
+    "actions": [],
+    "balance_after": 85901,
+    "facts": {},
+    "explanation": "DECLINE by UC-20 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-157",
+    "seq": 8,
+    "received_at": "2026-12-10T22:10:02+06:00",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

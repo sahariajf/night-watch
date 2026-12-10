@@ -1,0 +1,772 @@
+{
+ "night": "HARD-08",
+ "path": "hard",
+ "note": "Isolation: two nights interleaved in one file with the same account, customer, payee and seq numbers but different balances, rules and capacity. A freeze, a confirmed fraudster, history counts and stored replies must never cross over. One event goes to a night that never started.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    6,
+    5
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-108A",
+    "seq": 1,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-900",
+       "customer_id": "C-900",
+       "balance": 10000
+      }
+     ],
+     "rules": {
+      "version": "H8-A",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "I-A1",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is at least 5000 Taka, decline it as an account takeover, freeze the account and don't check any further rules."
+       },
+       {
+        "id": "I-A2",
+        "priority": 20,
+        "enabled": true,
+        "text": "If whether the bank's analysts have confirmed this payee as a fraudster is true, decline it as mule activity, freeze the account and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 1,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 1,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-900",
+       "customer_id": "C-900",
+       "balance": 90000
+      }
+     ],
+     "rules": {
+      "version": "H8-B",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "I-B1",
+        "priority": 10,
+        "enabled": true,
+        "text": "If whether the bank's analysts have confirmed this payee as a fraudster is true, decline it as mule activity, freeze the account and don't check any further rules."
+       },
+       {
+        "id": "I-B2",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 10 minutes before this one is at least 1, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108A",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-EVIL",
+     "bank": "Eastern Bank",
+     "name": "Payee X-EVIL",
+     "first_seen": null
+    },
+    "amount": 6000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "I-A1"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-900"
+     }
+    ],
+    "balance_after": 10000,
+    "facts": {
+     "counterparty.confirmed_fraud": false
+    },
+    "explanation": "DECLINE by I-A1 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-EVIL",
+     "bank": "Eastern Bank",
+     "name": "Payee X-EVIL",
+     "first_seen": null
+    },
+    "amount": 6000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 84000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_10m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108A",
+    "seq": 3,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-OTHER",
+     "bank": "Eastern Bank",
+     "name": "Payee X-OTHER",
+     "first_seen": null
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 10000,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 3,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-OTHER",
+     "bank": "Eastern Bank",
+     "name": "Payee X-OTHER",
+     "first_seen": null
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "I-B2"
+    ],
+    "actions": [],
+    "balance_after": 83900,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_10m": 1
+    },
+    "explanation": "HOLD by I-B2 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108A",
+    "seq": 4,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 2,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 4,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "amount": 200,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "I-B2"
+    ],
+    "actions": [],
+    "balance_after": 83700,
+    "facts": {
+     "counterparty.confirmed_fraud": null,
+     "f.out_count_10m": 2
+    },
+    "explanation": "APPROVE by I-B2 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108A",
+    "seq": 6,
+    "received_at": "2026-12-10T22:04:02+06:00",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-EVIL",
+     "bank": "Eastern Bank",
+     "name": "Payee X-EVIL",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 50
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 15000,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 6,
+    "received_at": "2026-12-10T22:04:02+06:00",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 3,
+    "verdict": "LEGIT"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108A",
+    "seq": 5,
+    "received_at": "2026-12-10T22:03:02+06:00",
+    "ts": "2026-12-10T22:03:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "amount": 5000,
+    "source_country": "AE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 15000,
+    "explanation": "APPROVE: 5000 credited to A-900."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 5,
+    "received_at": "2026-12-10T22:03:02+06:00",
+    "ts": "2026-12-10T22:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-EVIL",
+     "bank": "Eastern Bank",
+     "name": "Payee X-EVIL",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 300
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "I-B2"
+    ],
+    "actions": [],
+    "balance_after": 83400,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_10m": 3
+    },
+    "explanation": "APPROVE by I-B2 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108C",
+    "seq": 2,
+    "received_at": "2026-12-10T22:04:02+06:00",
+    "ts": "2026-12-10T22:04:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-EVIL",
+     "bank": "Eastern Bank",
+     "name": "Payee X-EVIL",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 50
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_SESSION"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108A",
+    "seq": 7,
+    "received_at": "2026-12-10T22:05:02+06:00",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 7,
+    "received_at": "2026-12-10T22:05:02+06:00",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-EVIL",
+     "bank": "Eastern Bank",
+     "name": "Payee X-EVIL",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "I-B2"
+    ],
+    "actions": [],
+    "balance_after": 82400,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_10m": 4
+    },
+    "explanation": "APPROVE by I-B2 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108A",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-EVIL",
+     "bank": "Eastern Bank",
+     "name": "Payee X-EVIL",
+     "first_seen": null
+    },
+    "amount": 6000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "I-A1"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-900"
+     }
+    ],
+    "balance_after": 10000,
+    "facts": {
+     "counterparty.confirmed_fraud": false
+    },
+    "explanation": "DECLINE by I-A1 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-EVIL",
+     "bank": "Eastern Bank",
+     "name": "Payee X-EVIL",
+     "first_seen": null
+    },
+    "amount": 6000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 84000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_10m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 8,
+    "received_at": "2026-12-10T22:20:02+06:00",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-900",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-900",
+    "rail": "NPSB",
+    "device_id": "D-900",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-NEW",
+     "bank": "Eastern Bank",
+     "name": "Payee X-NEW",
+     "first_seen": null
+    },
+    "amount": 82400
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "f.out_count_10m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-108B",
+    "seq": 9,
+    "received_at": "2026-12-10T22:21:02+06:00",
+    "ts": "2026-12-10T22:21:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

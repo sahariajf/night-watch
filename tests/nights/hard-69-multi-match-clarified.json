@@ -1,0 +1,453 @@
+{
+ "night": "HARD-69",
+ "path": "hard",
+ "note": "Six rules that all keep checking. Per the organisers: the strictest decision wins and reason_codes list only the reasons of the matched rules whose decision is that winner, in evaluation order, while matched_rules lists every matched rule. The freeze comes from a matched DECLINE rule.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 50,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-6901",
+       "customer_id": "C-6901",
+       "balance": 100000
+      },
+      {
+       "account_id": "A-6902",
+       "customer_id": "C-6902",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H69-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "MC-40",
+        "priority": 40,
+        "enabled": true,
+        "text": "If the amount is 400 Taka or more, hold it for the analysts as a social engineering scam and keep checking the rest."
+       },
+       {
+        "id": "MC-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the amount is 200 Taka or more, decline it as an account takeover and keep checking the rest."
+       },
+       {
+        "id": "MC-50",
+        "priority": 50,
+        "enabled": true,
+        "text": "If the amount is 1000 Taka or more, decline it as a dormant reactivation, freeze the account and keep checking the rest."
+       },
+       {
+        "id": "MC-05",
+        "priority": 5,
+        "enabled": true,
+        "text": "If the amount is 50 Taka or more, approve it with no fraud reason and keep checking the rest."
+       },
+       {
+        "id": "MC-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the amount is 300 Taka or more, decline it as mule activity and keep checking the rest."
+       },
+       {
+        "id": "MC-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is 100 Taka or more, hold it for the analysts as card testing and keep checking the rest."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6901",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6901",
+    "amount": 10,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99990,
+    "facts": {},
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6901",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6901",
+    "amount": 60,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "MC-05"
+    ],
+    "actions": [],
+    "balance_after": 99930,
+    "facts": {},
+    "explanation": "APPROVE by MC-05 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6901",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6901",
+    "amount": 150,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "MC-05",
+     "MC-10"
+    ],
+    "actions": [],
+    "balance_after": 99780,
+    "facts": {},
+    "explanation": "HOLD by MC-05, MC-10 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6901",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6901",
+    "amount": 250,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "MC-05",
+     "MC-10",
+     "MC-20"
+    ],
+    "actions": [],
+    "balance_after": 99780,
+    "facts": {},
+    "explanation": "DECLINE by MC-05, MC-10, MC-20 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6901",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6901",
+    "amount": 350,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER",
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "MC-05",
+     "MC-10",
+     "MC-20",
+     "MC-30"
+    ],
+    "actions": [],
+    "balance_after": 99780,
+    "facts": {},
+    "explanation": "DECLINE by MC-05, MC-10, MC-20, MC-30 (ACCOUNT_TAKEOVER, MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6901",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6901",
+    "amount": 450,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER",
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "MC-05",
+     "MC-10",
+     "MC-20",
+     "MC-30",
+     "MC-40"
+    ],
+    "actions": [],
+    "balance_after": 99780,
+    "facts": {},
+    "explanation": "DECLINE by MC-05, MC-10, MC-20, MC-30, MC-40 (ACCOUNT_TAKEOVER, MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 8,
+    "received_at": "2026-12-10T21:07:02+06:00",
+    "ts": "2026-12-10T21:07:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6901",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6901",
+    "amount": 1500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER",
+     "MULE_ACTIVITY",
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [
+     "MC-05",
+     "MC-10",
+     "MC-20",
+     "MC-30",
+     "MC-40",
+     "MC-50"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-6901"
+     }
+    ],
+    "balance_after": 99780,
+    "facts": {},
+    "explanation": "DECLINE by MC-05, MC-10, MC-20, MC-30, MC-40, MC-50 (ACCOUNT_TAKEOVER, MULE_ACTIVITY, DORMANT_REACTIVATION)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 9,
+    "received_at": "2026-12-10T21:08:02+06:00",
+    "ts": "2026-12-10T21:08:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6901",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6901",
+    "amount": 60,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99780,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 10,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6902",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6902",
+    "amount": 150,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "MC-05",
+     "MC-10"
+    ],
+    "actions": [],
+    "balance_after": 99850,
+    "facts": {},
+    "explanation": "HOLD by MC-05, MC-10 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-169",
+    "seq": 11,
+    "received_at": "2026-12-10T21:15:02+06:00",
+    "ts": "2026-12-10T21:15:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

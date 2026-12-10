@@ -1,0 +1,996 @@
+{
+ "night": "HARD-35",
+ "path": "hard",
+ "note": "A stolen card is tested with twelve small online charges fired within twelve seconds, sent here as one shuffled burst with two duplicates, then used for a large purchase. The count that turns charges into holds, the two analyst slots, the at-most-100 filter (one charge is 101) and the freeze that also blocks the customer's other card all depend on exact order.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    5,
+    4,
+    3,
+    8,
+    7,
+    6,
+    12,
+    13,
+    10,
+    9,
+    14,
+    11
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 1,
+    "received_at": "2026-12-10T23:10:02+06:00",
+    "ts": "2026-12-10T23:10:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T23:10:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 2,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-3501",
+       "customer_id": "C-3501",
+       "balance": 150000
+      }
+     ],
+     "rules": {
+      "version": "H35-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "CT-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the largest amount among the card payments on the same card in the 120 minutes before this one, with this one also counted, is less than 0 Taka and the number of earlier card payments on the same card in the 10 minutes before this one is 900 or more, hold it for the analysts as card testing and keep checking the rest."
+       },
+       {
+        "id": "CT-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "Decline it as card testing, freeze the account and don't check any further rules when both of these hold: the number of earlier card payments on the same card with an amount of at most 100 Taka, in the 10 minutes before this one, is 5 or more; the amount is more than 10000 Taka."
+       },
+       {
+        "id": "CT-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If all of these are true: the card was used online; the merchant's country is none of these: \"BD\"; the number of earlier card payments on the same card in the 5 minutes before this one is 8 or more; then hold it for the analysts as card testing and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 2,
+    "received_at": "2026-12-10T23:10:32+06:00",
+    "ts": "2026-12-10T23:10:30+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 2500,
+    "card_id": "K-SAFE",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147500,
+    "facts": {
+     "f.small_card_10m": 0,
+     "f.card_cnt_5m": 0,
+     "f.card_max_120m": 2500,
+     "f.card_count_10m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 5,
+    "received_at": "2026-12-10T23:11:05+06:00",
+    "ts": "2026-12-10T23:11:03+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 100,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147370,
+    "facts": {
+     "f.small_card_10m": 2,
+     "f.card_cnt_5m": 2,
+     "f.card_max_120m": 100,
+     "f.card_count_10m": 2
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 4,
+    "received_at": "2026-12-10T23:11:04+06:00",
+    "ts": "2026-12-10T23:11:02+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 20,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147470,
+    "facts": {
+     "f.small_card_10m": 1,
+     "f.card_cnt_5m": 1,
+     "f.card_max_120m": 20,
+     "f.card_count_10m": 1
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 3,
+    "received_at": "2026-12-10T23:11:03+06:00",
+    "ts": "2026-12-10T23:11:01+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 10,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147490,
+    "facts": {
+     "f.small_card_10m": 0,
+     "f.card_cnt_5m": 0,
+     "f.card_max_120m": 10,
+     "f.card_count_10m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 8,
+    "received_at": "2026-12-10T23:11:08+06:00",
+    "ts": "2026-12-10T23:11:06+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 50,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147120,
+    "facts": {
+     "f.small_card_10m": 4,
+     "f.card_cnt_5m": 5,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 5
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 7,
+    "received_at": "2026-12-10T23:11:07+06:00",
+    "ts": "2026-12-10T23:11:05+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 101,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147170,
+    "facts": {
+     "f.small_card_10m": 4,
+     "f.card_cnt_5m": 4,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 4
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 6,
+    "received_at": "2026-12-10T23:11:06+06:00",
+    "ts": "2026-12-10T23:11:04+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 99,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147271,
+    "facts": {
+     "f.small_card_10m": 3,
+     "f.card_cnt_5m": 3,
+     "f.card_max_120m": 100,
+     "f.card_count_10m": 3
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 6,
+    "received_at": "2026-12-10T23:11:06+06:00",
+    "ts": "2026-12-10T23:11:04+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 99,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147271,
+    "facts": {
+     "f.small_card_10m": 3,
+     "f.card_cnt_5m": 3,
+     "f.card_max_120m": 100,
+     "f.card_count_10m": 3
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 12,
+    "received_at": "2026-12-10T23:11:12+06:00",
+    "ts": "2026-12-10T23:11:10+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 30,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "CT-20"
+    ],
+    "actions": [],
+    "balance_after": 146914,
+    "facts": {
+     "f.small_card_10m": 8,
+     "f.card_cnt_5m": 9,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 9
+    },
+    "explanation": "HOLD by CT-20 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 13,
+    "received_at": "2026-12-10T23:11:13+06:00",
+    "ts": "2026-12-10T23:11:11+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 60,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "CT-20"
+    ],
+    "actions": [],
+    "balance_after": 146854,
+    "facts": {
+     "f.small_card_10m": 9,
+     "f.card_cnt_5m": 10,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 10
+    },
+    "explanation": "APPROVE by CT-20 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 10,
+    "received_at": "2026-12-10T23:11:10+06:00",
+    "ts": "2026-12-10T23:11:08+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 100,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147019,
+    "facts": {
+     "f.small_card_10m": 6,
+     "f.card_cnt_5m": 7,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 7
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 9,
+    "received_at": "2026-12-10T23:11:09+06:00",
+    "ts": "2026-12-10T23:11:07+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 1,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 147119,
+    "facts": {
+     "f.small_card_10m": 5,
+     "f.card_cnt_5m": 6,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 6
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 14,
+    "received_at": "2026-12-10T23:11:14+06:00",
+    "ts": "2026-12-10T23:11:12+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 5,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "CT-20"
+    ],
+    "actions": [],
+    "balance_after": 146849,
+    "facts": {
+     "f.small_card_10m": 10,
+     "f.card_cnt_5m": 11,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 11
+    },
+    "explanation": "APPROVE by CT-20 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 11,
+    "received_at": "2026-12-10T23:11:11+06:00",
+    "ts": "2026-12-10T23:11:09+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 75,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "CT-20"
+    ],
+    "actions": [],
+    "balance_after": 146944,
+    "facts": {
+     "f.small_card_10m": 7,
+     "f.card_cnt_5m": 8,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 8
+    },
+    "explanation": "HOLD by CT-20 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 11,
+    "received_at": "2026-12-10T23:11:11+06:00",
+    "ts": "2026-12-10T23:11:09+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 75,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "CT-20"
+    ],
+    "actions": [],
+    "balance_after": 146944,
+    "facts": {
+     "f.small_card_10m": 7,
+     "f.card_cnt_5m": 8,
+     "f.card_max_120m": 101,
+     "f.card_count_10m": 8
+    },
+    "explanation": "HOLD by CT-20 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 15,
+    "received_at": "2026-12-10T23:11:32+06:00",
+    "ts": "2026-12-10T23:11:30+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 45000,
+    "card_id": "K-STOLEN",
+    "merchant": {
+     "id": "M-9001",
+     "category": "DIGITAL_GOODS",
+     "country": "US"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "CT-10"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-3501"
+     }
+    ],
+    "balance_after": 146849,
+    "facts": {
+     "f.small_card_10m": 11,
+     "f.card_cnt_5m": 12,
+     "f.card_max_120m": 45000,
+     "f.card_count_10m": 12
+    },
+    "explanation": "DECLINE by CT-10 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 16,
+    "received_at": "2026-12-10T23:11:42+06:00",
+    "ts": "2026-12-10T23:11:40+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 300,
+    "card_id": "K-SAFE",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 146849,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 17,
+    "received_at": "2026-12-10T23:12:02+06:00",
+    "ts": "2026-12-10T23:12:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 11,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 18,
+    "received_at": "2026-12-10T23:12:12+06:00",
+    "ts": "2026-12-10T23:12:10+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 12,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 19,
+    "received_at": "2026-12-10T23:12:22+06:00",
+    "ts": "2026-12-10T23:12:20+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 13,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 20,
+    "received_at": "2026-12-10T23:13:02+06:00",
+    "ts": "2026-12-10T23:13:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3501",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3501",
+    "amount": 1,
+    "card_id": "K-SAFE",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 146954,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-135",
+    "seq": 21,
+    "received_at": "2026-12-10T23:15:02+06:00",
+    "ts": "2026-12-10T23:15:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

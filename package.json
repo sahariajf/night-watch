@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node tests/run-nights.mjs live tests/nights --parallel 4",
+    "test:local": "node tests/run-nights.mjs local tests/nights --parallel 4"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",

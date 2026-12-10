@@ -1,0 +1,679 @@
+{
+ "night": "HARD-30",
+ "path": "hard",
+ "note": "Text matching: exact equality with a trailing space, contains_any on Bangla and mixed case, full-width letters that only compatibility normalisation (not NFC) would turn into ASCII, \"none of\" on a missing memo, an empty-string element that matches any present memo including \"\", and the memo of the latest earlier transfer or cash-out when that event has no memo.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 10,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-3001",
+       "customer_id": "C-3001",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H30-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "S-40",
+        "priority": 90,
+        "enabled": true,
+        "text": "If the memo of the latest earlier transfer or MFS cash-out from the same account contains any of these, ignoring case: \"\", decline it with no fraud reason and don't check any further rules."
+       },
+       {
+        "id": "S-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the memo contains any of these, ignoring case: \"ｐｉｎ\", decline it as an account takeover and don't check any further rules."
+       },
+       {
+        "id": "S-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the memo is equal to \"Rent \", hold it for the analysts as mule activity and don't check any further rules."
+       },
+       {
+        "id": "S-50",
+        "priority": 50,
+        "enabled": true,
+        "text": "If the memo is none of these: \"gift\", \"Gift\"; hold it for the analysts as a social engineering scam and don't check any further rules."
+       },
+       {
+        "id": "S-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the memo contains any of these, ignoring case: \"বিকাশ\", \"OTP\", decline it as a social engineering scam and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": "Rent "
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "f.last_out_memo": null
+    },
+    "explanation": "HOLD by S-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": "Rent"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "S-50"
+    ],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "f.last_out_memo": "Rent "
+    },
+    "explanation": "HOLD by S-50 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": "gift"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "S-40"
+    ],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "f.last_out_memo": "Rent"
+    },
+    "explanation": "DECLINE by S-40 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "amount": 100,
+    "agent_id": "AG-1",
+    "geo": "Barishal",
+    "memo": "আমার বিকাশ নম্বর"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "S-20"
+    ],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "f.last_out_memo": "gift"
+    },
+    "explanation": "DECLINE by S-20 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": "my otp is 4411"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "S-20"
+    ],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "f.last_out_memo": "আমার বিকাশ নম্বর"
+    },
+    "explanation": "DECLINE by S-20 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": "ｐｉｎ 1234"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-30"
+    ],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "f.last_out_memo": "my otp is 4411"
+    },
+    "explanation": "DECLINE by S-30 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 8,
+    "received_at": "2026-12-10T21:07:02+06:00",
+    "ts": "2026-12-10T21:07:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": "pin 1234"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "S-50"
+    ],
+    "actions": [],
+    "balance_after": 99700,
+    "facts": {
+     "f.last_out_memo": "ｐｉｎ 1234"
+    },
+    "explanation": "HOLD by S-50 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 9,
+    "received_at": "2026-12-10T21:08:02+06:00",
+    "ts": "2026-12-10T21:08:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "S-40"
+    ],
+    "actions": [],
+    "balance_after": 99700,
+    "facts": {
+     "f.last_out_memo": "pin 1234"
+    },
+    "explanation": "DECLINE by S-40 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 10,
+    "received_at": "2026-12-10T21:09:02+06:00",
+    "ts": "2026-12-10T21:09:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": "Gift"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99600,
+    "facts": {
+     "f.last_out_memo": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 11,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": ""
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "S-50"
+    ],
+    "actions": [],
+    "balance_after": 99500,
+    "facts": {
+     "f.last_out_memo": "Gift"
+    },
+    "explanation": "HOLD by S-50 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 12,
+    "received_at": "2026-12-10T21:11:02+06:00",
+    "ts": "2026-12-10T21:11:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "S-40"
+    ],
+    "actions": [],
+    "balance_after": 99500,
+    "facts": {
+     "f.last_out_memo": ""
+    },
+    "explanation": "DECLINE by S-40 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 13,
+    "received_at": "2026-12-10T21:12:02+06:00",
+    "ts": "2026-12-10T21:12:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "rail": "NPSB",
+    "device_id": "D-3001",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-10-10"
+    },
+    "amount": 100,
+    "memo": null
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "S-40"
+    ],
+    "actions": [],
+    "balance_after": 99500,
+    "facts": {
+     "f.last_out_memo": ""
+    },
+    "explanation": "DECLINE by S-40 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 14,
+    "received_at": "2026-12-10T21:13:02+06:00",
+    "ts": "2026-12-10T21:13:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3001",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Barishal",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3001",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99400,
+    "facts": {
+     "f.last_out_memo": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-130",
+    "seq": 15,
+    "received_at": "2026-12-10T21:15:02+06:00",
+    "ts": "2026-12-10T21:15:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

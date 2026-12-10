@@ -1,0 +1,564 @@
+{
+ "night": "HARD-34",
+ "path": "hard",
+ "note": "A phone scam on elderly customers. Memo keywords in Bangla and English, new payees, structuring just under what one rule looks at. The rules apply exactly as said: a young customer sending the same memo is approved, a declined transfer still counts towards the new-payee total, and once a FRAUD verdict names the payee the next victim is declined by the fraudster rule before the scam rule is reached.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 2,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-3401",
+       "customer_id": "C-3401",
+       "balance": 400000
+      },
+      {
+       "account_id": "A-3402",
+       "customer_id": "C-3402",
+       "balance": 250000
+      },
+      {
+       "account_id": "A-3403",
+       "customer_id": "C-3403",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H34-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "SE-40",
+        "priority": 40,
+        "enabled": true,
+        "text": "If the amount as a whole percentage of the customer's average monthly outgoing amount is 500 or more and it was sent by RTGS, hold it for the analysts as a social engineering scam and don't check any further rules."
+       },
+       {
+        "id": "SE-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the customer is an elderly customer, and it's a transfer to a payee they have never paid before, and the memo contains any of these, ignoring case: \"পুরস্কার\", \"লটারি\", \"prize\", \"tax\", hold it for the analysts as a social engineering scam and don't check any further rules."
+       },
+       {
+        "id": "SE-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If whether the bank's analysts have confirmed this payee as a fraudster is true, decline it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "SE-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the customer is aged 60 or more and the total amount of the earlier transfers from the same account to payees the customer had never paid before, in the 90 minutes before this one, is 100000 Taka or more, decline it as a social engineering scam and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 2,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3401",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Khulna",
+     "account_age_days": 9000,
+     "last_active_days": 1
+    },
+    "account_id": "A-3401",
+    "rail": "RTGS",
+    "device_id": "D-3401",
+    "geo": "Khulna",
+    "counterparty": {
+     "account_id": "X-SCAM",
+     "bank": "Eastern Bank",
+     "name": "Payee X-SCAM",
+     "first_seen": null
+    },
+    "amount": 60000,
+    "memo": "Prize Tax payment"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "SE-20"
+    ],
+    "actions": [],
+    "balance_after": 340000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.is_new": true,
+     "f.out_new_sum_90m": 0,
+     "txn.amount_pct_of_monthly_avg": 500
+    },
+    "explanation": "HOLD by SE-20 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 3,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3401",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Khulna",
+     "account_age_days": 9000,
+     "last_active_days": 1
+    },
+    "account_id": "A-3401",
+    "rail": "NPSB",
+    "device_id": "D-3401",
+    "geo": "Khulna",
+    "counterparty": {
+     "account_id": "X-SCAM",
+     "bank": "Eastern Bank",
+     "name": "Payee X-SCAM",
+     "first_seen": null
+    },
+    "amount": 55000,
+    "memo": "ফি"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 285000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.is_new": true,
+     "f.out_new_sum_90m": 60000,
+     "txn.amount_pct_of_monthly_avg": 458
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 4,
+    "received_at": "2026-12-10T21:15:02+06:00",
+    "ts": "2026-12-10T21:15:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3401",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Khulna",
+     "account_age_days": 9000,
+     "last_active_days": 1
+    },
+    "account_id": "A-3401",
+    "rail": "RTGS",
+    "device_id": "D-3401",
+    "geo": "Khulna",
+    "counterparty": {
+     "account_id": "X-SCAM2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-SCAM2",
+     "first_seen": null
+    },
+    "amount": 59999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "SE-30"
+    ],
+    "actions": [],
+    "balance_after": 285000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.is_new": true,
+     "f.out_new_sum_90m": 115000,
+     "txn.amount_pct_of_monthly_avg": 499
+    },
+    "explanation": "DECLINE by SE-30 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 5,
+    "received_at": "2026-12-10T21:16:02+06:00",
+    "ts": "2026-12-10T21:16:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3403",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 50000,
+     "home_geo": "Khulna",
+     "account_age_days": 900,
+     "last_active_days": 0
+    },
+    "account_id": "A-3403",
+    "rail": "NPSB",
+    "device_id": "D-3403",
+    "geo": "Khulna",
+    "counterparty": {
+     "account_id": "X-SCAM",
+     "bank": "Eastern Bank",
+     "name": "Payee X-SCAM",
+     "first_seen": null
+    },
+    "amount": 60000,
+    "memo": "prize"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 40000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.is_new": true,
+     "f.out_new_sum_90m": 0,
+     "txn.amount_pct_of_monthly_avg": 120
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 6,
+    "received_at": "2026-12-10T21:20:02+06:00",
+    "ts": "2026-12-10T21:20:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 2,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 7,
+    "received_at": "2026-12-10T21:22:02+06:00",
+    "ts": "2026-12-10T21:22:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3402",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 8000,
+     "last_active_days": 3
+    },
+    "account_id": "A-3402",
+    "rail": "RTGS",
+    "device_id": "D-3402",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-SCAM",
+     "bank": "Eastern Bank",
+     "name": "Payee X-SCAM",
+     "first_seen": null
+    },
+    "amount": 100000,
+    "memo": "লটারি জিতেছেন"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "SE-10"
+    ],
+    "actions": [],
+    "balance_after": 250000,
+    "facts": {
+     "counterparty.confirmed_fraud": true,
+     "counterparty.is_new": true,
+     "f.out_new_sum_90m": 0,
+     "txn.amount_pct_of_monthly_avg": 500
+    },
+    "explanation": "DECLINE by SE-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 8,
+    "received_at": "2026-12-10T21:25:02+06:00",
+    "ts": "2026-12-10T21:25:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3402",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 8000,
+     "last_active_days": 3
+    },
+    "account_id": "A-3402",
+    "rail": "BEFTN",
+    "device_id": "D-3402",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-SCAM3",
+     "bank": "Eastern Bank",
+     "name": "Payee X-SCAM3",
+     "first_seen": null
+    },
+    "amount": 100000,
+    "memo": "আপনার লটারি TAX"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "SE-20"
+    ],
+    "actions": [],
+    "balance_after": 150000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.is_new": true,
+     "f.out_new_sum_90m": 100000,
+     "txn.amount_pct_of_monthly_avg": 500
+    },
+    "explanation": "HOLD by SE-20 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 9,
+    "received_at": "2026-12-10T21:30:02+06:00",
+    "ts": "2026-12-10T21:30:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3402",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 8000,
+     "last_active_days": 3
+    },
+    "account_id": "A-3402",
+    "rail": "RTGS",
+    "device_id": "D-3402",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-SCAM3",
+     "bank": "Eastern Bank",
+     "name": "Payee X-SCAM3",
+     "first_seen": null
+    },
+    "amount": 100000,
+    "memo": "invoice"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "SE-30"
+    ],
+    "actions": [],
+    "balance_after": 150000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.is_new": true,
+     "f.out_new_sum_90m": 200000,
+     "txn.amount_pct_of_monthly_avg": 500
+    },
+    "explanation": "DECLINE by SE-30 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 10,
+    "received_at": "2026-12-10T22:46:02+06:00",
+    "ts": "2026-12-10T22:46:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3401",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Khulna",
+     "account_age_days": 9000,
+     "last_active_days": 1
+    },
+    "account_id": "A-3401",
+    "rail": "RTGS",
+    "device_id": "D-3401",
+    "geo": "Khulna",
+    "counterparty": {
+     "account_id": "X-OLD",
+     "bank": "Eastern Bank",
+     "name": "Payee X-OLD",
+     "first_seen": "2025-01-01"
+    },
+    "amount": 60000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "SE-40"
+    ],
+    "actions": [],
+    "balance_after": 285000,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.is_new": false,
+     "f.out_new_sum_90m": 0,
+     "txn.amount_pct_of_monthly_avg": 500
+    },
+    "explanation": "HOLD by SE-40 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 11,
+    "received_at": "2026-12-10T22:46:32+06:00",
+    "ts": "2026-12-10T22:46:30+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3401",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 12000,
+     "home_geo": "Khulna",
+     "account_age_days": 9000,
+     "last_active_days": 1
+    },
+    "account_id": "A-3401",
+    "rail": "RTGS",
+    "device_id": "D-3401",
+    "geo": "Khulna",
+    "counterparty": {
+     "account_id": "X-OLD",
+     "bank": "Eastern Bank",
+     "name": "Payee X-OLD",
+     "first_seen": "2025-01-01"
+    },
+    "amount": 59999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 225001,
+    "facts": {
+     "counterparty.confirmed_fraud": false,
+     "counterparty.is_new": false,
+     "f.out_new_sum_90m": 0,
+     "txn.amount_pct_of_monthly_avg": 499
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-134",
+    "seq": 12,
+    "received_at": "2026-12-10T22:50:02+06:00",
+    "ts": "2026-12-10T22:50:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

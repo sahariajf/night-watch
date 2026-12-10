@@ -1,0 +1,408 @@
+{
+ "night": "HARD-61",
+ "path": "hard",
+ "note": "Ten login and device features: failed logins over 20, 25, 30, 45 and 60 minutes (25 has its own keyword), minutes since the last failed and the last successful login, devices per customer, customers per device, failed logins per device. Every one has a different value on the transfer.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 50,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-6101",
+       "customer_id": "C-6101",
+       "balance": 100000
+      },
+      {
+       "account_id": "A-6102",
+       "customer_id": "C-6102",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H61-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "LL-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "Decline it as an account takeover and keep checking the rest when all of these are true: the whole minutes since the customer's latest earlier failed login is less than 0; the whole minutes since the customer's latest earlier successful login is less than 0; the number of different devices among the customer's earlier logins in the 60 minutes before this event is 900 or more; the number of different customers among the earlier logins or transfers on the same device in the 60 minutes before this one is 900 or more; the number of earlier failed logins on the same device in the 30 minutes before this one is 900 or more."
+       },
+       {
+        "id": "LL-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "Decline it as an account takeover and keep checking the rest when all of these are true: the customer failed to log in 900 or more times in the 20 minutes before this event; the customer failed to log in 900 or more times in the 25 minutes before this event; the customer failed to log in 900 or more times in the 30 minutes before this event; the customer failed to log in 900 or more times in the 45 minutes before this event; the customer failed to log in 900 or more times in the 60 minutes before this event."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 2,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-6101",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 3,
+    "received_at": "2026-12-10T21:17:02+06:00",
+    "ts": "2026-12-10T21:17:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-6101",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-2",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 4,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-6101",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 5,
+    "received_at": "2026-12-10T21:36:02+06:00",
+    "ts": "2026-12-10T21:36:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-6101",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-2",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 6,
+    "received_at": "2026-12-10T21:41:02+06:00",
+    "ts": "2026-12-10T21:41:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-6101",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 7,
+    "received_at": "2026-12-10T21:50:02+06:00",
+    "ts": "2026-12-10T21:50:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-6101",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-3",
+    "geo": "Dhaka",
+    "success": true
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 8,
+    "received_at": "2026-12-10T21:55:02+06:00",
+    "ts": "2026-12-10T21:55:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-6102",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 9,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-6101",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6101",
+    "rail": "NPSB",
+    "device_id": "D-1",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "f.failed_logins_20m": 1,
+     "f.failed_25m": 2,
+     "f.failed_logins_30m": 3,
+     "f.failed_logins_45m": 4,
+     "f.failed_logins_60m": 5,
+     "f.mins_since_fail": 19,
+     "f.mins_since_login": 10,
+     "f.devices_60m": 3,
+     "f.dev_people_60m": 2,
+     "f.dev_fail_30m": 3
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 10,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-6102",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6102",
+    "rail": "NPSB",
+    "device_id": "D-3",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-06-01"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "f.failed_logins_20m": 1,
+     "f.failed_25m": 1,
+     "f.failed_logins_30m": 1,
+     "f.failed_logins_45m": 1,
+     "f.failed_logins_60m": 1,
+     "f.mins_since_fail": 6,
+     "f.mins_since_login": null,
+     "f.devices_60m": 1,
+     "f.dev_people_60m": 1,
+     "f.dev_fail_30m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-161",
+    "seq": 11,
+    "received_at": "2026-12-10T22:05:02+06:00",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

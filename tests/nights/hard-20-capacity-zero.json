@@ -1,0 +1,365 @@
+{
+ "night": "HARD-20",
+ "path": "hard",
+ "note": "hold_capacity_per_hour is 0: every HOLD becomes APPROVE with HOLD_CAPACITY_EXCEEDED and the money really leaves. A verdict on such an event moves nothing, and an internal transfer approved this way credits the receiver at once, exactly once.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 1,
+    "received_at": "2026-12-10T22:30:02+06:00",
+    "ts": "2026-12-10T22:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 0,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-2001",
+       "customer_id": "C-2001",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-2002",
+       "customer_id": "C-2002",
+       "balance": 0
+      }
+     ],
+     "rules": {
+      "version": "H20-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "Z0-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If what the customer could still spend from the account just before this event is less than 0 Taka, decline it with no fraud reason and keep checking the rest."
+       },
+       {
+        "id": "Z0-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is 5000 Taka or more, hold it for the analysts as an account takeover and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 2,
+    "received_at": "2026-12-10T22:31:02+06:00",
+    "ts": "2026-12-10T22:31:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2001",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2001",
+    "rail": "NPSB",
+    "device_id": "D-2001",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 5000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "Z0-10"
+    ],
+    "actions": [],
+    "balance_after": 45000,
+    "facts": {
+     "account.balance": 50000
+    },
+    "explanation": "APPROVE by Z0-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 3,
+    "received_at": "2026-12-10T22:32:02+06:00",
+    "ts": "2026-12-10T22:32:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 2,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 4,
+    "received_at": "2026-12-10T22:33:02+06:00",
+    "ts": "2026-12-10T22:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2001",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2001",
+    "rail": "INTERNAL",
+    "device_id": "D-2001",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2002",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2002",
+     "first_seen": null
+    },
+    "amount": 6000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "Z0-10"
+    ],
+    "actions": [],
+    "balance_after": 39000,
+    "facts": {
+     "account.balance": 45000
+    },
+    "explanation": "APPROVE by Z0-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 5,
+    "received_at": "2026-12-10T22:34:02+06:00",
+    "ts": "2026-12-10T22:34:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2002",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 3000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2002",
+    "amount": 6000,
+    "biller_category": "TUITION"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "Z0-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 6000
+    },
+    "explanation": "APPROVE by Z0-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 6,
+    "received_at": "2026-12-10T22:35:02+06:00",
+    "ts": "2026-12-10T22:35:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 4,
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 7,
+    "received_at": "2026-12-10T22:36:02+06:00",
+    "ts": "2026-12-10T22:36:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2002",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 3000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2002",
+    "amount": 1,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 8,
+    "received_at": "2026-12-10T22:37:02+06:00",
+    "ts": "2026-12-10T22:37:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-2001",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2001",
+    "amount": 4999,
+    "agent_id": "AG-1",
+    "geo": "Dhaka"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 34001,
+    "facts": {
+     "account.balance": 39000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 9,
+    "received_at": "2026-12-10T23:00:02+06:00",
+    "ts": "2026-12-10T23:00:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2001",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2001",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "Z0-10"
+    ],
+    "actions": [],
+    "balance_after": 29001,
+    "facts": {
+     "account.balance": 34001
+    },
+    "explanation": "APPROVE by Z0-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-120",
+    "seq": 10,
+    "received_at": "2026-12-10T23:05:02+06:00",
+    "ts": "2026-12-10T23:05:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

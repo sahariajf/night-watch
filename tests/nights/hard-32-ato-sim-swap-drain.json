@@ -1,0 +1,760 @@
+{
+ "night": "HARD-32",
+ "path": "hard",
+ "note": "Account takeover in progress. Failed logins from a new device, a call-centre password reset, a device change, a new beneficiary, then the drain. The SIM swap and the transfers around it arrive in one reversed wave, so which rule fires on each transfer depends on exact seq order. The third transfer freezes the account; the salary still lands; two FRAUD verdicts release both holds into the frozen account.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    13,
+    12,
+    11,
+    10
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 1,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 3,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-3201",
+       "customer_id": "C-3201",
+       "balance": 320000
+      }
+     ],
+     "rules": {
+      "version": "H32-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "AT-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the whole minutes since the customer's latest earlier device change is 20 or less and whether the event was made exactly in the customer's home city or district is false, hold it for the analysts as an account takeover and don't check any further rules."
+       },
+       {
+        "id": "AT-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the customer's SIM was swapped 90 minutes ago or less, and it's a transfer to a payee they have never paid before, and on top of both of those either the amount is 40000 Taka or more or the account has already sent 2 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, then decline it as an account takeover, freeze the account, and don't check any further rules."
+       },
+       {
+        "id": "AT-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "Hold it for the analysts as an account takeover and don't check any further rules when all of these are true: the whole minutes since the customer's latest earlier password reset is 30 or less; the method of the customer's latest earlier password reset is equal to \"CALL_CENTER\"; the full minutes since this customer last added this payee as a beneficiary is 15 or less."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 2,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "device_id": "D-HOME",
+    "geo": "Rajshahi",
+    "success": true
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 3,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "account_id": "A-3201",
+    "amount": 1500,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 318500,
+    "facts": {
+     "f.mins_since_sim_swap": null,
+     "counterparty.is_new": null,
+     "f.out_count_10m": 0,
+     "f.mins_since_reset": null,
+     "f.last_reset_method": null,
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.mins_since_device_change": null,
+     "txn.geo_is_home": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 4,
+    "received_at": "2026-12-10T22:10:02+06:00",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "device_id": "D-EVIL",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 5,
+    "received_at": "2026-12-10T22:11:02+06:00",
+    "ts": "2026-12-10T22:11:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "device_id": "D-EVIL",
+    "geo": "Dhaka",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 6,
+    "received_at": "2026-12-10T22:12:02+06:00",
+    "ts": "2026-12-10T22:12:00+06:00",
+    "type": "PASSWORD_RESET",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "device_id": "D-EVIL",
+    "method": "CALL_CENTER"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 7,
+    "received_at": "2026-12-10T22:13:02+06:00",
+    "ts": "2026-12-10T22:13:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "device_id": "D-EVIL",
+    "geo": "Dhaka",
+    "success": true
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 8,
+    "received_at": "2026-12-10T22:14:02+06:00",
+    "ts": "2026-12-10T22:14:00+06:00",
+    "type": "DEVICE_CHANGE",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "old_device_id": "D-HOME",
+    "new_device_id": "D-EVIL"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 9,
+    "received_at": "2026-12-10T22:15:02+06:00",
+    "ts": "2026-12-10T22:15:00+06:00",
+    "type": "BENEFICIARY_ADD",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "beneficiary": {
+     "account_id": "X-CREW1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-CREW1"
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 13,
+    "received_at": "2026-12-10T22:19:02+06:00",
+    "ts": "2026-12-10T22:19:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "account_id": "A-3201",
+    "rail": "NPSB",
+    "device_id": "D-EVIL",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-CREW2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-CREW2",
+     "first_seen": null
+    },
+    "amount": 35000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "AT-10"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-3201"
+     }
+    ],
+    "balance_after": 258500,
+    "facts": {
+     "f.mins_since_sim_swap": 2,
+     "counterparty.is_new": true,
+     "f.out_count_10m": 2,
+     "f.mins_since_reset": 7,
+     "f.last_reset_method": "CALL_CENTER",
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.mins_since_device_change": 5,
+     "txn.geo_is_home": false
+    },
+    "explanation": "DECLINE by AT-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 12,
+    "received_at": "2026-12-10T22:18:02+06:00",
+    "ts": "2026-12-10T22:18:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "account_id": "A-3201",
+    "rail": "NPSB",
+    "device_id": "D-EVIL",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-CREW1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-CREW1",
+     "first_seen": null
+    },
+    "amount": 30000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "AT-20"
+    ],
+    "actions": [],
+    "balance_after": 258500,
+    "facts": {
+     "f.mins_since_sim_swap": 1,
+     "counterparty.is_new": true,
+     "f.out_count_10m": 1,
+     "f.mins_since_reset": 6,
+     "f.last_reset_method": "CALL_CENTER",
+     "counterparty.mins_since_beneficiary_add": 3,
+     "f.mins_since_device_change": 4,
+     "txn.geo_is_home": false
+    },
+    "explanation": "HOLD by AT-20 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 11,
+    "received_at": "2026-12-10T22:17:02+06:00",
+    "ts": "2026-12-10T22:17:00+06:00",
+    "type": "SIM_SWAP",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    }
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 10,
+    "received_at": "2026-12-10T22:16:02+06:00",
+    "ts": "2026-12-10T22:16:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "account_id": "A-3201",
+    "rail": "NPSB",
+    "device_id": "D-EVIL",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-CREW1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-CREW1",
+     "first_seen": null
+    },
+    "amount": 30000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "AT-20"
+    ],
+    "actions": [],
+    "balance_after": 288500,
+    "facts": {
+     "f.mins_since_sim_swap": null,
+     "counterparty.is_new": true,
+     "f.out_count_10m": 0,
+     "f.mins_since_reset": 4,
+     "f.last_reset_method": "CALL_CENTER",
+     "counterparty.mins_since_beneficiary_add": 1,
+     "f.mins_since_device_change": 2,
+     "txn.geo_is_home": false
+    },
+    "explanation": "HOLD by AT-20 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 14,
+    "received_at": "2026-12-10T22:20:02+06:00",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "account_id": "A-3201",
+    "rail": "NPSB",
+    "device_id": "D-EVIL",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-CREW1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-CREW1",
+     "first_seen": null
+    },
+    "amount": 5000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 258500,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 15,
+    "received_at": "2026-12-10T22:21:02+06:00",
+    "ts": "2026-12-10T22:21:00+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "account_id": "A-3201",
+    "amount": 60000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 318500,
+    "explanation": "APPROVE: 60000 credited to A-3201."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 16,
+    "received_at": "2026-12-10T22:25:02+06:00",
+    "ts": "2026-12-10T22:25:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 10,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 17,
+    "received_at": "2026-12-10T22:26:02+06:00",
+    "ts": "2026-12-10T22:26:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 12,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 13,
+    "received_at": "2026-12-10T22:19:02+06:00",
+    "ts": "2026-12-10T22:19:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "account_id": "A-3201",
+    "rail": "NPSB",
+    "device_id": "D-EVIL",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-CREW2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-CREW2",
+     "first_seen": null
+    },
+    "amount": 35000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "AT-10"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-3201"
+     }
+    ],
+    "balance_after": 258500,
+    "facts": {
+     "f.mins_since_sim_swap": 2,
+     "counterparty.is_new": true,
+     "f.out_count_10m": 2,
+     "f.mins_since_reset": 7,
+     "f.last_reset_method": "CALL_CENTER",
+     "counterparty.mins_since_beneficiary_add": null,
+     "f.mins_since_device_change": 5,
+     "txn.geo_is_home": false
+    },
+    "explanation": "DECLINE by AT-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 18,
+    "received_at": "2026-12-10T22:27:02+06:00",
+    "ts": "2026-12-10T22:27:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 45000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 2100,
+     "last_active_days": 0
+    },
+    "account_id": "A-3201",
+    "amount": 1000,
+    "agent_id": "AG-1",
+    "geo": "Dhaka"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 378500,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-132",
+    "seq": 19,
+    "received_at": "2026-12-10T22:30:02+06:00",
+    "ts": "2026-12-10T22:30:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

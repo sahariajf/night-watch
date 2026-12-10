@@ -1,0 +1,2016 @@
+{
+ "night": "HARD-05",
+ "path": "hard",
+ "note": "Idempotency and validation: one problem per invalid event, invalid events never taking a seq's turn, duplicates answered from the first reply after the rules changed, a duplicate SESSION_START and a duplicate of an old RULES_UPDATE that must not reset anything, payload mismatches, unknown fields ignored.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 1,
+    "received_at": "2026-12-10T21:30:02+06:00",
+    "ts": "2026-12-10T21:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-601",
+       "customer_id": "C-601",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-602",
+       "customer_id": "C-602",
+       "balance": 5000
+      }
+     ],
+     "rules": {
+      "version": "H5-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "V-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 15 minutes before this one is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 1,
+    "received_at": "2026-12-10T21:30:02+06:00",
+    "ts": "2026-12-10T21:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-601",
+       "customer_id": "C-601",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-602",
+       "customer_id": "C-602",
+       "balance": 5000
+      }
+     ],
+     "rules": {
+      "version": "H5-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "V-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 15 minutes before this one is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105-NOPE",
+    "seq": 2,
+    "received_at": "2026-12-10T21:30:32+06:00",
+    "ts": "2026-12-10T21:30:30+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "success": true
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_SESSION"
+   }
+  },
+  {
+   "event": "{\"session_id\":\"HN-105\",\"seq\":2,\"type\":\"LOGIN\",\"ts\":\"2026-12-10T21:31:00+06:00\",",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": "[{\"session_id\":\"HN-105\",\"seq\":2,\"type\":\"SESSION_END\",\"ts\":\"2026-12-10T21:31:00+06:00\",\"received_at\":\"2026-12-10T21:31:00+06:00\"}]",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": "\"SESSION_END\"",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": "null",
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MALFORMED_JSON"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 2,
+    "received_at": "2026-12-10T21:31:02+06:00",
+    "ts": "2026-12-10T21:31:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "NPSB",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 3000,
+    "memo": "fees"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 47000,
+    "facts": {
+     "f.out_count_15m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 2,
+    "received_at": "2026-12-10T21:31:02+06:00",
+    "ts": "2026-12-10T21:31:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "NPSB",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 3000,
+    "memo": "fees"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 47000,
+    "facts": {
+     "f.out_count_15m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 2,
+    "received_at": "2026-12-10T21:31:02+06:00",
+    "ts": "2026-12-10T21:31:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "NPSB",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 3001,
+    "memo": "fees"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "PAYLOAD_MISMATCH"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 0,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": -2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000.5,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": "2000",
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": null,
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "VIP",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10 21:32:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-02-30T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASH_OUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_TYPE"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "mfs_cashout",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_TYPE"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-999",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_ACCOUNT"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": "3",
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3.5,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 3,
+    "received_at": "2026-12-10T21:32:02+06:00",
+    "ts": "2026-12-10T21:32:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Barishal"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 45000,
+    "facts": {
+     "f.out_count_15m": 1
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 4,
+    "received_at": "2026-12-10T21:33:02+06:00",
+    "ts": "2026-12-10T21:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "SWIFT",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "A-602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-602",
+     "first_seen": null
+    },
+    "amount": 1000,
+    "memo": null,
+    "channel": "APP",
+    "risk_score": 97
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 4,
+    "received_at": "2026-12-10T21:33:02+06:00",
+    "ts": "2026-12-10T21:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "INTERNAL",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "A-777",
+     "bank": "Byte City Bank",
+     "name": "Payee A-602",
+     "first_seen": null
+    },
+    "amount": 1000,
+    "memo": null,
+    "channel": "APP",
+    "risk_score": 97
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_ACCOUNT"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 4,
+    "received_at": "2026-12-10T21:33:02+06:00",
+    "ts": "2026-12-10T21:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "INTERNAL",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "A-602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-602"
+    },
+    "amount": 1000,
+    "memo": null,
+    "channel": "APP",
+    "risk_score": 97
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 4,
+    "received_at": "2026-12-10T21:33:02+06:00",
+    "ts": "2026-12-10T21:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "INTERNAL",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "A-602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-602",
+     "first_seen": "12/01/2026"
+    },
+    "amount": 1000,
+    "memo": null,
+    "channel": "APP",
+    "risk_score": 97
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 4,
+    "received_at": "2026-12-10T21:33:02+06:00",
+    "ts": "2026-12-10T21:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "INTERNAL",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "A-602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-602",
+     "first_seen": null
+    },
+    "amount": 1000,
+    "memo": 12345,
+    "channel": "APP",
+    "risk_score": 97
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 4,
+    "received_at": "2026-12-10T21:33:02+06:00",
+    "ts": "2026-12-10T21:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "INTERNAL",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "A-602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-602",
+     "first_seen": null
+    },
+    "amount": 1000,
+    "memo": null,
+    "channel": "APP",
+    "risk_score": 97
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "V-10"
+    ],
+    "actions": [],
+    "balance_after": 44000,
+    "facts": {
+     "f.out_count_15m": 2
+    },
+    "explanation": "HOLD by V-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 5,
+    "received_at": "2026-12-10T21:34:02+06:00",
+    "ts": "2026-12-10T21:34:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 500,
+    "card_id": "K-601",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "CONTACTLESS"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 5,
+    "received_at": "2026-12-10T21:34:02+06:00",
+    "ts": "2026-12-10T21:34:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 500,
+    "card_id": "K-601",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 5,
+    "received_at": "2026-12-10T21:34:02+06:00",
+    "ts": "2026-12-10T21:34:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 500,
+    "card_id": null,
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 5,
+    "received_at": "2026-12-10T21:34:02+06:00",
+    "ts": "2026-12-10T21:34:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 500,
+    "card_id": "K-601",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "V-10"
+    ],
+    "actions": [],
+    "balance_after": 43500,
+    "facts": {
+     "f.out_count_15m": 3
+    },
+    "explanation": "HOLD by V-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 6,
+    "received_at": "2026-12-10T21:35:02+06:00",
+    "ts": "2026-12-10T21:35:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-602",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 900,
+     "last_active_days": 4
+    },
+    "device_id": "D-602",
+    "geo": "Barishal",
+    "success": "false"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 6,
+    "received_at": "2026-12-10T21:35:02+06:00",
+    "ts": "2026-12-10T21:35:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-602",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 900,
+     "last_active_days": 4
+    },
+    "device_id": "D-602",
+    "geo": "Barishal",
+    "success": null
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 6,
+    "received_at": "2026-12-10T21:35:02+06:00",
+    "ts": "2026-12-10T21:35:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-602",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 900,
+     "last_active_days": 4
+    },
+    "device_id": "D-602",
+    "geo": "Barishal",
+    "success": false
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 7,
+    "received_at": "2026-12-10T21:36:02+06:00",
+    "ts": "2026-12-10T21:36:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 4,
+    "verdict": "MAYBE"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 7,
+    "received_at": "2026-12-10T21:36:02+06:00",
+    "ts": "2026-12-10T21:36:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": "4",
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "INVALID_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 7,
+    "received_at": "2026-12-10T21:36:02+06:00",
+    "ts": "2026-12-10T21:36:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 7,
+    "received_at": "2026-12-10T21:36:02+06:00",
+    "ts": "2026-12-10T21:36:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 4,
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 7,
+    "received_at": "2026-12-10T21:36:02+06:00",
+    "ts": "2026-12-10T21:36:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 4,
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 8,
+    "received_at": "2026-12-10T21:37:02+06:00",
+    "ts": "2026-12-10T21:37:00+06:00",
+    "type": "RULES_UPDATE"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 8,
+    "received_at": "2026-12-10T21:37:02+06:00",
+    "ts": "2026-12-10T21:37:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H5-R2",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "V-10",
+       "priority": 10,
+       "enabled": true,
+       "text": "Decline it as mule activity, freeze the account and don't check any further rules when the same account has already made at least 1 outgoing payment (a transfer, MFS cash-out, card payment or bill payment) in the 15 minutes before this one."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 5,
+    "received_at": "2026-12-10T21:34:02+06:00",
+    "ts": "2026-12-10T21:34:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 500,
+    "card_id": "K-601",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "V-10"
+    ],
+    "actions": [],
+    "balance_after": 43500,
+    "facts": {
+     "f.out_count_15m": 3
+    },
+    "explanation": "HOLD by V-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 4,
+    "received_at": "2026-12-10T21:33:02+06:00",
+    "ts": "2026-12-10T21:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "rail": "INTERNAL",
+    "device_id": "D-601",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "A-602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-602",
+     "first_seen": null
+    },
+    "amount": 1000,
+    "memo": null,
+    "channel": "APP",
+    "risk_score": 97
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "V-10"
+    ],
+    "actions": [],
+    "balance_after": 44000,
+    "facts": {
+     "f.out_count_15m": 2
+    },
+    "explanation": "HOLD by V-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 9,
+    "received_at": "2026-12-10T21:38:02+06:00",
+    "ts": "2026-12-10T21:38:00+06:00",
+    "type": "transfer",
+    "customer": {
+     "id": "C-602",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 900,
+     "last_active_days": 4
+    },
+    "account_id": "A-602",
+    "rail": "NPSB",
+    "device_id": "D-602",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": null
+    },
+    "amount": 6000
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_TYPE"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 9,
+    "received_at": "2026-12-10T21:38:02+06:00",
+    "ts": "2026-12-10T21:38:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-602",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 900,
+     "last_active_days": 4
+    },
+    "account_id": "A-602",
+    "rail": "NPSB",
+    "device_id": "D-602",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": null
+    },
+    "amount": 6000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.out_count_15m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 1,
+    "received_at": "2026-12-10T21:30:02+06:00",
+    "ts": "2026-12-10T21:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-601",
+       "customer_id": "C-601",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-602",
+       "customer_id": "C-602",
+       "balance": 5000
+      }
+     ],
+     "rules": {
+      "version": "H5-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "V-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 15 minutes before this one is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 10,
+    "received_at": "2026-12-10T21:39:02+06:00",
+    "ts": "2026-12-10T21:39:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "V-10"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-601"
+     }
+    ],
+    "balance_after": 43500,
+    "facts": {
+     "f.out_count_15m": 4
+    },
+    "explanation": "DECLINE by V-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 11,
+    "received_at": "2026-12-10T21:40:02+06:00",
+    "ts": "2026-12-10T21:40:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H5-R3",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "V-10",
+       "priority": 10,
+       "enabled": false,
+       "text": "Decline it as mule activity, freeze the account and don't check any further rules when the same account has already made at least 1 outgoing payment (a transfer, MFS cash-out, card payment or bill payment) in the 15 minutes before this one."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 8,
+    "received_at": "2026-12-10T21:37:02+06:00",
+    "ts": "2026-12-10T21:37:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H5-R2",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "V-10",
+       "priority": 10,
+       "enabled": true,
+       "text": "Decline it as mule activity, freeze the account and don't check any further rules when the same account has already made at least 1 outgoing payment (a transfer, MFS cash-out, card payment or bill payment) in the 15 minutes before this one."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 12,
+    "received_at": "2026-12-10T21:41:02+06:00",
+    "ts": "2026-12-10T21:41:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-602",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 900,
+     "last_active_days": 4
+    },
+    "account_id": "A-602",
+    "amount": 3000,
+    "source_country": "QA"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 3000,
+    "explanation": "APPROVE: 3000 credited to A-602."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 13,
+    "received_at": "2026-12-10T21:42:02+06:00",
+    "ts": "2026-12-10T21:42:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-602",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 900,
+     "last_active_days": 4
+    },
+    "account_id": "A-602",
+    "rail": "NPSB",
+    "device_id": "D-602",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 2000,
+    "facts": {},
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 13,
+    "received_at": "2026-12-10T21:42:02+06:00",
+    "ts": "2026-12-10T21:42:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-602",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Barishal",
+     "account_age_days": 900,
+     "last_active_days": 4
+    },
+    "account_id": "A-602",
+    "rail": "NPSB",
+    "device_id": "D-602",
+    "geo": "Barishal",
+    "counterparty": {
+     "account_id": "X-3",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 1000
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "PAYLOAD_MISMATCH"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 14,
+    "received_at": "2026-12-10T21:43:02+06:00",
+    "ts": "2026-12-10T21:43:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 50,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 43500,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 14,
+    "received_at": "2026-12-10T21:43:02+06:00",
+    "ts": "2026-12-10T21:43:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    },
+    "account_id": "A-601",
+    "amount": 50,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 43500,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105-BROKEN",
+    "seq": 1,
+    "received_at": "2026-12-10T21:43:32+06:00",
+    "ts": "2026-12-10T21:43:30+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:43:30+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 1,
+     "gap_timeout_ms": 1500,
+     "rules": {
+      "version": "H5-R3",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "V-10",
+        "priority": 10,
+        "enabled": false,
+        "text": "Decline it as mule activity, freeze the account and don't check any further rules when the same account has already made at least 1 outgoing payment (a transfer, MFS cash-out, card payment or bill payment) in the 15 minutes before this one."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "MISSING_FIELD"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105-BROKEN",
+    "seq": 2,
+    "received_at": "2026-12-10T21:43:42+06:00",
+    "ts": "2026-12-10T21:43:40+06:00",
+    "type": "SIM_SWAP",
+    "customer": {
+     "id": "C-601",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 8000,
+     "home_geo": "Barishal",
+     "account_age_days": 300,
+     "last_active_days": 0
+    }
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_SESSION"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 15,
+    "received_at": "2026-12-10T21:44:02+06:00",
+    "ts": "2026-12-10T21:44:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105",
+    "seq": 15,
+    "received_at": "2026-12-10T21:44:02+06:00",
+    "ts": "2026-12-10T21:44:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-105-NOPE2",
+    "seq": 15,
+    "received_at": "2026-12-10T21:44:02+06:00",
+    "ts": "2026-12-10T21:44:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 400,
+   "body": {
+    "error": "UNKNOWN_SESSION"
+   }
+  }
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "night": "HARD-64",
+ "path": "hard",
+ "note": "\"Enforce the text exactly, even when it looks like a mistake\" (Rule Language 1.6). A fresh SIM swap APPROVES the payment, elderly customers are held as card testing, a large amount is approved with a fraud reason, a decline with no fraud reason freezes the account, and one rule contradicts itself and never matches. A translator that tidies these up gets them wrong.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 50,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-6401",
+       "customer_id": "C-6401",
+       "balance": 100000
+      },
+      {
+       "account_id": "A-6402",
+       "customer_id": "C-6402",
+       "balance": 100000
+      },
+      {
+       "account_id": "A-6403",
+       "customer_id": "C-6403",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H64-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "WL-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the amount is 100 Taka or more, decline it with no fraud reason, freeze the account and don't check any further rules."
+       },
+       {
+        "id": "WL-05",
+        "priority": 5,
+        "enabled": true,
+        "text": "If the whole minutes since the customer's latest earlier SIM swap is 10 or less, approve it with no fraud reason and don't check any further rules."
+       },
+       {
+        "id": "WL-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the amount is 5000 Taka or more, approve it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "WL-25",
+        "priority": 25,
+        "enabled": true,
+        "text": "If both of these hold: the customer is aged 60 or more; the customer's age band is one of \"18-25\", \"26-35\"; then decline it as an account takeover and don't check any further rules."
+       },
+       {
+        "id": "WL-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the customer is an elderly customer, hold it for the analysts as card testing and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6401",
+    "amount": 50,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99950,
+    "facts": {
+     "f.mins_since_sim_swap": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6401",
+    "amount": 6000,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "WL-20"
+    ],
+    "actions": [],
+    "balance_after": 93950,
+    "facts": {
+     "f.mins_since_sim_swap": null
+    },
+    "explanation": "APPROVE by WL-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6402",
+     "segment": "ELDERLY",
+     "age_band": "60+",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6402",
+    "amount": 6000,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "WL-10"
+    ],
+    "actions": [],
+    "balance_after": 94000,
+    "facts": {
+     "f.mins_since_sim_swap": null
+    },
+    "explanation": "HOLD by WL-10 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "SIM_SWAP",
+    "customer": {
+     "id": "C-6403",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 6,
+    "received_at": "2026-12-10T21:15:01+06:00",
+    "ts": "2026-12-10T21:14:59+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6403",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6403",
+    "amount": 200,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "WL-05"
+    ],
+    "actions": [],
+    "balance_after": 99800,
+    "facts": {
+     "f.mins_since_sim_swap": 10
+    },
+    "explanation": "APPROVE by WL-05 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 7,
+    "received_at": "2026-12-10T21:15:02+06:00",
+    "ts": "2026-12-10T21:15:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6403",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6403",
+    "amount": 200,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "WL-30"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-6403"
+     }
+    ],
+    "balance_after": 99800,
+    "facts": {
+     "f.mins_since_sim_swap": 11
+    },
+    "explanation": "DECLINE by WL-30 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 8,
+    "received_at": "2026-12-10T21:16:02+06:00",
+    "ts": "2026-12-10T21:16:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6403",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6403",
+    "amount": 50,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99800,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 9,
+    "received_at": "2026-12-10T21:17:02+06:00",
+    "ts": "2026-12-10T21:17:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6401",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6401",
+    "amount": 200,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "WL-30"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-6401"
+     }
+    ],
+    "balance_after": 93950,
+    "facts": {
+     "f.mins_since_sim_swap": null
+    },
+    "explanation": "DECLINE by WL-30 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-164",
+    "seq": 10,
+    "received_at": "2026-12-10T21:20:02+06:00",
+    "ts": "2026-12-10T21:20:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

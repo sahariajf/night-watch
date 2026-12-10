@@ -1,0 +1,448 @@
+{
+ "night": "HARD-60",
+ "path": "hard",
+ "note": "Eleven account features: six counts (10, 15, 20, 25, 30 minutes, and 60 minutes under its different keyword) and five totals (15, 30, 30 with the current payment, 60, 90). Payments are spaced so each window holds a different number of them; the 30-minute edge is hit to the second.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 1,
+    "received_at": "2026-12-10T20:55:02+06:00",
+    "ts": "2026-12-10T20:55:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T20:55:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 50,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-6001",
+       "customer_id": "C-6001",
+       "balance": 100000
+      }
+     ],
+     "rules": {
+      "version": "H60-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "LA-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "Decline it as mule activity and keep checking the rest when all of these are true: the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 15 minutes before this one, not counting this one, is less than 0 Taka; the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this one, not counting this one, is less than 0 Taka; the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this one, with this one also counted, is less than 0 Taka; the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one, not counting this one, is less than 0 Taka; the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 90 minutes before this one, not counting this one, is less than 0 Taka."
+       },
+       {
+        "id": "LA-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "Decline it as mule activity and keep checking the rest when all of these are true: the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 10 minutes before this one is 900 or more; the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 15 minutes before this one is 900 or more; the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 20 minutes before this one is 900 or more; the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 25 minutes before this one is 900 or more; the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this one is 900 or more; the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one is 900 or more."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 2,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6001",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6001",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99900,
+    "facts": {
+     "f.out_count_10m": 0,
+     "f.out_count_15m": 0,
+     "f.out_count_20m": 0,
+     "f.out_count_25m": 0,
+     "f.out_count_30m": 0,
+     "f.out_cnt_60m": 0,
+     "f.out_sum_15m": 0,
+     "f.out_sum_30m": 0,
+     "f.out_sum_30m_inc": 100,
+     "f.out_sum_60m": 0,
+     "f.out_sum_90m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 3,
+    "received_at": "2026-12-10T21:35:02+06:00",
+    "ts": "2026-12-10T21:35:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6001",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6001",
+    "amount": 200,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99700,
+    "facts": {
+     "f.out_count_10m": 0,
+     "f.out_count_15m": 0,
+     "f.out_count_20m": 0,
+     "f.out_count_25m": 0,
+     "f.out_count_30m": 0,
+     "f.out_cnt_60m": 1,
+     "f.out_sum_15m": 0,
+     "f.out_sum_30m": 0,
+     "f.out_sum_30m_inc": 200,
+     "f.out_sum_60m": 100,
+     "f.out_sum_90m": 100
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 4,
+    "received_at": "2026-12-10T21:42:02+06:00",
+    "ts": "2026-12-10T21:42:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6001",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6001",
+    "amount": 300,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99400,
+    "facts": {
+     "f.out_count_10m": 1,
+     "f.out_count_15m": 1,
+     "f.out_count_20m": 1,
+     "f.out_count_25m": 1,
+     "f.out_count_30m": 1,
+     "f.out_cnt_60m": 2,
+     "f.out_sum_15m": 200,
+     "f.out_sum_30m": 200,
+     "f.out_sum_30m_inc": 500,
+     "f.out_sum_60m": 300,
+     "f.out_sum_90m": 300
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 5,
+    "received_at": "2026-12-10T21:47:02+06:00",
+    "ts": "2026-12-10T21:47:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6001",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6001",
+    "amount": 400,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 99000,
+    "facts": {
+     "f.out_count_10m": 1,
+     "f.out_count_15m": 2,
+     "f.out_count_20m": 2,
+     "f.out_count_25m": 2,
+     "f.out_count_30m": 2,
+     "f.out_cnt_60m": 3,
+     "f.out_sum_15m": 500,
+     "f.out_sum_30m": 500,
+     "f.out_sum_30m_inc": 900,
+     "f.out_sum_60m": 600,
+     "f.out_sum_90m": 600
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 6,
+    "received_at": "2026-12-10T21:52:02+06:00",
+    "ts": "2026-12-10T21:52:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6001",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6001",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 98500,
+    "facts": {
+     "f.out_count_10m": 2,
+     "f.out_count_15m": 2,
+     "f.out_count_20m": 3,
+     "f.out_count_25m": 3,
+     "f.out_count_30m": 3,
+     "f.out_cnt_60m": 4,
+     "f.out_sum_15m": 700,
+     "f.out_sum_30m": 900,
+     "f.out_sum_30m_inc": 1400,
+     "f.out_sum_60m": 1000,
+     "f.out_sum_90m": 1000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 7,
+    "received_at": "2026-12-10T21:57:02+06:00",
+    "ts": "2026-12-10T21:57:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6001",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6001",
+    "amount": 600,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 97900,
+    "facts": {
+     "f.out_count_10m": 2,
+     "f.out_count_15m": 3,
+     "f.out_count_20m": 3,
+     "f.out_count_25m": 4,
+     "f.out_count_30m": 4,
+     "f.out_cnt_60m": 5,
+     "f.out_sum_15m": 1200,
+     "f.out_sum_30m": 1400,
+     "f.out_sum_30m_inc": 2000,
+     "f.out_sum_60m": 1500,
+     "f.out_sum_90m": 1500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 8,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6001",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6001",
+    "amount": 700,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 97200,
+    "facts": {
+     "f.out_count_10m": 2,
+     "f.out_count_15m": 3,
+     "f.out_count_20m": 4,
+     "f.out_count_25m": 4,
+     "f.out_count_30m": 5,
+     "f.out_cnt_60m": 5,
+     "f.out_sum_15m": 1500,
+     "f.out_sum_30m": 2000,
+     "f.out_sum_30m_inc": 2700,
+     "f.out_sum_60m": 2000,
+     "f.out_sum_90m": 2100
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 9,
+    "received_at": "2026-12-10T22:05:02+06:00",
+    "ts": "2026-12-10T22:05:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-6001",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-6001",
+    "amount": 800,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 96400,
+    "facts": {
+     "f.out_count_10m": 2,
+     "f.out_count_15m": 3,
+     "f.out_count_20m": 4,
+     "f.out_count_25m": 5,
+     "f.out_count_30m": 6,
+     "f.out_cnt_60m": 6,
+     "f.out_sum_15m": 1800,
+     "f.out_sum_30m": 2700,
+     "f.out_sum_30m_inc": 3500,
+     "f.out_sum_60m": 2700,
+     "f.out_sum_90m": 2800
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-160",
+    "seq": 10,
+    "received_at": "2026-12-10T22:10:02+06:00",
+    "ts": "2026-12-10T22:10:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

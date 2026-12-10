@@ -1,0 +1,1503 @@
+{
+ "night": "HARD-37",
+ "path": "hard",
+ "note": "Salary night. Three accounts with 500 Taka each receive 40000 and are hit by 27 withdrawals of 5000 in the same 30-request burst. A withdrawal is affordable only if the salary before it in seq order was credited first; the seventh and eighth on each account are holds, the four analysts run out across the three accounts, and the ninth is short by 4500.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    2,
+    4,
+    3,
+    5,
+    7,
+    6,
+    12,
+    10,
+    8,
+    9,
+    11,
+    13,
+    16,
+    19,
+    18,
+    17,
+    15,
+    14,
+    20,
+    25,
+    21,
+    24,
+    22,
+    23,
+    26,
+    30,
+    31,
+    29,
+    28,
+    27
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 1,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 4,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-3701",
+       "customer_id": "C-3701",
+       "balance": 500
+      },
+      {
+       "account_id": "A-3702",
+       "customer_id": "C-3702",
+       "balance": 500
+      },
+      {
+       "account_id": "A-3703",
+       "customer_id": "C-3703",
+       "balance": 500
+      }
+     ],
+     "rules": {
+      "version": "H37-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "SN-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If what the customer could still spend from the account just before this event is less than 0 Taka, decline it with no fraud reason and keep checking the rest."
+       },
+       {
+        "id": "SN-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this one, with this one also counted, is more than 30000 Taka, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:03+06:00",
+    "ts": "2026-12-10T22:00:01+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 40000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 40500,
+    "explanation": "APPROVE: 40000 credited to A-3701."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 4,
+    "received_at": "2026-12-10T22:00:05+06:00",
+    "ts": "2026-12-10T22:00:03+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 40000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 40500,
+    "explanation": "APPROVE: 40000 credited to A-3703."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 3,
+    "received_at": "2026-12-10T22:00:04+06:00",
+    "ts": "2026-12-10T22:00:02+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 40000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 40500,
+    "explanation": "APPROVE: 40000 credited to A-3702."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 5,
+    "received_at": "2026-12-10T22:00:06+06:00",
+    "ts": "2026-12-10T22:00:04+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "rail": "NPSB",
+    "device_id": "D-3701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-S0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-S0",
+     "first_seen": "2026-11-10"
+    },
+    "amount": 5000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 35500,
+    "facts": {
+     "f.out_sum_30m_inc": 5000,
+     "account.balance": 40500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 7,
+    "received_at": "2026-12-10T22:00:08+06:00",
+    "ts": "2026-12-10T22:00:06+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 5000,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 35500,
+    "facts": {
+     "f.out_sum_30m_inc": 5000,
+     "account.balance": 40500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 6,
+    "received_at": "2026-12-10T22:00:07+06:00",
+    "ts": "2026-12-10T22:00:05+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 5000,
+    "agent_id": "AG-1",
+    "geo": "Dhaka"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 35500,
+    "facts": {
+     "f.out_sum_30m_inc": 5000,
+     "account.balance": 40500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 12,
+    "received_at": "2026-12-10T22:00:13+06:00",
+    "ts": "2026-12-10T22:00:11+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 5000,
+    "card_id": "K-S1",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 25500,
+    "facts": {
+     "f.out_sum_30m_inc": 15000,
+     "account.balance": 30500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 10,
+    "received_at": "2026-12-10T22:00:11+06:00",
+    "ts": "2026-12-10T22:00:09+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 5000,
+    "agent_id": "AG-2",
+    "geo": "Dhaka"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 30500,
+    "facts": {
+     "f.out_sum_30m_inc": 10000,
+     "account.balance": 35500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 8,
+    "received_at": "2026-12-10T22:00:09+06:00",
+    "ts": "2026-12-10T22:00:07+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 5000,
+    "card_id": "K-S0",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 30500,
+    "facts": {
+     "f.out_sum_30m_inc": 10000,
+     "account.balance": 35500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 9,
+    "received_at": "2026-12-10T22:00:10+06:00",
+    "ts": "2026-12-10T22:00:08+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "rail": "NPSB",
+    "device_id": "D-3702",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-S1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-S1",
+     "first_seen": "2026-11-10"
+    },
+    "amount": 5000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 30500,
+    "facts": {
+     "f.out_sum_30m_inc": 10000,
+     "account.balance": 35500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 11,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 5000,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 25500,
+    "facts": {
+     "f.out_sum_30m_inc": 15000,
+     "account.balance": 30500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 13,
+    "received_at": "2026-12-10T22:00:14+06:00",
+    "ts": "2026-12-10T22:00:12+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "rail": "NPSB",
+    "device_id": "D-3703",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-S2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-S2",
+     "first_seen": "2026-11-10"
+    },
+    "amount": 5000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 25500,
+    "facts": {
+     "f.out_sum_30m_inc": 15000,
+     "account.balance": 30500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 16,
+    "received_at": "2026-12-10T22:00:17+06:00",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 5000,
+    "card_id": "K-S2",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 20500,
+    "facts": {
+     "f.out_sum_30m_inc": 20000,
+     "account.balance": 25500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 19,
+    "received_at": "2026-12-10T22:00:20+06:00",
+    "ts": "2026-12-10T22:00:18+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 5000,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 15500,
+    "facts": {
+     "f.out_sum_30m_inc": 25000,
+     "account.balance": 20500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 18,
+    "received_at": "2026-12-10T22:00:19+06:00",
+    "ts": "2026-12-10T22:00:17+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 5000,
+    "agent_id": "AG-1",
+    "geo": "Dhaka"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 15500,
+    "facts": {
+     "f.out_sum_30m_inc": 25000,
+     "account.balance": 20500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 17,
+    "received_at": "2026-12-10T22:00:18+06:00",
+    "ts": "2026-12-10T22:00:16+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "rail": "NPSB",
+    "device_id": "D-3701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-S0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-S0",
+     "first_seen": "2026-11-10"
+    },
+    "amount": 5000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 15500,
+    "facts": {
+     "f.out_sum_30m_inc": 25000,
+     "account.balance": 20500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 15,
+    "received_at": "2026-12-10T22:00:16+06:00",
+    "ts": "2026-12-10T22:00:14+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 5000,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 20500,
+    "facts": {
+     "f.out_sum_30m_inc": 20000,
+     "account.balance": 25500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 14,
+    "received_at": "2026-12-10T22:00:15+06:00",
+    "ts": "2026-12-10T22:00:13+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 5000,
+    "agent_id": "AG-0",
+    "geo": "Dhaka"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 20500,
+    "facts": {
+     "f.out_sum_30m_inc": 20000,
+     "account.balance": 25500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 20,
+    "received_at": "2026-12-10T22:00:21+06:00",
+    "ts": "2026-12-10T22:00:19+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 5000,
+    "card_id": "K-S0",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 10500,
+    "facts": {
+     "f.out_sum_30m_inc": 30000,
+     "account.balance": 15500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 25,
+    "received_at": "2026-12-10T22:00:26+06:00",
+    "ts": "2026-12-10T22:00:24+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "rail": "NPSB",
+    "device_id": "D-3703",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-S2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-S2",
+     "first_seen": "2026-11-10"
+    },
+    "amount": 5000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 5500,
+    "facts": {
+     "f.out_sum_30m_inc": 35000,
+     "account.balance": 10500
+    },
+    "explanation": "HOLD by SN-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 21,
+    "received_at": "2026-12-10T22:00:22+06:00",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "rail": "NPSB",
+    "device_id": "D-3702",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-S1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-S1",
+     "first_seen": "2026-11-10"
+    },
+    "amount": 5000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 10500,
+    "facts": {
+     "f.out_sum_30m_inc": 30000,
+     "account.balance": 15500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 24,
+    "received_at": "2026-12-10T22:00:25+06:00",
+    "ts": "2026-12-10T22:00:23+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 5000,
+    "card_id": "K-S1",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 5500,
+    "facts": {
+     "f.out_sum_30m_inc": 35000,
+     "account.balance": 10500
+    },
+    "explanation": "HOLD by SN-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 22,
+    "received_at": "2026-12-10T22:00:23+06:00",
+    "ts": "2026-12-10T22:00:21+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 5000,
+    "agent_id": "AG-2",
+    "geo": "Dhaka"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 10500,
+    "facts": {
+     "f.out_sum_30m_inc": 30000,
+     "account.balance": 15500
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 23,
+    "received_at": "2026-12-10T22:00:24+06:00",
+    "ts": "2026-12-10T22:00:22+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 5000,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 5500,
+    "facts": {
+     "f.out_sum_30m_inc": 35000,
+     "account.balance": 10500
+    },
+    "explanation": "HOLD by SN-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 26,
+    "received_at": "2026-12-10T22:00:27+06:00",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 5000,
+    "agent_id": "AG-0",
+    "geo": "Dhaka"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 500,
+    "facts": {
+     "f.out_sum_30m_inc": 40000,
+     "account.balance": 5500
+    },
+    "explanation": "HOLD by SN-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 30,
+    "received_at": "2026-12-10T22:00:31+06:00",
+    "ts": "2026-12-10T22:00:29+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 5000,
+    "agent_id": "AG-1",
+    "geo": "Dhaka"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 500,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 31,
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 5000,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 500,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 29,
+    "received_at": "2026-12-10T22:00:30+06:00",
+    "ts": "2026-12-10T22:00:28+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "rail": "NPSB",
+    "device_id": "D-3701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-S0",
+     "bank": "Eastern Bank",
+     "name": "Payee X-S0",
+     "first_seen": "2026-11-10"
+    },
+    "amount": 5000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 500,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 28,
+    "received_at": "2026-12-10T22:00:29+06:00",
+    "ts": "2026-12-10T22:00:27+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 5000,
+    "card_id": "K-S2",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 500,
+    "facts": {
+     "f.out_sum_30m_inc": 40000,
+     "account.balance": 5500
+    },
+    "explanation": "APPROVE by SN-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 27,
+    "received_at": "2026-12-10T22:00:28+06:00",
+    "ts": "2026-12-10T22:00:26+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 5000,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 500,
+    "facts": {
+     "f.out_sum_30m_inc": 40000,
+     "account.balance": 5500
+    },
+    "explanation": "APPROVE by SN-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 32,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.out_sum_30m_inc": 45500,
+     "account.balance": 500
+    },
+    "explanation": "APPROVE by SN-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 33,
+    "received_at": "2026-12-10T22:01:03+06:00",
+    "ts": "2026-12-10T22:01:01+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3702",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3702",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.out_sum_30m_inc": 45500,
+     "account.balance": 500
+    },
+    "explanation": "APPROVE by SN-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 34,
+    "received_at": "2026-12-10T22:01:04+06:00",
+    "ts": "2026-12-10T22:01:02+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3703",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3703",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "SN-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.out_sum_30m_inc": 45500,
+     "account.balance": 500
+    },
+    "explanation": "APPROVE by SN-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 35,
+    "received_at": "2026-12-10T22:01:12+06:00",
+    "ts": "2026-12-10T22:01:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3701",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 35000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3701",
+    "amount": 1,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-137",
+    "seq": 36,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

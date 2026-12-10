@@ -1,0 +1,439 @@
+{
+ "night": "HARD-29",
+ "path": "hard",
+ "note": "Whole numbers beyond 32 bits everywhere: a balance of 9,000,000,000,000,000 Taka, thresholds at 2^31 - 1, 2^31, 2^32 and 2^32 + 1, a percentage fact of exactly 9,000,000,000,000,000, sums in the hundreds of trillions. Everything stays below 2^53.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-2901",
+       "customer_id": "C-2901",
+       "balance": 9000000000000000
+      }
+     ],
+     "rules": {
+      "version": "H29-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "B-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one, not counting this one, is 9000000000000000 Taka or more and what the customer could still spend from the account just before this event is less than 0 Taka, decline it as mule activity and keep checking the rest."
+       },
+       {
+        "id": "B-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is more than 2147483647 Taka and the amount is no more than 4294967296 Taka, hold it for the analysts as mule activity and don't check any further rules."
+       },
+       {
+        "id": "B-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the amount as a whole percentage of the customer's average monthly outgoing amount is 9000000000000000 or more, decline it as a dormant reactivation and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2901",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2901",
+    "rail": "NPSB",
+    "device_id": "D-2901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 2147483647
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 8999997852516353,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 214748364700,
+     "f.out_sum_60m": 0,
+     "account.balance": 9000000000000000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2901",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2901",
+    "rail": "NPSB",
+    "device_id": "D-2901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 2147483648
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 8999995705032705,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 214748364800,
+     "f.out_sum_60m": 2147483647,
+     "account.balance": 8999997852516353
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2901",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2901",
+    "rail": "NPSB",
+    "device_id": "D-2901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 4294967296
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "B-10"
+    ],
+    "actions": [],
+    "balance_after": 8999991410065409,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 429496729600,
+     "f.out_sum_60m": 4294967295,
+     "account.balance": 8999995705032705
+    },
+    "explanation": "HOLD by B-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2901",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2901",
+    "rail": "NPSB",
+    "device_id": "D-2901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 4294967297
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 8999987115098112,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 429496729700,
+     "f.out_sum_60m": 8589934591,
+     "account.balance": 8999991410065409
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2901",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2901",
+    "rail": "NPSB",
+    "device_id": "D-2901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 89999999999999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 8909987115098113,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 8999999999999900,
+     "f.out_sum_60m": 12884901888,
+     "account.balance": 8999987115098112
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2901",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2901",
+    "rail": "NPSB",
+    "device_id": "D-2901",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 90000000000000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [
+     "B-20"
+    ],
+    "actions": [],
+    "balance_after": 8909987115098113,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 9000000000000000,
+     "f.out_sum_60m": 90012884901887,
+     "account.balance": 8909987115098113
+    },
+    "explanation": "DECLINE by B-20 (DORMANT_REACTIVATION)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 8,
+    "received_at": "2026-12-10T21:07:02+06:00",
+    "ts": "2026-12-10T21:07:00+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-2901",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2901",
+    "amount": 6000000000000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 8915987115098113,
+    "explanation": "APPROVE: 6000000000000 credited to A-2901."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 9,
+    "received_at": "2026-12-10T21:08:02+06:00",
+    "ts": "2026-12-10T21:08:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2901",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 1,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2901",
+    "amount": 123456789012,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 8915863658309101,
+    "facts": {
+     "txn.amount_pct_of_monthly_avg": 12345678901200,
+     "f.out_sum_60m": 180012884901887,
+     "account.balance": 8915987115098113
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-129",
+    "seq": 10,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

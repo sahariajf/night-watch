@@ -1,0 +1,1491 @@
+{
+ "night": "HARD-26",
+ "path": "hard",
+ "note": "Concurrency: one 30-event burst in which the same 10000 Taka is passed back and forth between two accounts by internal transfers. Each transfer is affordable only if every earlier one was applied first; two are held and resolved by verdicts that are part of the same burst (LEGIT credits the receiver, FRAUD returns it to the sender). Any ordering slip shows up as a wrong INSUFFICIENT_FUNDS or balance.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    6,
+    7,
+    5,
+    4,
+    2,
+    3,
+    9,
+    8,
+    11,
+    12,
+    13,
+    10,
+    14,
+    16,
+    17,
+    15,
+    18,
+    19,
+    21,
+    22,
+    25,
+    23,
+    20,
+    24,
+    27,
+    31,
+    29,
+    30,
+    28,
+    26
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 1,
+    "received_at": "2026-12-10T22:30:02+06:00",
+    "ts": "2026-12-10T22:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-2601",
+       "customer_id": "C-2601",
+       "balance": 10000
+      },
+      {
+       "account_id": "A-2602",
+       "customer_id": "C-2602",
+       "balance": 0
+      }
+     ],
+     "rules": {
+      "version": "H26-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "J-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If what the customer could still spend from the account just before this event is less than 0 Taka, decline it with no fraud reason and keep checking the rest."
+       },
+       {
+        "id": "J-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the memo contains any of these, ignoring case: \"hold\", hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 6,
+    "received_at": "2026-12-10T22:30:07+06:00",
+    "ts": "2026-12-10T22:30:05+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 7,
+    "received_at": "2026-12-10T22:30:08+06:00",
+    "ts": "2026-12-10T22:30:06+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 5,
+    "received_at": "2026-12-10T22:30:06+06:00",
+    "ts": "2026-12-10T22:30:04+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 4,
+    "received_at": "2026-12-10T22:30:05+06:00",
+    "ts": "2026-12-10T22:30:03+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 2,
+    "received_at": "2026-12-10T22:30:03+06:00",
+    "ts": "2026-12-10T22:30:01+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": null
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 3,
+    "received_at": "2026-12-10T22:30:04+06:00",
+    "ts": "2026-12-10T22:30:02+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": null
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 9,
+    "received_at": "2026-12-10T22:30:10+06:00",
+    "ts": "2026-12-10T22:30:08+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 8,
+    "received_at": "2026-12-10T22:30:09+06:00",
+    "ts": "2026-12-10T22:30:07+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 11,
+    "received_at": "2026-12-10T22:30:12+06:00",
+    "ts": "2026-12-10T22:30:10+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000,
+    "memo": "please HOLD this one"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "J-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "HOLD by J-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 12,
+    "received_at": "2026-12-10T22:30:13+06:00",
+    "ts": "2026-12-10T22:30:11+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 13,
+    "received_at": "2026-12-10T22:30:14+06:00",
+    "ts": "2026-12-10T22:30:12+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 11,
+    "verdict": "LEGIT"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 10,
+    "received_at": "2026-12-10T22:30:11+06:00",
+    "ts": "2026-12-10T22:30:09+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 14,
+    "received_at": "2026-12-10T22:30:15+06:00",
+    "ts": "2026-12-10T22:30:13+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 16,
+    "received_at": "2026-12-10T22:30:17+06:00",
+    "ts": "2026-12-10T22:30:15+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 17,
+    "received_at": "2026-12-10T22:30:18+06:00",
+    "ts": "2026-12-10T22:30:16+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 15,
+    "received_at": "2026-12-10T22:30:16+06:00",
+    "ts": "2026-12-10T22:30:14+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 18,
+    "received_at": "2026-12-10T22:30:19+06:00",
+    "ts": "2026-12-10T22:30:17+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 19,
+    "received_at": "2026-12-10T22:30:20+06:00",
+    "ts": "2026-12-10T22:30:18+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 21,
+    "received_at": "2026-12-10T22:30:22+06:00",
+    "ts": "2026-12-10T22:30:20+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000,
+    "memo": "please HOLD this one"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "J-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "HOLD by J-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 22,
+    "received_at": "2026-12-10T22:30:23+06:00",
+    "ts": "2026-12-10T22:30:21+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 25,
+    "received_at": "2026-12-10T22:30:26+06:00",
+    "ts": "2026-12-10T22:30:24+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 23,
+    "received_at": "2026-12-10T22:30:24+06:00",
+    "ts": "2026-12-10T22:30:22+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 21,
+    "verdict": "FRAUD"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 20,
+    "received_at": "2026-12-10T22:30:21+06:00",
+    "ts": "2026-12-10T22:30:19+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 24,
+    "received_at": "2026-12-10T22:30:25+06:00",
+    "ts": "2026-12-10T22:30:23+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 27,
+    "received_at": "2026-12-10T22:30:28+06:00",
+    "ts": "2026-12-10T22:30:26+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 31,
+    "received_at": "2026-12-10T22:30:32+06:00",
+    "ts": "2026-12-10T22:30:30+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 29,
+    "received_at": "2026-12-10T22:30:30+06:00",
+    "ts": "2026-12-10T22:30:28+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "rail": "INTERNAL",
+    "device_id": "D-2602",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2601",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2601",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 30,
+    "received_at": "2026-12-10T22:30:31+06:00",
+    "ts": "2026-12-10T22:30:29+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 28,
+    "received_at": "2026-12-10T22:30:29+06:00",
+    "ts": "2026-12-10T22:30:27+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 26,
+    "received_at": "2026-12-10T22:30:27+06:00",
+    "ts": "2026-12-10T22:30:25+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "rail": "INTERNAL",
+    "device_id": "D-2601",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-2602",
+     "bank": "Byte City Bank",
+     "name": "Payee A-2602",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 32,
+    "received_at": "2026-12-10T22:31:02+06:00",
+    "ts": "2026-12-10T22:31:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2601",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 300000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2601",
+    "amount": 10000,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "account.balance": 10000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 33,
+    "received_at": "2026-12-10T22:31:12+06:00",
+    "ts": "2026-12-10T22:31:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2602",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 250000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2602",
+    "amount": 1,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-126",
+    "seq": 34,
+    "received_at": "2026-12-10T22:32:02+06:00",
+    "ts": "2026-12-10T22:32:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

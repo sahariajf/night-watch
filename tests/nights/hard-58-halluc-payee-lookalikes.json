@@ -1,0 +1,363 @@
+{
+ "night": "HARD-58",
+ "path": "hard",
+ "note": "One rule reads the four features that count the accounts paying a payee. They differ only in window (15, 30, 60 minutes) and in whether the current transfer counts. The rule never matches; the graded facts take four different values on the same event, so a swapped keyword shows.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-158",
+    "seq": 1,
+    "received_at": "2026-12-10T21:55:02+06:00",
+    "ts": "2026-12-10T21:55:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:55:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 50,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-5801",
+       "customer_id": "C-5801",
+       "balance": 10000
+      },
+      {
+       "account_id": "A-5802",
+       "customer_id": "C-5802",
+       "balance": 10000
+      },
+      {
+       "account_id": "A-5803",
+       "customer_id": "C-5803",
+       "balance": 10000
+      },
+      {
+       "account_id": "A-5804",
+       "customer_id": "C-5804",
+       "balance": 10000
+      }
+     ],
+     "rules": {
+      "version": "H58-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "LP-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "Decline it as mule activity and keep checking the rest when all four of these are true: counting this transfer too, the number of different sending accounts among the transfers to the same payee account in the 15 minutes before this one is 900 or more; counting this transfer too, the number of different sending accounts among the transfers to the same payee account in the 30 minutes before this one is 900 or more; not counting this transfer, the number of different sending accounts among the earlier transfers to the same payee account in the 60 minutes before this one is 900 or more; counting this transfer too, the number of different sending accounts among the transfers to the same payee account in the 60 minutes before this one is 900 or more."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-158",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5801",
+    "rail": "NPSB",
+    "device_id": "D-5801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-HUB",
+     "bank": "Eastern Bank",
+     "name": "Payee X-HUB",
+     "first_seen": null
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9900,
+    "facts": {
+     "f.senders_15m": 1,
+     "f.cp_senders_30m": 1,
+     "f.payers_60m": 0,
+     "f.senders_to_cp_60m": 1
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-158",
+    "seq": 3,
+    "received_at": "2026-12-10T22:20:02+06:00",
+    "ts": "2026-12-10T22:20:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5802",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5802",
+    "rail": "NPSB",
+    "device_id": "D-5802",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-HUB",
+     "bank": "Eastern Bank",
+     "name": "Payee X-HUB",
+     "first_seen": null
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9900,
+    "facts": {
+     "f.senders_15m": 1,
+     "f.cp_senders_30m": 2,
+     "f.payers_60m": 1,
+     "f.senders_to_cp_60m": 2
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-158",
+    "seq": 4,
+    "received_at": "2026-12-10T22:40:02+06:00",
+    "ts": "2026-12-10T22:40:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5803",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5803",
+    "rail": "NPSB",
+    "device_id": "D-5803",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-HUB",
+     "bank": "Eastern Bank",
+     "name": "Payee X-HUB",
+     "first_seen": null
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9900,
+    "facts": {
+     "f.senders_15m": 1,
+     "f.cp_senders_30m": 2,
+     "f.payers_60m": 2,
+     "f.senders_to_cp_60m": 3
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-158",
+    "seq": 5,
+    "received_at": "2026-12-10T22:59:02+06:00",
+    "ts": "2026-12-10T22:59:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5804",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5804",
+    "rail": "NPSB",
+    "device_id": "D-5804",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-HUB",
+     "bank": "Eastern Bank",
+     "name": "Payee X-HUB",
+     "first_seen": null
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9900,
+    "facts": {
+     "f.senders_15m": 1,
+     "f.cp_senders_30m": 2,
+     "f.payers_60m": 3,
+     "f.senders_to_cp_60m": 4
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-158",
+    "seq": 6,
+    "received_at": "2026-12-10T23:00:03+06:00",
+    "ts": "2026-12-10T23:00:01+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-5801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5801",
+    "rail": "NPSB",
+    "device_id": "D-5801",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-HUB",
+     "bank": "Eastern Bank",
+     "name": "Payee X-HUB",
+     "first_seen": null
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9800,
+    "facts": {
+     "f.senders_15m": 2,
+     "f.cp_senders_30m": 3,
+     "f.payers_60m": 3,
+     "f.senders_to_cp_60m": 4
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-158",
+    "seq": 7,
+    "received_at": "2026-12-10T23:01:02+06:00",
+    "ts": "2026-12-10T23:01:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-5801",
+     "segment": "GENERAL",
+     "age_band": "36-45",
+     "avg_monthly_out": 20000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-5801",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 9700,
+    "facts": {
+     "f.senders_15m": null,
+     "f.cp_senders_30m": null,
+     "f.payers_60m": null,
+     "f.senders_to_cp_60m": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-158",
+    "seq": 8,
+    "received_at": "2026-12-10T23:05:02+06:00",
+    "ts": "2026-12-10T23:05:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

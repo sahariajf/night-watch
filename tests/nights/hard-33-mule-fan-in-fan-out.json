@@ -1,0 +1,666 @@
+{
+ "night": "HARD-33",
+ "path": "hard",
+ "note": "A mule account inside the bank. Four customers send it money by internal transfer and it cashes out through different agents. Held transfers are not credited, so a cash-out the mule expects to afford is INSUFFICIENT_FUNDS; a hold over capacity is approved and does credit it. The third agent freezes the mule, after which a LEGIT verdict and a later approved transfer still credit the frozen account.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 1,
+    "received_at": "2026-12-10T22:30:02+06:00",
+    "ts": "2026-12-10T22:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 2,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-3301",
+       "customer_id": "C-3301",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-3302",
+       "customer_id": "C-3302",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-3303",
+       "customer_id": "C-3303",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-3304",
+       "customer_id": "C-3304",
+       "balance": 50000
+      },
+      {
+       "account_id": "A-3305",
+       "customer_id": "C-3305",
+       "balance": 200
+      }
+     ],
+     "rules": {
+      "version": "H33-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "MU-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If what the customer could still spend from the account just before this event is less than 0 Taka, decline it with no fraud reason and keep checking the rest."
+       },
+       {
+        "id": "MU-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the number of different agents among the MFS cash-outs from the same account in the 90 minutes before this one, with this one also counted when it is an MFS cash-out, is 3 or more, and the largest amount among the earlier MFS cash-outs from the same account in the 45 minutes before this one is 5000 Taka or more, decline it as mule activity, freeze the account and don't check any further rules."
+       },
+       {
+        "id": "MU-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the number of different sending accounts among the transfers to the same payee account in the 15 minutes before this one, with this one also counted, is 3 or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 2,
+    "received_at": "2026-12-10T22:31:02+06:00",
+    "ts": "2026-12-10T22:31:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3301",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3301",
+    "rail": "INTERNAL",
+    "device_id": "D-3301",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-3305",
+     "bank": "Byte City Bank",
+     "name": "Payee A-3305",
+     "first_seen": null
+    },
+    "amount": 8000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 42000,
+    "facts": {
+     "f.senders_15m": 1,
+     "f.agents_90m": 0,
+     "f.cash_max_45m": null,
+     "account.balance": 50000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 3,
+    "received_at": "2026-12-10T22:32:02+06:00",
+    "ts": "2026-12-10T22:32:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3302",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3302",
+    "rail": "INTERNAL",
+    "device_id": "D-3302",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-3305",
+     "bank": "Byte City Bank",
+     "name": "Payee A-3305",
+     "first_seen": null
+    },
+    "amount": 8000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 42000,
+    "facts": {
+     "f.senders_15m": 2,
+     "f.agents_90m": 0,
+     "f.cash_max_45m": null,
+     "account.balance": 50000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 4,
+    "received_at": "2026-12-10T22:33:02+06:00",
+    "ts": "2026-12-10T22:33:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3305",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 1500,
+     "home_geo": "Gazipur",
+     "account_age_days": 40,
+     "last_active_days": 0
+    },
+    "account_id": "A-3305",
+    "amount": 6000,
+    "agent_id": "AG-1",
+    "geo": "Gazipur"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 10200,
+    "facts": {
+     "f.senders_15m": null,
+     "f.agents_90m": 1,
+     "f.cash_max_45m": null,
+     "account.balance": 16200
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 5,
+    "received_at": "2026-12-10T22:34:02+06:00",
+    "ts": "2026-12-10T22:34:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3303",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3303",
+    "rail": "INTERNAL",
+    "device_id": "D-3303",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-3305",
+     "bank": "Byte City Bank",
+     "name": "Payee A-3305",
+     "first_seen": null
+    },
+    "amount": 8000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "MU-10"
+    ],
+    "actions": [],
+    "balance_after": 42000,
+    "facts": {
+     "f.senders_15m": 3,
+     "f.agents_90m": 0,
+     "f.cash_max_45m": null,
+     "account.balance": 50000
+    },
+    "explanation": "HOLD by MU-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 6,
+    "received_at": "2026-12-10T22:35:02+06:00",
+    "ts": "2026-12-10T22:35:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3305",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 1500,
+     "home_geo": "Gazipur",
+     "account_age_days": 40,
+     "last_active_days": 0
+    },
+    "account_id": "A-3305",
+    "amount": 6000,
+    "agent_id": "AG-2",
+    "geo": "Gazipur"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 4200,
+    "facts": {
+     "f.senders_15m": null,
+     "f.agents_90m": 2,
+     "f.cash_max_45m": 6000,
+     "account.balance": 10200
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 7,
+    "received_at": "2026-12-10T22:36:02+06:00",
+    "ts": "2026-12-10T22:36:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3304",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3304",
+    "rail": "INTERNAL",
+    "device_id": "D-3304",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-3305",
+     "bank": "Byte City Bank",
+     "name": "Payee A-3305",
+     "first_seen": null
+    },
+    "amount": 8000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "MU-10"
+    ],
+    "actions": [],
+    "balance_after": 42000,
+    "facts": {
+     "f.senders_15m": 4,
+     "f.agents_90m": 0,
+     "f.cash_max_45m": null,
+     "account.balance": 50000
+    },
+    "explanation": "HOLD by MU-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 8,
+    "received_at": "2026-12-10T22:37:02+06:00",
+    "ts": "2026-12-10T22:37:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3305",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 1500,
+     "home_geo": "Gazipur",
+     "account_age_days": 40,
+     "last_active_days": 0
+    },
+    "account_id": "A-3305",
+    "amount": 5000,
+    "agent_id": "AG-3",
+    "geo": "Gazipur"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 4200,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 9,
+    "received_at": "2026-12-10T22:38:02+06:00",
+    "ts": "2026-12-10T22:38:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3301",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3301",
+    "rail": "INTERNAL",
+    "device_id": "D-3301",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-3305",
+     "bank": "Byte City Bank",
+     "name": "Payee A-3305",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 2000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "MU-10"
+    ],
+    "actions": [],
+    "balance_after": 40000,
+    "facts": {
+     "f.senders_15m": 4,
+     "f.agents_90m": 0,
+     "f.cash_max_45m": null,
+     "account.balance": 42000
+    },
+    "explanation": "APPROVE by MU-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 10,
+    "received_at": "2026-12-10T22:39:02+06:00",
+    "ts": "2026-12-10T22:39:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3305",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 1500,
+     "home_geo": "Gazipur",
+     "account_age_days": 40,
+     "last_active_days": 0
+    },
+    "account_id": "A-3305",
+    "amount": 4000,
+    "agent_id": "AG-3",
+    "geo": "Gazipur"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "MU-20"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-3305"
+     }
+    ],
+    "balance_after": 6200,
+    "facts": {
+     "f.senders_15m": null,
+     "f.agents_90m": 3,
+     "f.cash_max_45m": 6000,
+     "account.balance": 6200
+    },
+    "explanation": "DECLINE by MU-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 11,
+    "received_at": "2026-12-10T22:40:02+06:00",
+    "ts": "2026-12-10T22:40:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 5,
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 12,
+    "received_at": "2026-12-10T22:41:02+06:00",
+    "ts": "2026-12-10T22:41:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 7,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 13,
+    "received_at": "2026-12-10T22:42:02+06:00",
+    "ts": "2026-12-10T22:42:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3305",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 1500,
+     "home_geo": "Gazipur",
+     "account_age_days": 40,
+     "last_active_days": 0
+    },
+    "account_id": "A-3305",
+    "amount": 100,
+    "agent_id": "AG-9",
+    "geo": "Gazipur"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 14200,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 14,
+    "received_at": "2026-12-10T22:47:03+06:00",
+    "ts": "2026-12-10T22:47:01+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3302",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 30000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-3302",
+    "rail": "INTERNAL",
+    "device_id": "D-3302",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "A-3305",
+     "bank": "Byte City Bank",
+     "name": "Payee A-3305",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "MU-10"
+    ],
+    "actions": [],
+    "balance_after": 41900,
+    "facts": {
+     "f.senders_15m": 4,
+     "f.agents_90m": 0,
+     "f.cash_max_45m": null,
+     "account.balance": 42000
+    },
+    "explanation": "APPROVE by MU-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 15,
+    "received_at": "2026-12-10T22:48:02+06:00",
+    "ts": "2026-12-10T22:48:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-3305",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 1500,
+     "home_geo": "Gazipur",
+     "account_age_days": 40,
+     "last_active_days": 0
+    },
+    "account_id": "A-3305",
+    "amount": 1,
+    "source_country": "MY"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 14301,
+    "explanation": "APPROVE: 1 credited to A-3305."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-133",
+    "seq": 16,
+    "received_at": "2026-12-10T22:50:02+06:00",
+    "ts": "2026-12-10T22:50:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

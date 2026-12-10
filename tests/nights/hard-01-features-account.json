@@ -1,0 +1,1468 @@
+{
+ "night": "HARD-01",
+ "path": "hard",
+ "note": "Facts & features: account-keyed features and built-in facts. Window edges to the second, declined and held events still in history, latest transfer without a memo, floor on percentages, first_seen_days across midnight, a disabled rule switched on by RULES_UPDATE.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 1,
+    "received_at": "2026-12-10T22:30:02+06:00",
+    "ts": "2026-12-10T22:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 5,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-201",
+       "customer_id": "C-201",
+       "balance": 500000
+      },
+      {
+       "account_id": "A-202",
+       "customer_id": "C-202",
+       "balance": 60000
+      }
+     ],
+     "rules": {
+      "version": "H1-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "F-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "Decline it as a social engineering scam, freeze the account and don't check any further rules when both of these hold: the memo of the latest earlier transfer from the same account contains any of these, ignoring case: \"lottery\", \"পুরস্কার\"; and either the total amount of the earlier transfers from the same account to payees the customer had never paid before, in the 90 minutes before this one, is 30000 Taka or more, or the largest amount among the earlier transfers from the same account in the 60 minutes before this one is more than 45000 Taka."
+       },
+       {
+        "id": "F-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "Hold it for the analysts as mule activity when all of these are true: the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 10 minutes before this one is 3 or more; the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this one, with this one also counted, is more than 60000 Taka; the amount is at least 20000 Taka. Once that matches, don't check any further rules."
+       },
+       {
+        "id": "F-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this one, not counting this one, is 400000 Taka or more, and on top of that either the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one is 50 or more or the whole minutes since the latest earlier outgoing payment (transfer, MFS cash-out, card payment or bill payment) from the same account is less than 0, then decline it as mule activity and keep checking the rest."
+       },
+       {
+        "id": "F-50",
+        "priority": 50,
+        "enabled": true,
+        "text": "If the largest amount among the earlier MFS cash-outs from the same account in the 45 minutes before this one is 20000 Taka or more and the number of earlier MFS cash-outs from the same account in the 10 minutes before this one is at least 1, decline it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "F-40",
+        "priority": 40,
+        "enabled": true,
+        "text": "If the number of different agents among the MFS cash-outs from the same account in the 90 minutes before this one, with this one also counted when it is an MFS cash-out, is 3 or more, and the number of earlier MFS cash-outs by the same customer in the 60 minutes before this one is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       },
+       {
+        "id": "F-60",
+        "priority": 60,
+        "enabled": true,
+        "text": "Hold it for the analysts as a dormant reactivation and don't check any further rules if all of these are true: the amount as a whole percentage of the customer's average monthly outgoing amount is 300 or more; the hour the clock in Dhaka showed when the event happened is less than 6; whether the event was made exactly in the customer's home city or district is false; what the customer could still spend from the account just before this event is 100000 Taka or more."
+       },
+       {
+        "id": "F-70",
+        "priority": 70,
+        "enabled": false,
+        "text": "If the number of earlier bill payments from the same account in the 20 minutes before this one is 2 or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 2,
+    "received_at": "2026-12-10T22:31:02+06:00",
+    "ts": "2026-12-10T22:31:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 2000,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 498000,
+    "facts": {
+     "f.out_count_10m": 0,
+     "f.out_sum_30m_inc": 2000,
+     "f.out_sum_30m": 0,
+     "f.out_cnt_60m": 0,
+     "f.mins_since_out": null,
+     "f.last_memo": null,
+     "f.out_new_sum_90m": 0,
+     "f.tr_max_60m": null,
+     "f.agents_90m": 0,
+     "f.cash_count_60m": 0,
+     "f.cash_max_45m": null,
+     "f.cashouts_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 5,
+     "txn.hour": 22,
+     "txn.geo_is_home": null,
+     "account.balance": 500000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 3,
+    "received_at": "2026-12-10T22:33:02+06:00",
+    "ts": "2026-12-10T22:33:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "rail": "NPSB",
+    "device_id": "D-201",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-900",
+     "bank": "Eastern Bank",
+     "name": "Payee X-900",
+     "first_seen": null
+    },
+    "amount": 29999,
+    "memo": "Lottery fee"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 468001,
+    "facts": {
+     "f.out_count_10m": 1,
+     "f.out_sum_30m_inc": 31999,
+     "f.out_sum_30m": 2000,
+     "f.out_cnt_60m": 1,
+     "f.mins_since_out": 2,
+     "f.last_memo": null,
+     "f.out_new_sum_90m": 0,
+     "f.tr_max_60m": null,
+     "f.agents_90m": 0,
+     "f.cash_count_60m": 0,
+     "f.cash_max_45m": null,
+     "f.cashouts_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 74,
+     "txn.hour": 22,
+     "txn.geo_is_home": true,
+     "account.balance": 498000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 4,
+    "received_at": "2026-12-10T22:36:02+06:00",
+    "ts": "2026-12-10T22:36:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 10000,
+    "agent_id": "AG-1",
+    "geo": "Rajshahi"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 458001,
+    "facts": {
+     "f.out_count_10m": 2,
+     "f.out_sum_30m_inc": 41999,
+     "f.out_sum_30m": 31999,
+     "f.out_cnt_60m": 2,
+     "f.mins_since_out": 3,
+     "f.last_memo": "Lottery fee",
+     "f.out_new_sum_90m": 29999,
+     "f.tr_max_60m": 29999,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 0,
+     "f.cash_max_45m": null,
+     "f.cashouts_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 25,
+     "txn.hour": 22,
+     "txn.geo_is_home": true,
+     "account.balance": 468001
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 5,
+    "received_at": "2026-12-10T22:41:02+06:00",
+    "ts": "2026-12-10T22:41:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 500,
+    "card_id": "K-201",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 457501,
+    "facts": {
+     "f.out_count_10m": 3,
+     "f.out_sum_30m_inc": 42499,
+     "f.out_sum_30m": 41999,
+     "f.out_cnt_60m": 3,
+     "f.mins_since_out": 5,
+     "f.last_memo": "Lottery fee",
+     "f.out_new_sum_90m": 29999,
+     "f.tr_max_60m": 29999,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "f.cash_max_45m": 10000,
+     "f.cashouts_10m": 1,
+     "txn.amount_pct_of_monthly_avg": 1,
+     "txn.hour": 22,
+     "txn.geo_is_home": null,
+     "account.balance": 458001
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 6,
+    "received_at": "2026-12-10T22:41:03+06:00",
+    "ts": "2026-12-10T22:41:01+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "rail": "NPSB",
+    "device_id": "D-201",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-901",
+     "bank": "Eastern Bank",
+     "name": "Payee X-901",
+     "first_seen": "2026-12-01"
+    },
+    "amount": 25000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "F-10"
+    ],
+    "actions": [],
+    "balance_after": 432501,
+    "facts": {
+     "f.out_count_10m": 3,
+     "f.out_sum_30m_inc": 67499,
+     "f.out_sum_30m": 42499,
+     "f.out_cnt_60m": 4,
+     "f.mins_since_out": 0,
+     "f.last_memo": "Lottery fee",
+     "f.out_new_sum_90m": 29999,
+     "f.tr_max_60m": 29999,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "f.cash_max_45m": 10000,
+     "f.cashouts_10m": 1,
+     "txn.amount_pct_of_monthly_avg": 62,
+     "txn.hour": 22,
+     "txn.geo_is_home": true,
+     "account.balance": 457501
+    },
+    "explanation": "HOLD by F-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 7,
+    "received_at": "2026-12-10T22:50:02+06:00",
+    "ts": "2026-12-10T22:50:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "rail": "NPSB",
+    "device_id": "D-201",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-902",
+     "bank": "Eastern Bank",
+     "name": "Payee X-902",
+     "first_seen": null
+    },
+    "amount": 5000,
+    "memo": "rent"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 427501,
+    "facts": {
+     "f.out_count_10m": 2,
+     "f.out_sum_30m_inc": 72499,
+     "f.out_sum_30m": 67499,
+     "f.out_cnt_60m": 5,
+     "f.mins_since_out": 8,
+     "f.last_memo": null,
+     "f.out_new_sum_90m": 29999,
+     "f.tr_max_60m": 29999,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "f.cash_max_45m": 10000,
+     "f.cashouts_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 12,
+     "txn.hour": 22,
+     "txn.geo_is_home": true,
+     "account.balance": 432501
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 8,
+    "received_at": "2026-12-10T22:51:02+06:00",
+    "ts": "2026-12-10T22:51:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-202",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 0,
+     "home_geo": "Dhaka",
+     "account_age_days": 200,
+     "last_active_days": 0
+    },
+    "account_id": "A-202",
+    "amount": 20000,
+    "agent_id": "AG-1",
+    "geo": "Dhaka",
+    "memo": "bkash"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 40000,
+    "facts": {
+     "f.out_count_10m": 0,
+     "f.out_sum_30m_inc": 20000,
+     "f.out_sum_30m": 0,
+     "f.out_cnt_60m": 0,
+     "f.mins_since_out": null,
+     "f.last_memo": null,
+     "f.out_new_sum_90m": 0,
+     "f.tr_max_60m": null,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 0,
+     "f.cash_max_45m": null,
+     "f.cashouts_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 2000000,
+     "txn.hour": 22,
+     "txn.geo_is_home": true,
+     "account.balance": 60000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 9,
+    "received_at": "2026-12-10T22:55:02+06:00",
+    "ts": "2026-12-10T22:55:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-202",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 0,
+     "home_geo": "Dhaka",
+     "account_age_days": 200,
+     "last_active_days": 0
+    },
+    "account_id": "A-202",
+    "amount": 30000,
+    "agent_id": "AG-2",
+    "geo": "Gazipur"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "F-50"
+    ],
+    "actions": [],
+    "balance_after": 40000,
+    "facts": {
+     "f.out_count_10m": 1,
+     "f.out_sum_30m_inc": 50000,
+     "f.out_sum_30m": 20000,
+     "f.out_cnt_60m": 1,
+     "f.mins_since_out": 4,
+     "f.last_memo": null,
+     "f.out_new_sum_90m": 0,
+     "f.tr_max_60m": null,
+     "f.agents_90m": 2,
+     "f.cash_count_60m": 1,
+     "f.cash_max_45m": 20000,
+     "f.cashouts_10m": 1,
+     "txn.amount_pct_of_monthly_avg": 3000000,
+     "txn.hour": 22,
+     "txn.geo_is_home": false,
+     "account.balance": 40000
+    },
+    "explanation": "DECLINE by F-50 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 10,
+    "received_at": "2026-12-10T22:58:02+06:00",
+    "ts": "2026-12-10T22:58:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-202",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 0,
+     "home_geo": "Dhaka",
+     "account_age_days": 200,
+     "last_active_days": 0
+    },
+    "account_id": "A-202",
+    "amount": 8000,
+    "agent_id": "AG-3",
+    "geo": "Dhaka"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "F-40"
+    ],
+    "actions": [],
+    "balance_after": 32000,
+    "facts": {
+     "f.out_count_10m": 2,
+     "f.out_sum_30m_inc": 58000,
+     "f.out_sum_30m": 50000,
+     "f.out_cnt_60m": 2,
+     "f.mins_since_out": 3,
+     "f.last_memo": null,
+     "f.out_new_sum_90m": 0,
+     "f.tr_max_60m": null,
+     "f.agents_90m": 3,
+     "f.cash_count_60m": 2,
+     "f.cash_max_45m": 30000,
+     "f.cashouts_10m": 2,
+     "txn.amount_pct_of_monthly_avg": 800000,
+     "txn.hour": 22,
+     "txn.geo_is_home": true,
+     "account.balance": 40000
+    },
+    "explanation": "HOLD by F-40 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 11,
+    "received_at": "2026-12-10T23:01:02+06:00",
+    "ts": "2026-12-10T23:01:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-202",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 0,
+     "home_geo": "Dhaka",
+     "account_age_days": 200,
+     "last_active_days": 0
+    },
+    "account_id": "A-202",
+    "amount": 40000,
+    "agent_id": "AG-3",
+    "geo": "Dhaka"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 32000,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 12,
+    "received_at": "2026-12-10T23:05:02+06:00",
+    "ts": "2026-12-10T23:05:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-202",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 0,
+     "home_geo": "Dhaka",
+     "account_age_days": 200,
+     "last_active_days": 0
+    },
+    "account_id": "A-202",
+    "amount": 1500,
+    "agent_id": "AG-9",
+    "geo": "Dhaka"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "F-40"
+    ],
+    "actions": [],
+    "balance_after": 30500,
+    "facts": {
+     "f.out_count_10m": 3,
+     "f.out_sum_30m_inc": 99500,
+     "f.out_sum_30m": 98000,
+     "f.out_cnt_60m": 4,
+     "f.mins_since_out": 4,
+     "f.last_memo": null,
+     "f.out_new_sum_90m": 0,
+     "f.tr_max_60m": null,
+     "f.agents_90m": 4,
+     "f.cash_count_60m": 4,
+     "f.cash_max_45m": 40000,
+     "f.cashouts_10m": 3,
+     "txn.amount_pct_of_monthly_avg": 150000,
+     "txn.hour": 23,
+     "txn.geo_is_home": true,
+     "account.balance": 32000
+    },
+    "explanation": "HOLD by F-40 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 13,
+    "received_at": "2026-12-10T23:10:02+06:00",
+    "ts": "2026-12-10T23:10:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-202",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 0,
+     "home_geo": "Dhaka",
+     "account_age_days": 200,
+     "last_active_days": 0
+    },
+    "account_id": "A-202",
+    "amount": 50000,
+    "source_country": "MY"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 80500,
+    "explanation": "APPROVE: 50000 credited to A-202."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 14,
+    "received_at": "2026-12-10T23:11:02+06:00",
+    "ts": "2026-12-10T23:11:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "rail": "NPSB",
+    "device_id": "D-201",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-903",
+     "bank": "Eastern Bank",
+     "name": "Payee X-903",
+     "first_seen": null
+    },
+    "amount": 46000,
+    "memo": "office supplies"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 381501,
+    "facts": {
+     "f.out_count_10m": 0,
+     "f.out_sum_30m_inc": 76500,
+     "f.out_sum_30m": 30500,
+     "f.out_cnt_60m": 6,
+     "f.mins_since_out": 21,
+     "f.last_memo": "rent",
+     "f.out_new_sum_90m": 34999,
+     "f.tr_max_60m": 29999,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "f.cash_max_45m": 10000,
+     "f.cashouts_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 115,
+     "txn.hour": 23,
+     "txn.geo_is_home": false,
+     "account.balance": 427501
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 15,
+    "received_at": "2026-12-10T23:12:32+06:00",
+    "ts": "2026-12-10T23:12:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 1000,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 380501,
+    "facts": {
+     "f.out_count_10m": 1,
+     "f.out_sum_30m_inc": 52000,
+     "f.out_sum_30m": 51000,
+     "f.out_cnt_60m": 7,
+     "f.mins_since_out": 1,
+     "f.last_memo": "office supplies",
+     "f.out_new_sum_90m": 80999,
+     "f.tr_max_60m": 46000,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "f.cash_max_45m": 10000,
+     "f.cashouts_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 2,
+     "txn.hour": 23,
+     "txn.geo_is_home": null,
+     "account.balance": 381501
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 16,
+    "received_at": "2026-12-10T23:13:02+06:00",
+    "ts": "2026-12-10T23:13:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 1200,
+    "biller_category": "WATER"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 379301,
+    "facts": {
+     "f.out_count_10m": 2,
+     "f.out_sum_30m_inc": 53200,
+     "f.out_sum_30m": 52000,
+     "f.out_cnt_60m": 8,
+     "f.mins_since_out": 0,
+     "f.last_memo": "office supplies",
+     "f.out_new_sum_90m": 80999,
+     "f.tr_max_60m": 46000,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "f.cash_max_45m": 10000,
+     "f.cashouts_10m": 0,
+     "txn.amount_pct_of_monthly_avg": 3,
+     "txn.hour": 23,
+     "txn.geo_is_home": null,
+     "account.balance": 380501
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 17,
+    "received_at": "2026-12-10T23:30:02+06:00",
+    "ts": "2026-12-10T23:30:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H1-R2",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "F-80",
+       "priority": 80,
+       "enabled": true,
+       "text": "If the memo of the latest earlier transfer or MFS cash-out from the same account is missing or null, and the amount is more than 100000 Taka, decline it with no fraud reason and don't check any further rules."
+      },
+      {
+       "id": "F-70",
+       "priority": 5,
+       "enabled": true,
+       "text": "When the same account has made at least 2 earlier bill payments in the 20 minutes before this one, hold it for the analysts as mule activity. Once that matches, don't check any further rules."
+      },
+      {
+       "id": "F-60",
+       "priority": 60,
+       "enabled": true,
+       "text": "Hold it for the analysts as a dormant reactivation and don't check any further rules if all of these are true: the amount as a whole percentage of the customer's average monthly outgoing amount is 300 or more; the hour the clock in Dhaka showed when the event happened is less than 6; whether the event was made exactly in the customer's home city or district is false; what the customer could still spend from the account just before this event is 100000 Taka or more."
+      },
+      {
+       "id": "F-30",
+       "priority": 30,
+       "enabled": true,
+       "text": "When both of these hold, decline it as a social engineering scam and freeze the account, and don't check any further rules: first, the memo of the latest earlier transfer from the same account contains any of these, ignoring case: \"lottery\", \"পুরস্কার\"; second, either the earlier transfers from the same account to payees the customer had never paid before add up to 30000 Taka or more in the 90 minutes before this one, or the largest amount among the earlier transfers from the same account in the 60 minutes before this one is more than 45000 Taka."
+      },
+      {
+       "id": "F-40",
+       "priority": 40,
+       "enabled": true,
+       "text": "Hold it for the analysts as mule activity and don't check any further rules if both of these are true: the number of different agents among the MFS cash-outs from the same account in the 90 minutes before this one (this one also counts if it is an MFS cash-out) is at least 3, and the same customer made at least 2 earlier MFS cash-outs in the 60 minutes before this one."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 18,
+    "received_at": "2026-12-10T23:31:02+06:00",
+    "ts": "2026-12-10T23:31:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 900,
+    "biller_category": "INTERNET"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "F-70"
+    ],
+    "actions": [],
+    "balance_after": 378401,
+    "facts": {
+     "f.bills_20m": 2,
+     "f.last_memo": "office supplies",
+     "f.out_new_sum_90m": 80999,
+     "f.tr_max_60m": 46000,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "txn.amount_pct_of_monthly_avg": 2,
+     "txn.hour": 23,
+     "txn.geo_is_home": null,
+     "account.balance": 379301,
+     "f.last_out_memo": "office supplies"
+    },
+    "explanation": "HOLD by F-70 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 19,
+    "received_at": "2026-12-10T23:52:33+06:00",
+    "ts": "2026-12-10T23:52:31+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 700,
+    "biller_category": "ELECTRICITY"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 377701,
+    "facts": {
+     "f.bills_20m": 0,
+     "f.last_memo": "office supplies",
+     "f.out_new_sum_90m": 80999,
+     "f.tr_max_60m": 46000,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 0,
+     "txn.amount_pct_of_monthly_avg": 1,
+     "txn.hour": 23,
+     "txn.geo_is_home": null,
+     "account.balance": 378401,
+     "f.last_out_memo": "office supplies"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 20,
+    "received_at": "2026-12-11T00:10:02+06:00",
+    "ts": "2026-12-11T00:10:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "rail": "NPSB",
+    "device_id": "D-201",
+    "geo": "Sylhet",
+    "counterparty": {
+     "account_id": "X-904",
+     "bank": "Eastern Bank",
+     "name": "Payee X-904",
+     "first_seen": null
+    },
+    "amount": 130000,
+    "memo": "জরুরি"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [
+     "F-60"
+    ],
+    "actions": [],
+    "balance_after": 247701,
+    "facts": {
+     "f.bills_20m": 1,
+     "f.last_memo": "office supplies",
+     "f.out_new_sum_90m": 51000,
+     "f.tr_max_60m": 46000,
+     "f.agents_90m": 0,
+     "f.cash_count_60m": 0,
+     "txn.amount_pct_of_monthly_avg": 325,
+     "txn.hour": 0,
+     "txn.geo_is_home": false,
+     "account.balance": 377701,
+     "f.last_out_memo": "office supplies"
+    },
+    "explanation": "HOLD by F-60 (DORMANT_REACTIVATION)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 21,
+    "received_at": "2026-12-11T00:12:02+06:00",
+    "ts": "2026-12-11T00:12:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 119999,
+    "agent_id": "AG-5",
+    "geo": "Rajshahi"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 127702,
+    "facts": {
+     "f.bills_20m": 1,
+     "f.last_memo": "জরুরি",
+     "f.out_new_sum_90m": 181000,
+     "f.tr_max_60m": 130000,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 0,
+     "txn.amount_pct_of_monthly_avg": 299,
+     "txn.hour": 0,
+     "txn.geo_is_home": true,
+     "account.balance": 247701,
+     "f.last_out_memo": "জরুরি"
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 22,
+    "received_at": "2026-12-11T00:15:02+06:00",
+    "ts": "2026-12-11T00:15:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "rail": "NPSB",
+    "device_id": "D-201",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-905",
+     "bank": "Eastern Bank",
+     "name": "Payee X-905",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 100001,
+    "memo": "lottery ticket"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "F-80"
+    ],
+    "actions": [],
+    "balance_after": 127702,
+    "facts": {
+     "f.bills_20m": 0,
+     "f.last_memo": "জরুরি",
+     "f.out_new_sum_90m": 181000,
+     "f.tr_max_60m": 130000,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "txn.amount_pct_of_monthly_avg": 250,
+     "txn.hour": 0,
+     "txn.geo_is_home": true,
+     "account.balance": 127702,
+     "f.last_out_memo": null
+    },
+    "explanation": "DECLINE by F-80 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 23,
+    "received_at": "2026-12-11T00:16:02+06:00",
+    "ts": "2026-12-11T00:16:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "rail": "NPSB",
+    "device_id": "D-201",
+    "geo": "Rajshahi",
+    "counterparty": {
+     "account_id": "X-905",
+     "bank": "Eastern Bank",
+     "name": "Payee X-905",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 200
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "SOCIAL_ENGINEERING_SCAM"
+    ],
+    "matched_rules": [
+     "F-30"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-201"
+     }
+    ],
+    "balance_after": 127702,
+    "facts": {
+     "f.bills_20m": 0,
+     "f.last_memo": "lottery ticket",
+     "f.out_new_sum_90m": 181000,
+     "f.tr_max_60m": 130000,
+     "f.agents_90m": 1,
+     "f.cash_count_60m": 1,
+     "txn.amount_pct_of_monthly_avg": 0,
+     "txn.hour": 0,
+     "txn.geo_is_home": true,
+     "account.balance": 127702,
+     "f.last_out_memo": "lottery ticket"
+    },
+    "explanation": "DECLINE by F-30 (SOCIAL_ENGINEERING_SCAM)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 24,
+    "received_at": "2026-12-11T00:17:02+06:00",
+    "ts": "2026-12-11T00:17:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 127702,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 25,
+    "received_at": "2026-12-11T00:18:02+06:00",
+    "ts": "2026-12-11T00:18:00+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 10000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 137702,
+    "explanation": "APPROVE: 10000 credited to A-201."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 26,
+    "received_at": "2026-12-11T00:20:02+06:00",
+    "ts": "2026-12-11T00:20:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 20,
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 27,
+    "received_at": "2026-12-11T00:21:02+06:00",
+    "ts": "2026-12-11T00:21:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 6,
+    "verdict": "FRAUD"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 28,
+    "received_at": "2026-12-11T00:22:02+06:00",
+    "ts": "2026-12-11T00:22:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-201",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 40000,
+     "home_geo": "Rajshahi",
+     "account_age_days": 900,
+     "last_active_days": 2
+    },
+    "account_id": "A-201",
+    "amount": 50,
+    "card_id": "K-201",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 162702,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 29,
+    "received_at": "2026-12-11T00:25:02+06:00",
+    "ts": "2026-12-11T00:25:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-202",
+     "segment": "STUDENT",
+     "age_band": "18-25",
+     "avg_monthly_out": 0,
+     "home_geo": "Dhaka",
+     "account_age_days": 200,
+     "last_active_days": 0
+    },
+    "account_id": "A-202",
+    "amount": 500,
+    "agent_id": "AG-1",
+    "geo": "Dhaka"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 80000,
+    "facts": {
+     "f.bills_20m": 0,
+     "f.last_memo": null,
+     "f.out_new_sum_90m": 0,
+     "f.tr_max_60m": null,
+     "f.agents_90m": 4,
+     "f.cash_count_60m": 0,
+     "txn.amount_pct_of_monthly_avg": 50000,
+     "txn.hour": 0,
+     "txn.geo_is_home": true,
+     "account.balance": 80500,
+     "f.last_out_memo": null
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-101",
+    "seq": 30,
+    "received_at": "2026-12-11T00:30:02+06:00",
+    "ts": "2026-12-11T00:30:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

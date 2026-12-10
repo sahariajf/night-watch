@@ -1,0 +1,630 @@
+{
+ "night": "HARD-47",
+ "path": "hard",
+ "note": "Structuring: transfers of 9999 Taka to stay under a 10000 rule. The structuring rule fires on the fifth, then stops firing once a held transfer of exactly 10000 becomes the largest in the hour, and the payments get through again. The desk answers with a rewrite on totals, which counts everything that already happened and freezes the account.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 1,
+    "received_at": "2026-12-10T21:00:02+06:00",
+    "ts": "2026-12-10T21:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T21:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 2,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-4701",
+       "customer_id": "C-4701",
+       "balance": 500000
+      }
+     ],
+     "rules": {
+      "version": "H47-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "ST-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "If the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one, not counting this one, is less than 0 Taka, decline it as mule activity and keep checking the rest."
+       },
+       {
+        "id": "ST-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one is 4 or more and the largest amount among the earlier transfers from the same account in the 60 minutes before this one is less than 10000 Taka, decline it as mule activity and don't check any further rules."
+       },
+       {
+        "id": "ST-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is 10000 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 2,
+    "received_at": "2026-12-10T21:01:02+06:00",
+    "ts": "2026-12-10T21:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 9999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 490001,
+    "facts": {
+     "f.out_cnt_60m": 0,
+     "f.tr_max_60m": null,
+     "f.out_sum_60m": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 3,
+    "received_at": "2026-12-10T21:02:02+06:00",
+    "ts": "2026-12-10T21:02:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 9999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 480002,
+    "facts": {
+     "f.out_cnt_60m": 1,
+     "f.tr_max_60m": 9999,
+     "f.out_sum_60m": 9999
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 4,
+    "received_at": "2026-12-10T21:03:02+06:00",
+    "ts": "2026-12-10T21:03:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 9999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 470003,
+    "facts": {
+     "f.out_cnt_60m": 2,
+     "f.tr_max_60m": 9999,
+     "f.out_sum_60m": 19998
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 5,
+    "received_at": "2026-12-10T21:04:02+06:00",
+    "ts": "2026-12-10T21:04:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 9999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 460004,
+    "facts": {
+     "f.out_cnt_60m": 3,
+     "f.tr_max_60m": 9999,
+     "f.out_sum_60m": 29997
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 6,
+    "received_at": "2026-12-10T21:05:02+06:00",
+    "ts": "2026-12-10T21:05:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 9999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "ST-20"
+    ],
+    "actions": [],
+    "balance_after": 460004,
+    "facts": {
+     "f.out_cnt_60m": 4,
+     "f.tr_max_60m": 9999,
+     "f.out_sum_60m": 39996
+    },
+    "explanation": "DECLINE by ST-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 7,
+    "received_at": "2026-12-10T21:06:02+06:00",
+    "ts": "2026-12-10T21:06:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 10000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "ST-10"
+    ],
+    "actions": [],
+    "balance_after": 450004,
+    "facts": {
+     "f.out_cnt_60m": 5,
+     "f.tr_max_60m": 9999,
+     "f.out_sum_60m": 49995
+    },
+    "explanation": "HOLD by ST-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 8,
+    "received_at": "2026-12-10T21:07:02+06:00",
+    "ts": "2026-12-10T21:07:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 9999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 440005,
+    "facts": {
+     "f.out_cnt_60m": 6,
+     "f.tr_max_60m": 10000,
+     "f.out_sum_60m": 59995
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 9,
+    "received_at": "2026-12-10T21:08:02+06:00",
+    "ts": "2026-12-10T21:08:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 439505,
+    "facts": {
+     "f.out_cnt_60m": 7,
+     "f.tr_max_60m": 10000,
+     "f.out_sum_60m": 69994
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 10,
+    "received_at": "2026-12-10T21:10:02+06:00",
+    "ts": "2026-12-10T21:10:00+06:00",
+    "type": "RULES_UPDATE",
+    "rules": {
+     "version": "H47-R2",
+     "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+     },
+     "rules": [
+      {
+       "id": "ST-10",
+       "priority": 10,
+       "enabled": true,
+       "text": "If the amount is 5000 Taka or more, hold it for the analysts as mule activity and don't check any further rules."
+      },
+      {
+       "id": "ST-20",
+       "priority": 20,
+       "enabled": true,
+       "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one is 4 or more and the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one, not counting this one, is 40000 Taka or more, decline it as mule activity, freeze the account and don't check any further rules."
+      }
+     ]
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 11,
+    "received_at": "2026-12-10T21:11:02+06:00",
+    "ts": "2026-12-10T21:11:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 5000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "ST-10"
+    ],
+    "actions": [],
+    "balance_after": 434505,
+    "facts": {
+     "f.out_cnt_60m": 8,
+     "f.out_sum_60m": 70494
+    },
+    "explanation": "HOLD by ST-10 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 12,
+    "received_at": "2026-12-10T21:12:02+06:00",
+    "ts": "2026-12-10T21:12:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 4999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "ST-20"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-4701"
+     }
+    ],
+    "balance_after": 434505,
+    "facts": {
+     "f.out_cnt_60m": 9,
+     "f.out_sum_60m": 75494
+    },
+    "explanation": "DECLINE by ST-20 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 13,
+    "received_at": "2026-12-10T21:13:02+06:00",
+    "ts": "2026-12-10T21:13:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-4701",
+     "segment": "BUSINESS",
+     "age_band": "36-45",
+     "avg_monthly_out": 100000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-4701",
+    "rail": "NPSB",
+    "device_id": "D-4701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 4999
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 434505,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-147",
+    "seq": 14,
+    "received_at": "2026-12-10T21:15:02+06:00",
+    "ts": "2026-12-10T21:15:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

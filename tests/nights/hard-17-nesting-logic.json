@@ -1,0 +1,530 @@
+{
+ "night": "HARD-17",
+ "path": "hard",
+ "note": "Rule engine: 5 levels of nesting, \"it is not the case\" over groups whose facts are missing (false inside, so true outside), an empty \"any\" inside an \"all\", a negated empty \"any\". A rule written about cards also fires on events that are not card payments at all.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 1,
+    "received_at": "2026-12-10T20:30:02+06:00",
+    "ts": "2026-12-10T20:30:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T20:30:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 10,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-1701",
+       "customer_id": "C-1701",
+       "balance": 500000
+      }
+     ],
+     "rules": {
+      "version": "H17-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "N-40",
+        "priority": 40,
+        "enabled": true,
+        "text": "If it is not the case that both the merchant's country is equal to \"BD\" and the card was used at a point of sale, decline it as card testing and don't check any further rules."
+       },
+       {
+        "id": "N-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "Approve it with no fraud reason and don't check any further rules when both of these hold: any one of an empty list of conditions is met, which is never true; the amount is 1 Taka or more."
+       },
+       {
+        "id": "N-30",
+        "priority": 30,
+        "enabled": true,
+        "text": "Hold it for the analysts as mule activity and don't check any further rules when both of these hold: first, the amount is at least 1000 Taka; second, it is not the case that either the place where the event was made is equal to \"Khulna\" or both the transfer rail is one of \"RTGS\", \"BEFTN\" and the amount is less than 5000 Taka."
+       },
+       {
+        "id": "N-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If both of these hold: it is not the case that any one of an empty list of conditions is met; the amount is equal to 11; then decline it with no fraud reason and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 2,
+    "received_at": "2026-12-10T20:31:02+06:00",
+    "ts": "2026-12-10T20:31:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "amount": 11,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [
+     "N-20"
+    ],
+    "actions": [],
+    "balance_after": 500000,
+    "facts": {},
+    "explanation": "DECLINE by N-20 (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 3,
+    "received_at": "2026-12-10T20:32:02+06:00",
+    "ts": "2026-12-10T20:32:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "amount": 500,
+    "biller_category": "CASINO"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "N-40"
+    ],
+    "actions": [],
+    "balance_after": 500000,
+    "facts": {},
+    "explanation": "DECLINE by N-40 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 4,
+    "received_at": "2026-12-10T20:33:02+06:00",
+    "ts": "2026-12-10T20:33:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "amount": 1000,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "N-30"
+    ],
+    "actions": [],
+    "balance_after": 499000,
+    "facts": {},
+    "explanation": "HOLD by N-30 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 5,
+    "received_at": "2026-12-10T20:34:02+06:00",
+    "ts": "2026-12-10T20:34:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "rail": "RTGS",
+    "device_id": "D-1701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 4000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "N-40"
+    ],
+    "actions": [],
+    "balance_after": 499000,
+    "facts": {},
+    "explanation": "DECLINE by N-40 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 6,
+    "received_at": "2026-12-10T20:35:02+06:00",
+    "ts": "2026-12-10T20:35:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "rail": "RTGS",
+    "device_id": "D-1701",
+    "geo": "Dhaka",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 5000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "N-30"
+    ],
+    "actions": [],
+    "balance_after": 494000,
+    "facts": {},
+    "explanation": "HOLD by N-30 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 7,
+    "received_at": "2026-12-10T20:36:02+06:00",
+    "ts": "2026-12-10T20:36:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "rail": "NPSB",
+    "device_id": "D-1701",
+    "geo": "Khulna",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": "2026-12-10"
+    },
+    "amount": 5000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "N-40"
+    ],
+    "actions": [],
+    "balance_after": 494000,
+    "facts": {},
+    "explanation": "DECLINE by N-40 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 8,
+    "received_at": "2026-12-10T20:37:02+06:00",
+    "ts": "2026-12-10T20:37:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "amount": 200,
+    "card_id": "K-N",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 493800,
+    "facts": {},
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 9,
+    "received_at": "2026-12-10T20:38:02+06:00",
+    "ts": "2026-12-10T20:38:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "amount": 200,
+    "card_id": "K-N",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "BD"
+    },
+    "entry_mode": "ONLINE"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "N-40"
+    ],
+    "actions": [],
+    "balance_after": 493800,
+    "facts": {},
+    "explanation": "DECLINE by N-40 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 10,
+    "received_at": "2026-12-10T20:39:02+06:00",
+    "ts": "2026-12-10T20:39:00+06:00",
+    "type": "CARD_TXN",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "amount": 3000,
+    "card_id": "K-N",
+    "merchant": {
+     "id": "M-100",
+     "category": "GROCERY",
+     "country": "IN"
+    },
+    "entry_mode": "POS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "N-30"
+    ],
+    "actions": [],
+    "balance_after": 490800,
+    "facts": {},
+    "explanation": "HOLD by N-30 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 11,
+    "received_at": "2026-12-10T20:40:02+06:00",
+    "ts": "2026-12-10T20:40:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Khulna"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "CARD_TESTING"
+    ],
+    "matched_rules": [
+     "N-40"
+    ],
+    "actions": [],
+    "balance_after": 490800,
+    "facts": {},
+    "explanation": "DECLINE by N-40 (CARD_TESTING)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 12,
+    "received_at": "2026-12-10T20:41:02+06:00",
+    "ts": "2026-12-10T20:41:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-1701",
+     "segment": "BUSINESS",
+     "age_band": "46-59",
+     "avg_monthly_out": 100000,
+     "home_geo": "Khulna",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-1701",
+    "amount": 2000,
+    "agent_id": "AG-1",
+    "geo": "Jashore"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "MULE_ACTIVITY"
+    ],
+    "matched_rules": [
+     "N-30"
+    ],
+    "actions": [],
+    "balance_after": 488800,
+    "facts": {},
+    "explanation": "HOLD by N-30 (MULE_ACTIVITY)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-117",
+    "seq": 13,
+    "received_at": "2026-12-10T20:45:02+06:00",
+    "ts": "2026-12-10T20:45:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

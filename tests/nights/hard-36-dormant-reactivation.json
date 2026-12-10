@@ -1,0 +1,606 @@
+{
+ "night": "HARD-36",
+ "path": "hard",
+ "note": "An account silent for two years is woken up from another city and emptied after midnight. Percentages at 999 and 1000, minutes since the last good login at 11 and at 10 min 59 s, a bill with no place (missing, so the place test is false), and an active customer doing the same things untouched.",
+ "waves": [],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 1,
+    "received_at": "2026-12-10T23:40:02+06:00",
+    "ts": "2026-12-10T23:40:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T23:40:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 2,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-3601",
+       "customer_id": "C-3601",
+       "balance": 900000
+      },
+      {
+       "account_id": "A-3602",
+       "customer_id": "C-3602",
+       "balance": 900000
+      }
+     ],
+     "rules": {
+      "version": "H36-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "DR-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "Hold it for the analysts as a dormant reactivation and don't check any further rules when all of these are true: the days since the customer was last active before tonight is 365 or more; the amount as a whole percentage of the customer's average monthly outgoing amount is 1000 or more; the hour the clock in Dhaka showed when the event happened is less than 5."
+       },
+       {
+        "id": "DR-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the days since the customer was last active before tonight is 365 or more, and the whole minutes since the customer's latest earlier successful login is 10 or less, and whether the event was made exactly in the customer's home city or district is false, decline it as a dormant reactivation, freeze the account and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 2,
+    "received_at": "2026-12-10T23:50:02+06:00",
+    "ts": "2026-12-10T23:50:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "device_id": "D-NEW",
+    "geo": "Chattogram",
+    "success": true
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 3,
+    "received_at": "2026-12-10T23:55:02+06:00",
+    "ts": "2026-12-10T23:55:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "account_id": "A-3601",
+    "amount": 500,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 899500,
+    "facts": {
+     "f.mins_since_login": 5,
+     "txn.geo_is_home": null,
+     "txn.amount_pct_of_monthly_avg": 25,
+     "txn.hour": 23
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 4,
+    "received_at": "2026-12-11T00:00:02+06:00",
+    "ts": "2026-12-11T00:00:00+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "account_id": "A-3601",
+    "amount": 19999,
+    "agent_id": "AG-1",
+    "geo": "Sylhet"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 879501,
+    "facts": {
+     "f.mins_since_login": 10,
+     "txn.geo_is_home": true,
+     "txn.amount_pct_of_monthly_avg": 999,
+     "txn.hour": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 5,
+    "received_at": "2026-12-11T00:00:32+06:00",
+    "ts": "2026-12-11T00:00:30+06:00",
+    "type": "MFS_CASHOUT",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "account_id": "A-3601",
+    "amount": 20000,
+    "agent_id": "AG-1",
+    "geo": "Sylhet"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [
+     "DR-20"
+    ],
+    "actions": [],
+    "balance_after": 859501,
+    "facts": {
+     "f.mins_since_login": 10,
+     "txn.geo_is_home": true,
+     "txn.amount_pct_of_monthly_avg": 1000,
+     "txn.hour": 0
+    },
+    "explanation": "HOLD by DR-20 (DORMANT_REACTIVATION)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 6,
+    "received_at": "2026-12-11T00:00:42+06:00",
+    "ts": "2026-12-11T00:00:40+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-3602",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 2
+    },
+    "device_id": "D-A",
+    "geo": "Chattogram",
+    "success": true
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 7,
+    "received_at": "2026-12-11T00:01:02+06:00",
+    "ts": "2026-12-11T00:01:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3602",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 2
+    },
+    "account_id": "A-3602",
+    "rail": "NPSB",
+    "device_id": "D-A",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-1",
+     "bank": "Eastern Bank",
+     "name": "Payee X-1",
+     "first_seen": null
+    },
+    "amount": 20000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 880000,
+    "facts": {
+     "f.mins_since_login": 0,
+     "txn.geo_is_home": false,
+     "txn.amount_pct_of_monthly_avg": 1000,
+     "txn.hour": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 8,
+    "received_at": "2026-12-11T00:02:02+06:00",
+    "ts": "2026-12-11T00:02:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "device_id": "D-NEW",
+    "geo": "Chattogram",
+    "success": true
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 9,
+    "received_at": "2026-12-11T00:13:02+06:00",
+    "ts": "2026-12-11T00:13:00+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "account_id": "A-3601",
+    "rail": "NPSB",
+    "device_id": "D-NEW",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": null
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 859401,
+    "facts": {
+     "f.mins_since_login": 11,
+     "txn.geo_is_home": false,
+     "txn.amount_pct_of_monthly_avg": 5,
+     "txn.hour": 0
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 10,
+    "received_at": "2026-12-11T00:14:02+06:00",
+    "ts": "2026-12-11T00:14:00+06:00",
+    "type": "LOGIN",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "device_id": "D-NEW",
+    "geo": "Chattogram",
+    "success": true
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 11,
+    "received_at": "2026-12-11T00:25:01+06:00",
+    "ts": "2026-12-11T00:24:59+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "account_id": "A-3601",
+    "rail": "NPSB",
+    "device_id": "D-NEW",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": "2026-12-11"
+    },
+    "amount": 100
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "DORMANT_REACTIVATION"
+    ],
+    "matched_rules": [
+     "DR-10"
+    ],
+    "actions": [
+     {
+      "type": "FREEZE",
+      "account_id": "A-3601"
+     }
+    ],
+    "balance_after": 859401,
+    "facts": {
+     "f.mins_since_login": 10,
+     "txn.geo_is_home": false,
+     "txn.amount_pct_of_monthly_avg": 5,
+     "txn.hour": 0
+    },
+    "explanation": "DECLINE by DR-10 (DORMANT_REACTIVATION)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 12,
+    "received_at": "2026-12-11T00:25:32+06:00",
+    "ts": "2026-12-11T00:25:30+06:00",
+    "type": "TRANSFER",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "account_id": "A-3601",
+    "rail": "NPSB",
+    "device_id": "D-NEW",
+    "geo": "Chattogram",
+    "counterparty": {
+     "account_id": "X-2",
+     "bank": "Eastern Bank",
+     "name": "Payee X-2",
+     "first_seen": "2026-12-11"
+    },
+    "amount": 500000
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 859401,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 13,
+    "received_at": "2026-12-11T00:26:02+06:00",
+    "ts": "2026-12-11T00:26:00+06:00",
+    "type": "REMITTANCE_IN",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "account_id": "A-3601",
+    "amount": 5000,
+    "source_country": "UK"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 864401,
+    "explanation": "APPROVE: 5000 credited to A-3601."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 14,
+    "received_at": "2026-12-11T00:27:02+06:00",
+    "ts": "2026-12-11T00:27:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 5,
+    "verdict": "LEGIT"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 15,
+    "received_at": "2026-12-11T00:28:02+06:00",
+    "ts": "2026-12-11T00:28:00+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-3601",
+     "segment": "GENERAL",
+     "age_band": "46-59",
+     "avg_monthly_out": 2000,
+     "home_geo": "Sylhet",
+     "account_age_days": 4000,
+     "last_active_days": 730
+    },
+    "account_id": "A-3601",
+    "amount": 1,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "ACCOUNT_FROZEN"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 864401,
+    "explanation": "DECLINE: ACCOUNT_FROZEN."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-136",
+    "seq": 16,
+    "received_at": "2026-12-11T00:30:02+06:00",
+    "ts": "2026-12-11T00:30:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

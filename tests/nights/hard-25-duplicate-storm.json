@@ -1,0 +1,1274 @@
+{
+ "night": "HARD-25",
+ "path": "hard",
+ "note": "Idempotency under load: eight events each sent three times in one reversed burst (24 requests), then a FRAUD verdict sent three times with a payment behind it. Every copy gets the first answer, each debit, hold and release happens once, capacity is used once per hold, and the closing payments prove the balance to the Taka.",
+ "waves": [
+  {
+   "kind": "ooo",
+   "order": [
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "kind": "ooo",
+   "order": [
+    11,
+    10
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 1,
+    "received_at": "2026-12-10T22:00:02+06:00",
+    "ts": "2026-12-10T22:00:00+06:00",
+    "type": "SESSION_START",
+    "config": {
+     "night_start": "2026-12-10T22:00:00+06:00",
+     "night_end": "2026-12-11T04:00:00+06:00",
+     "hold_capacity_per_hour": 3,
+     "gap_timeout_ms": 1500,
+     "accounts": [
+      {
+       "account_id": "A-2501",
+       "customer_id": "C-2501",
+       "balance": 30000
+      }
+     ],
+     "rules": {
+      "version": "H25-R1",
+      "default": {
+       "decision": "APPROVE",
+       "reason": "NONE"
+      },
+      "rules": [
+       {
+        "id": "S-20",
+        "priority": 20,
+        "enabled": true,
+        "text": "If the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 15 minutes before this one, not counting this one, is less than 0 Taka, decline it as mule activity and keep checking the rest."
+       },
+       {
+        "id": "S-10",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the amount is 5000 Taka or more, hold it for the analysts as an account takeover and don't check any further rules."
+       }
+      ]
+     }
+    }
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 9,
+    "received_at": "2026-12-10T22:00:52+06:00",
+    "ts": "2026-12-10T22:00:50+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 10000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 14000,
+    "explanation": "APPROVE: 10000 credited to A-2501."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 9,
+    "received_at": "2026-12-10T22:00:52+06:00",
+    "ts": "2026-12-10T22:00:50+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 10000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 14000,
+    "explanation": "APPROVE: 10000 credited to A-2501."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 9,
+    "received_at": "2026-12-10T22:00:52+06:00",
+    "ts": "2026-12-10T22:00:50+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 10000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 14000,
+    "explanation": "APPROVE: 10000 credited to A-2501."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 8,
+    "received_at": "2026-12-10T22:00:42+06:00",
+    "ts": "2026-12-10T22:00:40+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 3000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 4000,
+    "facts": {
+     "f.out_sum_15m": 23000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 8,
+    "received_at": "2026-12-10T22:00:42+06:00",
+    "ts": "2026-12-10T22:00:40+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 3000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 4000,
+    "facts": {
+     "f.out_sum_15m": 23000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 8,
+    "received_at": "2026-12-10T22:00:42+06:00",
+    "ts": "2026-12-10T22:00:40+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 3000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 4000,
+    "facts": {
+     "f.out_sum_15m": 23000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 7,
+    "received_at": "2026-12-10T22:00:37+06:00",
+    "ts": "2026-12-10T22:00:35+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 7000,
+    "facts": {
+     "f.out_sum_15m": 18000
+    },
+    "explanation": "APPROVE by S-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 7,
+    "received_at": "2026-12-10T22:00:37+06:00",
+    "ts": "2026-12-10T22:00:35+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 7000,
+    "facts": {
+     "f.out_sum_15m": 18000
+    },
+    "explanation": "APPROVE by S-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 7,
+    "received_at": "2026-12-10T22:00:37+06:00",
+    "ts": "2026-12-10T22:00:35+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 7000,
+    "facts": {
+     "f.out_sum_15m": 18000
+    },
+    "explanation": "APPROVE by S-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 6,
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 12000,
+    "facts": {
+     "f.out_sum_15m": 13000
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 6,
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 12000,
+    "facts": {
+     "f.out_sum_15m": 13000
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 6,
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 12000,
+    "facts": {
+     "f.out_sum_15m": 13000
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 5,
+    "received_at": "2026-12-10T22:00:27+06:00",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 2000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 17000,
+    "facts": {
+     "f.out_sum_15m": 11000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 5,
+    "received_at": "2026-12-10T22:00:27+06:00",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 2000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 17000,
+    "facts": {
+     "f.out_sum_15m": 11000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 5,
+    "received_at": "2026-12-10T22:00:27+06:00",
+    "ts": "2026-12-10T22:00:25+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 2000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 17000,
+    "facts": {
+     "f.out_sum_15m": 11000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 4,
+    "received_at": "2026-12-10T22:00:22+06:00",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 19000,
+    "facts": {
+     "f.out_sum_15m": 6000
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 4,
+    "received_at": "2026-12-10T22:00:22+06:00",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 19000,
+    "facts": {
+     "f.out_sum_15m": 6000
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 4,
+    "received_at": "2026-12-10T22:00:22+06:00",
+    "ts": "2026-12-10T22:00:20+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 19000,
+    "facts": {
+     "f.out_sum_15m": 6000
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 3,
+    "received_at": "2026-12-10T22:00:17+06:00",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 1000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 24000,
+    "facts": {
+     "f.out_sum_15m": 5000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 3,
+    "received_at": "2026-12-10T22:00:17+06:00",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 1000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 24000,
+    "facts": {
+     "f.out_sum_15m": 5000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 3,
+    "received_at": "2026-12-10T22:00:17+06:00",
+    "ts": "2026-12-10T22:00:15+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 1000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 24000,
+    "facts": {
+     "f.out_sum_15m": 5000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 25000,
+    "facts": {
+     "f.out_sum_15m": 0
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 25000,
+    "facts": {
+     "f.out_sum_15m": 0
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 2,
+    "received_at": "2026-12-10T22:00:12+06:00",
+    "ts": "2026-12-10T22:00:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5000,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 0,
+   "status": 200,
+   "body": {
+    "decision": "HOLD",
+    "reason_codes": [
+     "ACCOUNT_TAKEOVER"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 25000,
+    "facts": {
+     "f.out_sum_15m": 0
+    },
+    "explanation": "HOLD by S-10 (ACCOUNT_TAKEOVER)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 11,
+    "received_at": "2026-12-10T22:01:12+06:00",
+    "ts": "2026-12-10T22:01:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 1,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 18900,
+    "facts": {
+     "f.out_sum_15m": 26000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 11,
+    "received_at": "2026-12-10T22:01:12+06:00",
+    "ts": "2026-12-10T22:01:10+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 100,
+    "biller_category": "GAS"
+   },
+   "wave": "ooo",
+   "block": 1,
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 18900,
+    "facts": {
+     "f.out_sum_15m": 26000
+    },
+    "explanation": "APPROVE by the ruleset default (NONE)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 10,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 2,
+    "verdict": "FRAUD"
+   },
+   "wave": "ooo",
+   "block": 1,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 10,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 2,
+    "verdict": "FRAUD"
+   },
+   "wave": "ooo",
+   "block": 1,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 10,
+    "received_at": "2026-12-10T22:01:02+06:00",
+    "ts": "2026-12-10T22:01:00+06:00",
+    "type": "ANALYST_VERDICT",
+    "ref_seq": 2,
+    "verdict": "FRAUD"
+   },
+   "wave": "ooo",
+   "block": 1,
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 6,
+    "received_at": "2026-12-10T22:00:32+06:00",
+    "ts": "2026-12-10T22:00:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 5001,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 409,
+   "body": {
+    "error": "PAYLOAD_MISMATCH"
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 9,
+    "received_at": "2026-12-10T22:00:52+06:00",
+    "ts": "2026-12-10T22:00:50+06:00",
+    "type": "SALARY_CREDIT",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 10000,
+    "source": "Padma Textiles Ltd"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 14000,
+    "explanation": "APPROVE: 10000 credited to A-2501."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 12,
+    "received_at": "2026-12-10T22:01:22+06:00",
+    "ts": "2026-12-10T22:01:20+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 18900,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "APPROVE",
+    "reason_codes": [
+     "HOLD_CAPACITY_EXCEEDED"
+    ],
+    "matched_rules": [
+     "S-10"
+    ],
+    "actions": [],
+    "balance_after": 0,
+    "facts": {
+     "f.out_sum_15m": 26100
+    },
+    "explanation": "APPROVE by S-10 (HOLD_CAPACITY_EXCEEDED)."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 13,
+    "received_at": "2026-12-10T22:01:32+06:00",
+    "ts": "2026-12-10T22:01:30+06:00",
+    "type": "BILL_PAY",
+    "customer": {
+     "id": "C-2501",
+     "segment": "SALARIED",
+     "age_band": "26-35",
+     "avg_monthly_out": 28000,
+     "home_geo": "Dhaka",
+     "account_age_days": 800,
+     "last_active_days": 1
+    },
+    "account_id": "A-2501",
+    "amount": 1,
+    "biller_category": "GAS"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "DECLINE",
+    "reason_codes": [
+     "INSUFFICIENT_FUNDS"
+    ],
+    "matched_rules": [],
+    "actions": [],
+    "balance_after": 0,
+    "explanation": "DECLINE: INSUFFICIENT_FUNDS."
+   }
+  },
+  {
+   "event": {
+    "session_id": "HN-125",
+    "seq": 14,
+    "received_at": "2026-12-10T22:02:02+06:00",
+    "ts": "2026-12-10T22:02:00+06:00",
+    "type": "SESSION_END"
+   },
+   "wave": "seq",
+   "status": 200,
+   "body": {
+    "decision": "ACK",
+    "reason_codes": [
+     "NONE"
+    ],
+    "matched_rules": [],
+    "actions": []
+   }
+  }
+ ]
+}

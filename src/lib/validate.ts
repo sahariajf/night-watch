@@ -208,7 +208,7 @@ export function parseAndValidate(raw: string): Obj {
   for (const k of ["session_id", "seq", "type", "ts", "received_at"]) {
     if (!(k in ev) || ev[k] === null || ev[k] === undefined) throw miss();
   }
-  if (typeof ev.type !== "string" || !(ev.type in TYPES)) throw new ApiError(400, "UNKNOWN_TYPE");
+  if (typeof ev.type !== "string" || !Object.hasOwn(TYPES, ev.type)) throw new ApiError(400, "UNKNOWN_TYPE");
   if (typeof ev.session_id !== "string") throw bad();
   if (!int(ev.seq) || (ev.seq as number) < 1) throw bad();
   if (!isTimestamp(ev.ts) || !isTimestamp(ev.received_at)) throw bad();
